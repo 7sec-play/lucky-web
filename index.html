@@ -1,0 +1,2094 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0714">
+<meta name="description" content="생년월일로 보는 오늘의 금전운, 행운 컬러와 아이템, 사주 로또번호, 행운 부적까지. 설치 없이 무료로.">
+<meta name="format-detection" content="telephone=no">
+<title>오늘의 금전운 · 사주 타로 & 행운 번호</title>
+<style>
+/* ============================================================
+   오늘의 금전운 — mobile first static app
+   1. base  2. layout  3. components  4. screens  5. responsive
+   ============================================================ */
+
+/* ---------- 1. base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+:root {
+  --bg: #0b0714;
+  --gold: #efc06a;
+  --gold-hi: #ffe0a3;
+  --gold-deep: #c98a2e;
+  --text: #f4eefb;
+  --muted: #a99ec2;
+  --dim: #8d81a6;
+  --line: rgba(255, 255, 255, .09);
+  --card: rgba(255, 255, 255, .045);
+  --radius: 20px;
+  --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic",
+          "Noto Sans KR", "Nanum Gothic", system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(900px 620px at 50% -12%, rgba(122, 82, 205, .38), transparent 62%),
+    radial-gradient(720px 520px at 108% 18%, rgba(239, 192, 106, .10), transparent 60%),
+    radial-gradient(820px 700px at -10% 92%, rgba(74, 38, 132, .30), transparent 62%),
+    var(--bg);
+}
+.bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, .16) 1px, transparent 1px);
+  background-size: 44px 44px;
+  opacity: .22;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, .25) 55%, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, .25) 55%, transparent 85%);
+  pointer-events: none;
+}
+
+button { -webkit-tap-highlight-color: transparent; }
+::selection { background: rgba(239, 192, 106, .3); }
+
+/* ---------- 2. layout ---------- */
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 18px 40px;
+  position: relative;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 58px;
+  margin: 0 -18px;
+  padding: 0 18px;
+  background: rgba(11, 7, 20, .74);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+.brand .mark {
+  color: var(--gold);
+  font-size: 12px;
+  transform: translateY(-1px);
+  text-shadow: 0 0 12px rgba(239, 192, 106, .8);
+}
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .1);
+  background: rgba(255, 255, 255, .05);
+  color: #fff;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: background .2s;
+}
+.icon-btn:active { background: rgba(255, 255, 255, .12); }
+.icon-btn.is-hidden { visibility: hidden; pointer-events: none; }
+
+.free {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  color: #26170a;
+  background: linear-gradient(135deg, #ffe6b3, #dfa94f);
+  padding: 4px 9px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px -6px rgba(239, 192, 106, .8);
+}
+
+.bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: rgba(255, 255, 255, .05);
+}
+.bar i {
+  display: block;
+  height: 100%;
+  width: 12%;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold-hi));
+  box-shadow: 0 0 10px rgba(239, 192, 106, .7);
+  transition: width .5s cubic-bezier(.2, .8, .2, 1);
+}
+
+main { padding-top: 24px; }
+
+/* ---------- 3. components ---------- */
+.kicker {
+  margin: 0 0 10px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  color: var(--gold);
+  opacity: .9;
+}
+h1 {
+  margin: 0 0 12px;
+  font-size: 30px;
+  line-height: 1.32;
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+h1 em {
+  font-style: normal;
+  background: linear-gradient(115deg, #fff3d4, var(--gold) 48%, #d2943a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  line-height: 1.35;
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+.h3 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.sub {
+  margin: 0 0 20px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.lede {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--muted);
+}
+.center { text-align: center; }
+
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .062), rgba(255, 255, 255, .025));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: 0 20px 44px -28px rgba(0, 0, 0, .95),
+              inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+
+/* buttons */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 16px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn:active { transform: scale(.976); }
+.btn.primary {
+  position: relative;
+  overflow: hidden;
+  color: #2b1a05;
+  background: linear-gradient(135deg, #ffe7b4, var(--gold) 46%, #d69a3d);
+  box-shadow: 0 14px 32px -14px rgba(239, 192, 106, .75);
+}
+.btn.primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 32%, rgba(255, 255, 255, .5) 46%, transparent 60%);
+  transform: translateX(-130%);
+  animation: sheen 4.4s ease-in-out infinite;
+}
+@keyframes sheen {
+  0%, 62% { transform: translateX(-130%); }
+  92%, 100% { transform: translateX(130%); }
+}
+.btn.primary > * { position: relative; z-index: 1; }
+.btn.primary.big {
+  justify-content: flex-start;
+  gap: 13px;
+  height: auto;
+  padding: 15px 16px;
+  margin-bottom: 10px;
+}
+.big-ico {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  border-radius: 14px;
+  background: rgba(43, 26, 5, .12);
+}
+.big-text { display: flex; flex-direction: column; flex: 1; text-align: left; }
+.big-text b { font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
+.big-text small { font-size: 11.5px; font-weight: 600; color: rgba(43, 26, 5, .62); }
+.chev { font-weight: 800; color: rgba(43, 26, 5, .45); }
+
+.btn.ghost {
+  flex-direction: column;
+  gap: 2px;
+  padding: 13px 8px;
+  font-size: 13.5px;
+  color: #f7ead4;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(239, 192, 106, .28);
+}
+.btn.ghost small { font-size: 11px; font-weight: 500; color: var(--dim); }
+.btn.outline {
+  margin-top: 10px;
+  color: #eae1f8;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, .16);
+}
+.btn.text {
+  min-height: 44px;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dim);
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, .18);
+}
+.duo-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* form */
+.label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #d9ceea;
+}
+.label span {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+  border: 1px solid rgba(255, 255, 255, .12);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+input[type="date"],
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 14px;
+  background: rgba(9, 5, 18, .55);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+  color-scheme: dark;
+}
+input:focus {
+  border-color: rgba(239, 192, 106, .6);
+  box-shadow: 0 0 0 3px rgba(239, 192, 106, .12);
+}
+input::placeholder { color: #7b7090; }
+input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); opacity: .55; }
+input[type="number"] { -moz-appearance: textfield; }
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+.hint { margin: 9px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--dim); }
+
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  margin: 14px 0 4px;
+  font-size: 11.5px;
+  color: #8f84a8;
+}
+.trust span { display: inline-flex; align-items: center; gap: 4px; }
+
+.preview { margin-top: 22px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 7px 11px;
+  font-size: 12px;
+  color: #cfc3e6;
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 999px;
+}
+
+/* ad placeholders */
+.ad {
+  position: relative;
+  margin: 18px 0;
+  padding: 16px 14px;
+  border: 1px dashed rgba(239, 192, 106, .35);
+  border-radius: 14px;
+  background: repeating-linear-gradient(135deg, rgba(239, 192, 106, .05) 0 10px, transparent 10px 20px);
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #9b8fb4;
+}
+.ad .ad-tag {
+  position: absolute;
+  top: -8px;
+  left: 12px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  color: #26170a;
+  background: var(--gold);
+}
+.ad b { display: block; margin-bottom: 3px; font-size: 12.5px; font-weight: 700; color: #c9bcdd; }
+.ad small { color: #7f7495; }
+
+/* ---------- 4. screens ---------- */
+.screen { display: none; }
+.screen.on { display: block; animation: rise .55s cubic-bezier(.16, .84, .3, 1) both; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* --- start --- */
+.hero { margin-bottom: 20px; }
+.form-card { margin-bottom: 2px; }
+.form-card .btn.primary { margin-top: 16px; }
+
+/* --- pick --- */
+.tarots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 28px 0 10px;
+}
+.tarot {
+  flex: 0 1 100px;
+  width: 100px;
+  height: 164px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 900px;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .4s;
+}
+.tarot:nth-child(1) { transform: rotate(-6deg) translateY(8px); }
+.tarot:nth-child(2) { transform: rotate(0deg) translateY(-2px); }
+.tarot:nth-child(3) { transform: rotate(6deg) translateY(8px); }
+.tarot:nth-child(1):hover { transform: rotate(-3deg) translateY(-4px) scale(1.03); }
+.tarot:nth-child(2):hover { transform: rotate(0deg) translateY(-12px) scale(1.03); }
+.tarot:nth-child(3):hover { transform: rotate(3deg) translateY(-4px) scale(1.03); }
+.tarot.is-dimmed { opacity: .26; filter: saturate(.35); }
+.tarot.is-flipped:nth-child(1) { transform: rotate(-2deg) translateY(-10px) scale(1.05); }
+.tarot.is-flipped:nth-child(2) { transform: rotate(0deg) translateY(-10px) scale(1.05); }
+.tarot.is-flipped:nth-child(3) { transform: rotate(2deg) translateY(-10px) scale(1.05); }
+
+.flip {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .8s cubic-bezier(.2, .9, .2, 1);
+}
+.tarot.is-flipped .flip { transform: rotateY(180deg); }
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 14px;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.face.back {
+  background: linear-gradient(160deg, #2b1e50, #150e2a 62%, #0d0820);
+  border: 1px solid rgba(239, 192, 106, .45);
+  box-shadow: 0 16px 30px -16px rgba(0, 0, 0, .95),
+              inset 0 0 26px rgba(122, 82, 205, .28);
+}
+.face.back::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(239, 192, 106, .28);
+  border-radius: 10px;
+}
+.face.back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, .55) .8px, transparent .8px);
+  background-size: 15px 15px;
+  opacity: .16;
+}
+.sigil {
+  position: relative;
+  font-size: 28px;
+  color: #f2cf8d;
+  text-shadow: 0 0 18px rgba(239, 192, 106, .85);
+}
+.bc {
+  position: relative;
+  margin-top: 9px;
+  font-size: 7.5px;
+  letter-spacing: .3em;
+  color: rgba(239, 192, 106, .68);
+}
+.face.front {
+  transform: rotateY(180deg);
+  background: linear-gradient(165deg, #fff7e6, #f2dfba 55%, #e4c692);
+  border: 1px solid #d9b77c;
+  box-shadow: inset 0 0 24px rgba(180, 130, 50, .25);
+}
+.fsym { font-size: 26px; color: #8a5a17; }
+.fname { margin-top: 7px; font-size: 11.5px; font-weight: 800; color: #3a2405; letter-spacing: -.02em; }
+.fen { margin-top: 3px; font-size: 7px; letter-spacing: .16em; color: #9a7734; }
+.deck-note { margin: 0 0 4px; text-align: center; font-size: 11.5px; color: var(--dim); }
+
+/* --- result --- */
+.gauge-wrap { position: relative; width: 186px; height: 186px; margin: 4px auto 4px; }
+.gauge { width: 100%; height: 100%; transform: rotate(-90deg); }
+.gauge .track { fill: none; stroke: rgba(255, 255, 255, .07); stroke-width: 10; }
+.gauge .fill {
+  fill: none;
+  stroke: url(#goldGrad);
+  stroke-width: 10;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 7px rgba(239, 192, 106, .55));
+}
+.gauge-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.score {
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.045em;
+  background: linear-gradient(120deg, #fff4d8, var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.unit { margin-top: 3px; font-size: 11.5px; color: var(--muted); }
+.glabel { margin-top: 7px; font-size: 10px; letter-spacing: .1em; color: #9a8fb3; }
+.tagline { margin: 2px 0 18px; text-align: center; font-size: 13px; line-height: 1.6; color: #dbcfec; }
+
+.quote-card { position: relative; margin-bottom: 12px; overflow: hidden; }
+.quote-card::before {
+  content: "\201C";
+  position: absolute;
+  top: 0;
+  right: 14px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 68px;
+  line-height: 1;
+  color: rgba(239, 192, 106, .16);
+}
+.q-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gold);
+}
+.q-head em {
+  font-style: normal;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  color: #8d81a6;
+}
+.quote {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.72;
+  letter-spacing: -.012em;
+  color: #f2e8d7;
+}
+
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.mini { padding: 14px 12px; text-align: center; }
+.mini-label {
+  margin: 0 0 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: #9a8fb3;
+}
+.swatch {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 9px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .08), 0 8px 18px -7px currentColor;
+}
+.itemIcon { height: 34px; margin-bottom: 9px; font-size: 25px; line-height: 34px; }
+.mini-main { margin: 0; font-size: 13.5px; font-weight: 700; letter-spacing: -.01em; }
+.mini-sub { margin: 3px 0 0; font-size: 10px; color: var(--dim); }
+
+.saju {
+  margin: 0 0 22px;
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 255, 255, .07);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .03);
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.55;
+  color: #9a8fb3;
+}
+
+.funnel { margin-bottom: 4px; }
+
+/* shop */
+.shop { margin: 20px 0 10px; }
+.shop-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 14px; font-weight: 700; }
+.tag {
+  padding: 2px 6px;
+  border: 1px solid rgba(239, 192, 106, .35);
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 700;
+  color: #c9a45e;
+}
+.shop-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .04);
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+.shop-item:active { background: rgba(255, 255, 255, .08); border-color: rgba(239, 192, 106, .3); }
+.shop-thumb {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  border-radius: 10px;
+  background: rgba(239, 192, 106, .12);
+}
+.shop-info { flex: 1; min-width: 0; }
+.shop-info b { display: block; font-size: 13px; font-weight: 700; letter-spacing: -.01em; }
+.shop-info span { font-size: 10.5px; color: var(--dim); }
+.shop-go { flex: 0 0 auto; font-size: 11.5px; font-weight: 700; color: var(--gold); white-space: nowrap; }
+
+/* --- lotto --- */
+.lotto-machine { padding: 22px 16px 18px; text-align: center; }
+.lotto-balls { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 14px; }
+.ball {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: #fff;
+  background: #333;
+  box-shadow: inset -3px -4px 8px rgba(0, 0, 0, .35),
+              inset 3px 4px 8px rgba(255, 255, 255, .35),
+              0 8px 16px -8px rgba(0, 0, 0, .9);
+}
+.ball.is-empty {
+  color: #6b6080;
+  background: rgba(255, 255, 255, .05);
+  border: 1px dashed rgba(255, 255, 255, .12);
+  box-shadow: none;
+}
+.ball.is-pop { animation: pop .45s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes pop {
+  0% { transform: scale(.55); }
+  62% { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+.c1 { background: radial-gradient(circle at 32% 28%, #ffe470, #f2b400 66%, #c98d00); color: #3a2a00; }
+.c2 { background: radial-gradient(circle at 32% 28%, #93daf8, #3fa9dd 66%, #1c7aa8); }
+.c3 { background: radial-gradient(circle at 32% 28%, #ff9c9c, #f05555 66%, #bf2b2b); }
+.c4 { background: radial-gradient(circle at 32% 28%, #d2d2d2, #9a9a9a 66%, #6e6e6e); }
+.c5 { background: radial-gradient(circle at 32% 28%, #d3ee80, #93c11f 66%, #6d9412); color: #263200; }
+.lotto-status { margin: 0; font-size: 11px; line-height: 1.5; color: #9a8fb3; }
+.tip { margin: 16px 0; }
+.tip b { font-size: 13px; }
+.tip p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+
+/* --- amulet --- */
+.amulet-frame {
+  margin: 4px 0 0;
+  padding: 10px;
+  border-radius: 18px;
+  border: 1px solid rgba(239, 192, 106, .25);
+  background: linear-gradient(160deg, rgba(239, 192, 106, .18), rgba(255, 255, 255, .03));
+  box-shadow: 0 30px 60px -32px rgba(239, 192, 106, .45);
+}
+#amuletCanvas { display: block; width: 100%; height: auto; border-radius: 10px; }
+
+/* --- greed --- */
+.wheel-wrap { position: relative; width: 278px; height: 278px; margin: 20px auto 6px; }
+#wheelCanvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px rgba(239, 192, 106, .12), 0 26px 54px -22px rgba(0, 0, 0, .95);
+}
+.pointer {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  z-index: 2;
+  width: 0;
+  height: 0;
+  transform: translateX(-50%);
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 18px solid var(--gold);
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .7));
+}
+.wheel-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  width: 76px;
+  height: 76px;
+  transform: translate(-50%, -50%);
+  border: 3px solid rgba(255, 255, 255, .85);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #3d2366, #1a0e2c);
+  color: #ffe6b0;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  cursor: pointer;
+  box-shadow: 0 10px 22px -8px rgba(0, 0, 0, .95), inset 0 0 18px rgba(122, 82, 205, .4);
+}
+.wheel-btn:disabled { opacity: .75; cursor: default; }
+
+.verdict { margin-top: 18px; text-align: center; animation: rise .45s cubic-bezier(.16, .84, .3, 1) both; }
+.is-hide { display: none !important; }
+.v-label { margin: 0 0 6px; font-size: 10px; font-weight: 800; letter-spacing: .14em; color: var(--gold); }
+.v-title { margin: 0 0 7px; font-size: 20px; font-weight: 800; letter-spacing: -.025em; }
+.v-desc { margin: 0 0 12px; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+.v-index {
+  display: inline-block;
+  margin: 0;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #26170a;
+  background: linear-gradient(135deg, #ffe6b3, #dfa94f);
+}
+
+/* --- footer --- */
+.foot { margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .07); }
+.guide { font-size: 13px; color: #cfc3e6; }
+.guide summary {
+  padding: 10px 0;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.guide summary::-webkit-details-marker { display: none; }
+.guide summary::before { content: "\25B8  "; color: var(--gold); }
+.guide[open] summary::before { content: "\25BE  "; }
+.guide-body ol { margin: 4px 0 0; padding-left: 18px; font-size: 12.5px; line-height: 1.8; color: var(--muted); }
+.guide-body li { margin-bottom: 7px; }
+.guide-body b { color: #e9ddf8; }
+code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #f0cd8a;
+  background: rgba(255, 255, 255, .07);
+}
+.guide-note { margin: 10px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--dim); }
+.disclaimer {
+  margin: 22px 0 0;
+  text-align: center;
+  font-size: 10.5px;
+  line-height: 1.75;
+  color: #6f6588;
+}
+
+/* toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 30px;
+  z-index: 99;
+  max-width: 86vw;
+  padding: 12px 18px;
+  border: 1px solid rgba(239, 192, 106, .3);
+  border-radius: 14px;
+  background: rgba(28, 18, 44, .97);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 18px);
+  transition: opacity .25s ease, transform .25s ease;
+  box-shadow: 0 22px 44px -18px #000;
+}
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- 5. responsive ---------- */
+@media (max-width: 359px) {
+  .tarot { width: 86px; height: 142px; flex-basis: 86px; }
+  .ball { width: 36px; height: 36px; font-size: 13px; }
+  .lotto-balls { gap: 5px; }
+  h1 { font-size: 26px; }
+  .wheel-wrap { width: 244px; height: 244px; }
+  .app { padding-left: 14px; padding-right: 14px; }
+  .topbar { margin-left: -14px; margin-right: -14px; padding-left: 14px; padding-right: 14px; }
+}
+@media (min-width: 481px) {
+  .app { padding-top: 0; }
+  .screen.on { animation-duration: .6s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<div class="app">
+  <header class="topbar">
+    <button class="icon-btn is-hidden" id="backBtn" type="button" aria-label="뒤로 가기">&#8592;</button>
+    <div class="brand"><span class="mark" aria-hidden="true">&#10022;</span> 오늘의 금전운</div>
+    <div class="free">무료</div>
+    <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ 1. 시작 ============ -->
+    <section class="screen on" id="screen-start">
+      <div class="hero">
+        <p class="kicker">SAJU &times; TAROT · 오늘의 재물운</p>
+        <h1>오늘, <em>돈이 들어오는</em><br>날일까?</h1>
+        <p class="lede">생년월일과 카드 한 장이면<br>금전운 점수부터 행운 번호까지 30초.</p>
+      </div>
+
+      <div class="card form-card">
+        <label class="label" for="birth">생년월일 <span>선택</span></label>
+        <input id="birth" type="date" min="1900-01-01" aria-describedby="birthHint">
+        <p class="hint" id="birthHint">사주를 조금 더 정확하게 보려면 입력해 주세요. 어디에도 저장되지 않아요.</p>
+        <button class="btn primary" id="startBtn" type="button">오늘의 금전운 보기 <span aria-hidden="true">&rarr;</span></button>
+        <button class="btn text" id="skipBtn" type="button">생년월일 없이 바로 보기</button>
+      </div>
+
+      <div class="trust">
+        <span>설치 없음</span><span>회원가입 없음</span><span>개인정보 저장 안 함</span>
+      </div>
+
+      <div class="ad ad-top" data-ad="top" role="complementary" aria-label="광고 자리">
+        <span class="ad-tag">AD</span>
+        <b>상단 배너 광고</b>
+        구글 애드센스 &middot; 카카오 애드핏 코드를 넣는 자리
+      </div>
+
+      <div class="preview">
+        <p class="kicker">한 번에 받는 것</p>
+        <div class="chips">
+          <span class="chip">금전운 점수</span>
+          <span class="chip">오늘의 재물운 한마디</span>
+          <span class="chip">행운 컬러</span>
+          <span class="chip">행운 아이템</span>
+          <span class="chip">사주 로또번호</span>
+          <span class="chip">행운 부적 저장</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. 카드 뽑기 ============ -->
+    <section class="screen" id="screen-pick">
+      <p class="kicker">STEP 2 · 카드 뽑기</p>
+      <h2 class="h2">마음이 끌리는 카드를<br>한 장 골라주세요</h2>
+      <p class="sub">세 장 중 오늘 당신을 기다리는 카드는 단 하나.</p>
+
+      <div class="tarots" id="tarots">
+        <button class="tarot" type="button" aria-label="첫 번째 카드 뒤집기">
+          <span class="flip">
+            <span class="face back"><span class="sigil" aria-hidden="true">&#10022;</span><span class="bc">LUCKY</span></span>
+            <span class="face front"><span class="fsym" aria-hidden="true">&#10022;</span><span class="fname">재물의 별</span><span class="fen">THE STAR</span></span>
+          </span>
+        </button>
+        <button class="tarot" type="button" aria-label="두 번째 카드 뒤집기">
+          <span class="flip">
+            <span class="face back"><span class="sigil" aria-hidden="true">&#10022;</span><span class="bc">LUCKY</span></span>
+            <span class="face front"><span class="fsym" aria-hidden="true">&#10070;</span><span class="fname">황금 열쇠</span><span class="fen">THE KEY</span></span>
+          </span>
+        </button>
+        <button class="tarot" type="button" aria-label="세 번째 카드 뒤집기">
+          <span class="flip">
+            <span class="face back"><span class="sigil" aria-hidden="true">&#10022;</span><span class="bc">LUCKY</span></span>
+            <span class="face front"><span class="fsym" aria-hidden="true">&#10023;</span><span class="fname">풍요의 뿔</span><span class="fen">CORNUKOPIA</span></span>
+          </span>
+        </button>
+      </div>
+      <p class="deck-note">카드를 누르면 뒤집혀요</p>
+
+      <div class="ad" data-ad="pick" role="complementary" aria-label="광고 자리">
+        <span class="ad-tag">AD</span>
+        <b>중간 배너 광고</b>
+        결과가 나오기 직전, 시선이 가장 오래 머무는 자리
+      </div>
+    </section>
+
+    <!-- ============ 3. 결과 ============ -->
+    <section class="screen" id="screen-result">
+      <p class="kicker">STEP 3 · 오늘의 결과</p>
+
+      <div class="gauge-wrap">
+        <svg class="gauge" viewBox="0 0 180 180" role="img" aria-labelledby="gaugeTitle">
+          <title id="gaugeTitle">오늘의 금전운 지수</title>
+          <defs>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff3d3"></stop>
+              <stop offset=".5" stop-color="#efc06a"></stop>
+              <stop offset="1" stop-color="#c98a2e"></stop>
+            </linearGradient>
+          </defs>
+          <circle class="track" cx="90" cy="90" r="76"></circle>
+          <circle class="fill" id="ringFill" cx="90" cy="90" r="76"></circle>
+        </svg>
+        <div class="gauge-center">
+          <span class="score"><span id="scoreNum">0</span></span>
+          <span class="unit">/ 100 점</span>
+          <span class="glabel">금전운 지수</span>
+        </div>
+      </div>
+
+      <p class="tagline" id="resTagline"></p>
+
+      <div class="card quote-card">
+        <div class="q-head"><span id="cardSym">&#10022;</span><span id="cardName">재물의 별</span><em id="cardEn">THE STAR</em></div>
+        <p class="quote" id="resQuote"></p>
+      </div>
+
+      <div class="duo">
+        <div class="card mini">
+          <p class="mini-label">행운 컬러</p>
+          <div class="swatch" id="colorDot"></div>
+          <p class="mini-main" id="colorName"></p>
+          <p class="mini-sub" id="colorHex"></p>
+        </div>
+        <div class="card mini">
+          <p class="mini-label">행운 아이템</p>
+          <div class="itemIcon" id="itemIcon"></div>
+          <p class="mini-main" id="itemName"></p>
+          <p class="mini-sub">오늘 곁에 두면 좋아요</p>
+        </div>
+      </div>
+
+      <p class="saju" id="sajuLine"></p>
+
+      <div class="funnel">
+        <p class="kicker">NEXT</p>
+        <h3 class="h3">운세가 좋다면, 다음은?</h3>
+        <button class="btn primary big" id="toLotto" type="button">
+          <span class="big-ico" aria-hidden="true">&#127808;</span>
+          <span class="big-text"><b>사주 로또번호 뽑기</b><small>오늘의 기운으로 6개 번호 추출</small></span>
+          <span class="chev" aria-hidden="true">&rarr;</span>
+        </button>
+        <div class="duo-btns">
+          <button class="btn ghost" id="toAmulet" type="button">&#129535; 행운 부적<small>이미지로 저장</small></button>
+          <button class="btn ghost" id="toGreed" type="button">&#128717; 지름신 판독기<small>살까? 말까?</small></button>
+        </div>
+        <button class="btn outline" id="shareBtn" type="button">친구에게 공유하기</button>
+      </div>
+
+      <div class="ad" data-ad="mid" role="complementary" aria-label="광고 자리">
+        <span class="ad-tag">AD</span>
+        <b>결과 화면 중간 배너</b>
+        애드센스 반응형 광고 &middot; 체류 시간이 가장 긴 구간
+      </div>
+
+      <div class="shop">
+        <div class="shop-head">행운템 추천 <span class="tag">쿠팡 파트너스 제휴 &middot; 예시</span></div>
+        <button class="shop-item" type="button">
+          <span class="shop-thumb" aria-hidden="true">&#127808;</span>
+          <span class="shop-info"><b>황금 네잎클로버 키링</b><span>9,900원 &middot; 무료배송</span></span>
+          <span class="shop-go">보러가기 &rarr;</span>
+        </button>
+        <button class="shop-item" type="button">
+          <span class="shop-thumb" aria-hidden="true">&#128081;</span>
+          <span class="shop-info"><b>재물운 복주머니 파우치</b><span>12,800원 &middot; 리뷰 4.8</span></span>
+          <span class="shop-go">보러가기 &rarr;</span>
+        </button>
+        <button class="shop-item" type="button">
+          <span class="shop-thumb" aria-hidden="true">&#127803;</span>
+          <span class="shop-info"><b>행운 금전수 미니 화분</b><span>15,900원 &middot; 당일출고</span></span>
+          <span class="shop-go">보러가기 &rarr;</span>
+        </button>
+      </div>
+
+      <button class="btn text" id="restart" type="button">처음부터 다시 보기</button>
+    </section>
+
+    <!-- ============ 4. 로또 ============ -->
+    <section class="screen" id="screen-lotto">
+      <p class="kicker">사주 로또 6 / 45</p>
+      <h2 class="h2">오늘의 행운 번호</h2>
+      <p class="sub" id="lottoSub">오늘의 기운으로 6개 번호를 뽑았어요.</p>
+
+      <div class="card lotto-machine">
+        <div class="lotto-balls" id="lottoBalls" aria-live="polite">
+          <span class="ball is-empty"></span>
+          <span class="ball is-empty"></span>
+          <span class="ball is-empty"></span>
+          <span class="ball is-empty"></span>
+          <span class="ball is-empty"></span>
+          <span class="ball is-empty"></span>
+        </div>
+        <p class="lotto-status" id="lottoStatus">추첨 준비 완료</p>
+      </div>
+
+      <div class="duo-btns" style="margin-top:12px">
+        <button class="btn ghost" id="redrawBtn" type="button">&#8635; 다시 뽑기</button>
+        <button class="btn primary" id="copyBtn" type="button">번호 복사</button>
+      </div>
+
+      <div class="ad" data-ad="lotto" role="complementary" aria-label="광고 자리">
+        <span class="ad-tag">AD</span>
+        <b>번호 아래 광고</b>
+        결과를 확인한 직후 &middot; 애드핏 네이티브 광고 추천
+      </div>
+
+      <div class="card tip">
+        <b>이렇게 쓰세요</b>
+        <p>마음에 드는 번호는 복사해서 메모장에 붙여넣어 두세요. 같은 날 다시 뽑으면 번호가 달라집니다. 로또 구매는 만 19세 이상만 가능합니다.</p>
+      </div>
+
+      <button class="btn outline" id="lottoToGreed" type="button">&#128717; 지름신 판독기 해보기</button>
+      <button class="btn text" id="lottoBack" type="button">&larr; 금전운 결과로</button>
+    </section>
+
+    <!-- ============ 5. 부적 ============ -->
+    <section class="screen" id="screen-amulet">
+      <p class="kicker">오늘의 행운 부적</p>
+      <h2 class="h2">재물운 부적</h2>
+      <p class="sub">오늘의 결과를 담아 그렸어요. 저장해서 배경화면이나 프로필에 써보세요.</p>
+
+      <div class="amulet-frame">
+        <canvas id="amuletCanvas" width="600" height="900" role="img" aria-label="오늘의 재물운 부적 이미지"></canvas>
+      </div>
+
+      <div class="ad" data-ad="amulet-gate" role="complementary" aria-label="광고 자리">
+        <span class="ad-tag">AD</span>
+        <b>부적 저장 직전 광고</b>
+        저장 의사가 가장 높은 순간 &middot; 전면 광고나 네이티브 광고를 붙이는 자리
+      </div>
+
+      <button class="btn primary" id="saveAmulet" type="button">이미지로 저장 (PNG)</button>
+      <p class="hint center">모바일에서는 이미지를 길게 눌러 저장할 수도 있어요.</p>
+      <button class="btn text" id="amuletBack" type="button">&larr; 결과로 돌아가기</button>
+    </section>
+
+    <!-- ============ 6. 지름신 판독기 ============ -->
+    <section class="screen" id="screen-greed">
+      <p class="kicker">지름신 판독기</p>
+      <h2 class="h2">오늘 이거 사도 될까?</h2>
+      <p class="sub">사고 싶은 걸 적고 룰렛을 돌려보세요. 오늘의 재물운이 판결해 드립니다.</p>
+
+      <div class="card">
+        <label class="label" for="greedItem">무엇을 살까요? <span>선택</span></label>
+        <input id="greedItem" type="text" maxlength="24" placeholder="예: 무선 이어폰" autocomplete="off">
+        <label class="label" for="greedPrice" style="margin-top:14px">가격 <span>선택</span></label>
+        <input id="greedPrice" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 59000">
+      </div>
+
+      <div class="wheel-wrap">
+        <div class="pointer" aria-hidden="true"></div>
+        <canvas id="wheelCanvas" width="600" height="600" role="img" aria-label="지름신 판정 룰렛"></canvas>
+        <button class="wheel-btn" id="spinBtn" type="button">돌리기</button>
+      </div>
+
+      <div class="verdict card is-hide" id="verdict" aria-live="polite">
+        <p class="v-label">오늘의 판정</p>
+        <p class="v-title" id="vTitle"></p>
+        <p class="v-desc" id="vDesc"></p>
+        <p class="v-index" id="vIndex"></p>
+      </div>
+
+      <div class="ad" data-ad="greed" role="complementary" aria-label="광고 자리">
+        <span class="ad-tag">AD</span>
+        <b>판정 아래 광고</b>
+        소비 직전 고민이 끝나는 지점 &middot; 제휴 상품과 궁합이 좋아요
+      </div>
+
+      <button class="btn text" id="greedBack" type="button">&larr; 결과로 돌아가기</button>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <details class="guide">
+      <summary>이 사이트는 어디서 수익이 나나요?</summary>
+      <div class="guide-body">
+        <ol>
+          <li><b>상단 &middot; 중간 배너 광고</b> &mdash; 이 파일에서 <code>data-ad="top"</code>, <code>data-ad="mid"</code> 자리에 애드센스나 애드핏 코드를 붙여넣으면 바로 노출됩니다. 광고가 뜨면 노출 수 &times; 단가로 수익이 쌓여요.</li>
+          <li><b>부적 저장 직전 광고</b> &mdash; 다운로드 버튼 바로 위 자리(<code>data-ad="amulet-gate"</code>). 저장하려는 의사가 가장 높은 순간이라 클릭 단가가 높아요.</li>
+          <li><b>행운템 추천</b> &mdash; 쿠팡 파트너스 링크로 바꾸면, 링크를 거쳐 구매가 일어날 때 정해진 수수료가 적립됩니다.</li>
+          <li><b>공유 버튼</b> &mdash; 카톡으로 퍼지면 방문자가 늘고, 방문자가 늘면 위 광고 수익이 같이 늘어요.</li>
+        </ol>
+        <p class="guide-note">지금은 모든 광고 자리가 빈 placeholder입니다. 코드만 넣으면 동작해요.</p>
+      </div>
+    </details>
+    <p class="disclaimer">재미로 보는 운세입니다. 실제 투자 &middot; 구매 결정의 근거로 삼지 마세요.<br>로또 구매는 만 19세 이상만 가능합니다. &copy; 2026 오늘의 금전운</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     0. 작은 도구들
+     ========================================================= */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(sel));
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function dateKey(d) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+  function dateKo(d) {
+    return d.getFullYear() + '. ' + pad2(d.getMonth() + 1) + '. ' + pad2(d.getDate()) +
+      ' (' + WEEK[d.getDay()] + ')';
+  }
+  function hashStr(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  /* mulberry32: 같은 씨앗이면 같은 결과 */
+  function rng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), 1 | t);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function pickOne(arr, r) { return arr[Math.floor(r() * arr.length)]; }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('on'); }, 2400);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text)['catch'](function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) { resolve(); } else { reject(new Error('copy-failed')); }
+      } catch (e) { reject(e); }
+    });
+  }
+
+  /* =========================================================
+     1. 운세 데이터
+     ========================================================= */
+  var CARDS = [
+    {
+      id: 'star',
+      name: '재물의 별',
+      en: 'THE STAR',
+      sym: '\u2726',
+      mood: '별이 밝은 날',
+      lines: [
+        '오늘은 재물의 별이 당신 편이에요. 미뤄둔 돈이 있다면 오늘 한 번 연락해 보세요.',
+        '별이 밝은 날, 작은 씀씀이가 큰 이익으로 돌아옵니다. 고마운 사람에게 먼저 베풀어 보세요.'
+      ]
+    },
+    {
+      id: 'key',
+      name: '황금 열쇠',
+      en: 'THE KEY',
+      sym: '\u2756',
+      mood: '문이 열리는 날',
+      lines: [
+        '잠겨 있던 문 하나가 열리는 날이에요. 망설이던 제안에 오늘은 "네"라고 답해 보세요.',
+        '열쇠는 이미 당신 손안에 있어요. 새로운 사람에게 먼저 말을 거는 것이 오늘의 재물운입니다.'
+      ]
+    },
+    {
+      id: 'horn',
+      name: '풍요의 뿔',
+      en: 'CORNUKOPIA',
+      sym: '\u2727',
+      mood: '풍요가 차오르는 날',
+      lines: [
+        '쌓아둔 것들이 서서히 드러나는 날이에요. 서두르지 않아도 충분히 들어옵니다.',
+        '풍요는 나눌 때 커지는 법. 오늘 베푼 만큼 정확히 돌아옵니다.'
+      ]
+    }
+  ];
+
+  var COLORS = [
+    { name: '로즈 핑크', hex: '#E8608A' },
+    { name: '골드', hex: '#D9A441' },
+    { name: '에메랄드', hex: '#2E9E6B' },
+    { name: '코발트 블루', hex: '#3B62C9' },
+    { name: '라벤더', hex: '#9B7BE0' },
+    { name: '코랄', hex: '#F0715B' },
+    { name: '아이보리', hex: '#EFE3C8' },
+    { name: '딥 버건디', hex: '#8A2440' }
+  ];
+
+  var ITEMS = [
+    { name: '네잎클로버', icon: '\uD83C\uDF40' },
+    { name: '황금 동전', icon: '\uD83E\uDE99' },
+    { name: '붉은 실', icon: '\uD83E\uDDF5' },
+    { name: '작은 부적', icon: '\uD83E\uDD7F' },
+    { name: '복주머니', icon: '\uD83D\uDC5B' },
+    { name: '은반지', icon: '\uD83D\uDC8D' },
+    { name: '빨간 연필', icon: '\u270F\uFE0F' },
+    { name: '작은 금열쇠', icon: '\uD83D\uDD11' }
+  ];
+
+  var GREED = [
+    { title: '지금 질러도 좋아요', emoji: '\uD83D\uDE0D', desc: '재물운이 허락한 소비예요. 다만 영수증은 남겨두세요.' },
+    { title: '하루만 더 고민', emoji: '\uD83E\uDD14', desc: '내일 아침에도 갖고 싶다면 그때 사도 늦지 않아요.' },
+    { title: '오늘은 참으세요', emoji: '\uD83D\uDED1', desc: '지갑이 오늘은 문을 닫았어요. 3일 뒤에 다시 물어봐 주세요.' },
+    { title: '대체품을 찾아보세요', emoji: '\uD83D\uDD0D', desc: '같은 목적, 더 싼 방법이 분명 어딘가에 있어요.' },
+    { title: '선물로 바꿔보세요', emoji: '\uD83C\uDF81', desc: '나를 위한 소비보다 누군가를 위한 소비가 오늘은 이득이에요.' },
+    { title: '내일 다시 물어보세요', emoji: '\uD83C\uDF19', desc: '오늘의 지름신은 잠깐 퇴근했어요. 내일은 답이 달라질지도.' }
+  ];
+
+  /* =========================================================
+     2. 상태
+     ========================================================= */
+  var state = {
+    birth: null,
+    saju: null,
+    card: null,
+    result: null,
+    numbers: null,
+    drawCount: 0,
+    lottoDrawn: false,
+    picking: false,
+    spinning: false,
+    current: 'start'
+  };
+
+  /* =========================================================
+     3. 사주 & 결과 계산
+     ========================================================= */
+  var CHEON = ['갑', '을', '병', '정', '무', '기', '경', '신', '임', '계'];
+  var JI = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'];
+  var ELEM = ['목', '목', '화', '화', '토', '토', '금', '금', '수', '수'];
+  var ANIMAL = ['쥐', '소', '범', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지'];
+
+  function sajuInfo(birthStr) {
+    if (!birthStr) {
+      return {
+        line: '생년월일 없이 · 오늘의 날짜 기운으로 봤어요',
+        short: '오늘의 날짜 기운'
+      };
+    }
+    var y = parseInt(birthStr.slice(0, 4), 10);
+    var ci = ((y - 4) % 10 + 10) % 10;
+    var ji = ((y - 4) % 12 + 12) % 12;
+    return {
+      line: y + '년 ' + CHEON[ci] + JI[ji] + '년생 · ' + ELEM[ci] + '(五行)의 기운 · ' + ANIMAL[ji] + '띠',
+      short: y + '년 ' + CHEON[ci] + JI[ji] + '년생 · ' + ELEM[ci] + '의 기운'
+    };
+  }
+
+  function taglineFor(score, card) {
+    var band;
+    if (score >= 95) band = '흐름이 최고조예요 · 지금 결정하면 이득이 돼요';
+    else if (score >= 92) band = '작은 결정이 이득이 되는 하루예요';
+    else band = '서두르지 않아도 충분한 하루예요';
+    return card.mood + ' · ' + band;
+  }
+
+  function buildResult() {
+    var card = state.card || CARDS[0];
+    var now = new Date();
+    var seed = hashStr((state.birth || 'none') + '|' + dateKey(now) + '|' + card.id);
+    var r = rng(seed);
+    var score = 88 + Math.floor(r() * 11);       /* 88 ~ 98 */
+    var color = pickOne(COLORS, r);
+    var item = pickOne(ITEMS, r);
+    var quote = pickOne(card.lines, r);
+    return {
+      cardId: card.id,
+      card: card,
+      score: score,
+      color: color,
+      item: item,
+      quote: quote,
+      tagline: taglineFor(score, card),
+      dateKey: dateKey(now),
+      dateKo: dateKo(now),
+      saju: state.saju || sajuInfo(state.birth)
+    };
+  }
+
+  /* =========================================================
+     4. 화면 이동
+     ========================================================= */
+  var TITLES = {
+    start: '오늘의 금전운 · 사주 타로',
+    pick: '카드 뽑기 · 오늘의 금전운',
+    result: '오늘의 결과 · 오늘의 금전운',
+    lotto: '행운 번호 · 오늘의 금전운',
+    amulet: '행운 부적 · 오늘의 금전운',
+    greed: '지름신 판독기 · 오늘의 금전운'
+  };
+  var PROGRESS = { start: 12, pick: 38, result: 64, lotto: 88, amulet: 86, greed: 86 };
+  var BACK = { start: null, pick: 'start', result: 'pick', lotto: 'result', amulet: 'result', greed: 'result' };
+
+  function go(id) {
+    state.current = id;
+    $$('.screen').forEach(function (s) {
+      s.classList.toggle('on', s.id === 'screen-' + id);
+    });
+    var fill = $('#barFill');
+    if (fill) fill.style.width = (PROGRESS[id] || 12) + '%';
+    var back = $('#backBtn');
+    if (back) back.classList.toggle('is-hidden', id === 'start');
+    document.title = TITLES[id] || TITLES.start;
+    window.scrollTo(0, 0);
+
+    if (id === 'result') {
+      if (!state.result || state.result.cardId !== (state.card && state.card.id)) {
+        state.result = buildResult();
+      }
+      paintResult();
+      requestAnimationFrame(animateGauge);
+    } else if (id === 'lotto') {
+      if (!state.lottoDrawn) drawLotto();
+    } else if (id === 'amulet') {
+      renderAmulet();
+    } else if (id === 'greed') {
+      drawWheel();
+    }
+  }
+
+  /* =========================================================
+     5. 시작 화면
+     ========================================================= */
+  function initStart() {
+    var birth = $('#birth');
+    var today = new Date();
+    birth.max = dateKey(today);
+
+    function begin(birthValue) {
+      state.birth = birthValue || null;
+      state.saju = sajuInfo(state.birth);
+      state.result = null;
+      state.numbers = null;
+      state.drawCount = 0;
+      state.lottoDrawn = false;
+      resetCards();
+      go('pick');
+    }
+
+    $('#startBtn').addEventListener('click', function () {
+      var v = birth.value;
+      if (v) {
+        var y = parseInt(v.slice(0, 4), 10);
+        var d = new Date(v + 'T00:00:00');
+        if (isNaN(d.getTime()) || y < 1900 || d.getTime() > Date.now()) {
+          toast('생년월일을 다시 확인해 주세요');
+          return;
+        }
+      }
+      begin(v);
+    });
+
+    $('#skipBtn').addEventListener('click', function () {
+      birth.value = '';
+      begin(null);
+    });
+
+    birth.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { $('#startBtn').click(); }
+    });
+  }
+
+  function resetCards() {
+    $$('.tarot').forEach(function (c) {
+      c.classList.remove('is-flipped', 'is-dimmed');
+    });
+    state.picking = false;
+  }
+
+  /* =========================================================
+     6. 카드 뽑기
+     ========================================================= */
+  function initCards() {
+    $$('.tarot').forEach(function (cardEl, i) {
+      cardEl.addEventListener('click', function () {
+        if (state.picking) return;
+        state.picking = true;
+        state.card = CARDS[i];
+        $$('.tarot').forEach(function (c) { c.classList.remove('is-flipped', 'is-dimmed'); });
+        cardEl.classList.add('is-flipped');
+        $$('.tarot').forEach(function (c) {
+          if (c !== cardEl) c.classList.add('is-dimmed');
+        });
+        setTimeout(function () {
+          go('result');
+          state.picking = false;
+        }, 1000);
+      });
+    });
+  }
+
+  /* =========================================================
+     7. 결과 화면
+     ========================================================= */
+  function paintResult() {
+    var R = state.result;
+    if (!R) return;
+    $('#resTagline').textContent = R.tagline;
+    $('#cardSym').textContent = R.card.sym;
+    $('#cardName').textContent = R.card.name;
+    $('#cardEn').textContent = R.card.en;
+    $('#resQuote').textContent = '\u201C' + R.quote + '\u201D';
+    $('#colorDot').style.background = R.color.hex;
+    $('#colorDot').style.color = R.color.hex;
+    $('#colorName').textContent = R.color.name;
+    $('#colorHex').textContent = R.color.hex;
+    $('#itemIcon').textContent = R.item.icon;
+    $('#itemName').textContent = R.item.name;
+    $('#sajuLine').textContent = R.saju.line;
+    $('#scoreNum').textContent = '0';
+  }
+
+  var RING_C = 2 * Math.PI * 76;
+
+  function animateGauge() {
+    var R = state.result;
+    if (!R) return;
+    var ring = $('#ringFill');
+    ring.style.transition = 'none';
+    ring.style.strokeDasharray = RING_C + ' ' + RING_C;
+    ring.style.strokeDashoffset = RING_C;
+    /* 강제 리플로우로 초기 상태를 확정 */
+    void ring.getBoundingClientRect();
+    ring.style.transition = 'stroke-dashoffset 1.6s cubic-bezier(.16,.84,.3,1)';
+    requestAnimationFrame(function () {
+      ring.style.strokeDashoffset = RING_C * (1 - R.score / 100);
+    });
+    countUp($('#scoreNum'), R.score, 1500);
+  }
+
+  function countUp(el, to, dur) {
+    if (!el) return;
+    if (el._raf) cancelAnimationFrame(el._raf);
+    var start = performance.now();
+    function step(now) {
+      var p = (now - start) / dur;
+      if (p > 1) p = 1;
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.round(to * eased));
+      if (p < 1) el._raf = requestAnimationFrame(step);
+    }
+    el._raf = requestAnimationFrame(step);
+  }
+
+  /* =========================================================
+     8. 로또 번호
+     ========================================================= */
+  var lottoTimers = [];
+  var lottoIntervals = [];
+
+  function clearLottoTimers() {
+    lottoTimers.forEach(function (t) { clearTimeout(t); });
+    lottoIntervals.forEach(function (t) { clearInterval(t); });
+    lottoTimers = [];
+    lottoIntervals = [];
+  }
+
+  function ballClass(n) {
+    if (n <= 10) return 'c1';
+    if (n <= 20) return 'c2';
+    if (n <= 30) return 'c3';
+    if (n <= 40) return 'c4';
+    return 'c5';
+  }
+
+  function pickNumbers(seed) {
+    var r = rng(seed);
+    var pool = [];
+    for (var i = 1; i <= 45; i++) pool.push(i);
+    var picks = [];
+    for (var k = 0; k < 6; k++) {
+      var idx = Math.floor(r() * pool.length);
+      picks.push(pool.splice(idx, 1)[0]);
+    }
+    return picks.sort(function (a, b) { return a - b; });
+  }
+
+  function startBall(el, finalNum) {
+    var ticks = 0;
+    el.className = 'ball is-empty';
+    el.textContent = '?';
+    var iv = setInterval(function () {
+      ticks++;
+      el.textContent = String(1 + Math.floor(Math.random() * 45));
+      if (ticks > 6) {
+        clearInterval(iv);
+        el.textContent = String(finalNum);
+        el.className = 'ball ' + ballClass(finalNum) + ' is-pop';
+      }
+    }, 55);
+    lottoIntervals.push(iv);
+  }
+
+  function drawLotto() {
+    clearLottoTimers();
+    var now = new Date();
+    var seed = hashStr((state.birth || 'none') + '|' + dateKey(now) + '|lotto|' + state.drawCount);
+    var nums = pickNumbers(seed);
+    state.numbers = nums;
+    state.lottoDrawn = true;
+    state.drawCount++;
+
+    var balls = $$('#lottoBalls .ball');
+    balls.forEach(function (b) {
+      b.className = 'ball is-empty';
+      b.textContent = '';
+    });
+    $('#lottoStatus').textContent = '오늘의 기운을 모으는 중\u2026';
+    if (state.saju && state.saju.short) {
+      $('#lottoSub').textContent = state.saju.short + '으로 뽑은 6개 번호예요.';
+    }
+
+    nums.forEach(function (n, i) {
+      lottoTimers.push(setTimeout(function () { startBall(balls[i], n); }, 240 + i * 210));
+    });
+    lottoTimers.push(setTimeout(function () {
+      $('#lottoStatus').textContent = '추첨 완료 · 마음에 드는 번호는 복사해 두세요';
+    }, 240 + 6 * 210 + 420));
+  }
+
+  function initLotto() {
+    $('#redrawBtn').addEventListener('click', function () {
+      drawLotto();
+      toast('오늘의 기운으로 다시 뽑았어요');
+    });
+    $('#copyBtn').addEventListener('click', function () {
+      if (!state.numbers) { toast('번호를 먼저 뽑아주세요'); return; }
+      var text = '\uD83C\uDF40 오늘의 행운 번호\n' + state.numbers.join('  ') +
+        '\n(' + dateKo(new Date()) + ' · 사주 로또 6/45)';
+      copyText(text).then(function () {
+        toast('번호 6개를 복사했어요');
+      }, function () {
+        toast('복사가 안 되면 번호를 직접 적어주세요');
+      });
+    });
+    $('#lottoToGreed').addEventListener('click', function () { go('greed'); });
+    $('#lottoBack').addEventListener('click', function () { go('result'); });
+  }
+
+  /* =========================================================
+     9. 부적 캔버스
+     ========================================================= */
+  function drawSpaced(ctx, text, cx, y, spacing) {
+    var chars = text.split('');
+    var widths = chars.map(function (ch) { return ctx.measureText(ch).width; });
+    var total = widths.reduce(function (a, b) { return a + b; }, 0) + spacing * (chars.length - 1);
+    var x = cx - total / 2;
+    ctx.textAlign = 'left';
+    for (var i = 0; i < chars.length; i++) {
+      ctx.fillText(chars[i], x, y);
+      x += widths[i] + spacing;
+    }
+    ctx.textAlign = 'center';
+  }
+
+  function wrapLines(ctx, text, maxWidth) {
+    var words = text.split(' ');
+    var lines = [];
+    var line = '';
+    for (var i = 0; i < words.length; i++) {
+      var test = line ? line + ' ' + words[i] : words[i];
+      if (ctx.measureText(test).width > maxWidth && line) {
+        lines.push(line);
+        line = words[i];
+      } else {
+        line = test;
+      }
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function renderAmulet() {
+    var cv = $('#amuletCanvas');
+    if (!cv) return;
+    if (!state.result) { state.result = buildResult(); }
+    var R = state.result;
+    var ctx = cv.getContext('2d');
+    var W = 600;
+    var H = 900;
+    cv.width = W;
+    cv.height = H;
+
+    /* 배경 */
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#230a11');
+    g.addColorStop(0.48, '#310d18');
+    g.addColorStop(1, '#150508');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    var glow = ctx.createRadialGradient(W / 2, 430, 30, W / 2, 430, 400);
+    glow.addColorStop(0, 'rgba(255,196,110,0.22)');
+    glow.addColorStop(1, 'rgba(255,196,110,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    /* 종이 결 */
+    var nr = rng(hashStr('amulet|' + R.dateKey + '|' + R.cardId));
+    for (var i = 0; i < 900; i++) {
+      var a = (0.02 + nr() * 0.05).toFixed(3);
+      ctx.fillStyle = 'rgba(255,235,200,' + a + ')';
+      ctx.fillRect(nr() * W, nr() * H, 1.6, 1.6);
+    }
+
+    /* 이중 금테 */
+    ctx.strokeStyle = '#e8c17f';
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(26, 26, W - 52, H - 52);
+    ctx.strokeStyle = 'rgba(232,193,127,0.42)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(37, 37, W - 74, H - 74);
+
+    /* 모서리 장식 */
+    function cornerDiamond(x, y) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(Math.PI / 4);
+      ctx.strokeStyle = 'rgba(232,193,127,0.85)';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(-6, -6, 12, 12);
+      ctx.restore();
+    }
+    cornerDiamond(26, 26);
+    cornerDiamond(W - 26, 26);
+    cornerDiamond(26, H - 26);
+    cornerDiamond(W - 26, H - 26);
+
+    /* 상단 */
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = 'rgba(232,193,127,0.55)';
+    ctx.font = '16px Georgia, serif';
+    drawSpaced(ctx, '\u25C6 \u25C6 \u25C6', W / 2, 92, 4);
+
+    ctx.fillStyle = '#f2d39a';
+    ctx.font = '600 50px "Noto Serif KR", "Nanum Myeongjo", "Batang", serif';
+    drawSpaced(ctx, '財 運 符', W / 2, 156, 2);
+
+    ctx.fillStyle = 'rgba(240,220,190,0.78)';
+    ctx.font = '17px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    drawSpaced(ctx, '오늘의 재물 부적', W / 2, 204, 5);
+
+    ctx.strokeStyle = 'rgba(232,193,127,0.35)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(W / 2 - 90, 228);
+    ctx.lineTo(W / 2 + 90, 228);
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(226,200,165,0.7)';
+    ctx.font = '15px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(R.dateKo, W / 2, 262);
+
+    /* 붉은 도장 */
+    ctx.save();
+    ctx.translate(486, 128);
+    ctx.rotate(-0.13);
+    ctx.fillStyle = '#b52b3c';
+    ctx.beginPath();
+    if (ctx.roundRect) {
+      ctx.roundRect(-42, -42, 84, 84, 8);
+    } else {
+      ctx.rect(-42, -42, 84, 84);
+    }
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,225,190,0.55)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(255,238,215,0.95)';
+    ctx.font = '600 44px "Noto Serif KR", "Nanum Myeongjo", "Batang", serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('福', 0, 16);
+    ctx.restore();
+
+    /* 점수 원 */
+    var cx = W / 2;
+    var cy = 448;
+    var rad = 128;
+    var inner = ctx.createRadialGradient(cx, cy - 30, 10, cx, cy, rad);
+    inner.addColorStop(0, 'rgba(255,206,130,0.20)');
+    inner.addColorStop(1, 'rgba(255,206,130,0.02)');
+    ctx.beginPath();
+    ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+    ctx.fillStyle = inner;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(232,193,127,0.85)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx, cy, rad - 9, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(232,193,127,0.35)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(240,220,190,0.8)';
+    ctx.font = '15px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    ctx.textAlign = 'center';
+    drawSpaced(ctx, '금 전 운 지 수', cx, cy - 78, 4);
+
+    var gold = ctx.createLinearGradient(0, cy - 60, 0, cy + 60);
+    gold.addColorStop(0, '#fff2cd');
+    gold.addColorStop(0.55, '#f0c975');
+    gold.addColorStop(1, '#d09a3e');
+    ctx.fillStyle = gold;
+    ctx.font = '800 104px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    ctx.textBaseline = 'middle';
+    var scoreTxt = String(R.score);
+    ctx.fillText(scoreTxt, cx - 8, cy + 14);
+    var scoreW = ctx.measureText(scoreTxt).width;
+    ctx.font = '600 28px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    ctx.fillStyle = 'rgba(255,235,200,0.85)';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('점', cx - 8 + scoreW / 2 + 24, cy + 52);
+    ctx.textBaseline = 'alphabetic';
+
+    /* 점수 아래 장식선 */
+    ctx.strokeStyle = 'rgba(232,193,127,0.32)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(cx - 74, 616);
+    ctx.lineTo(cx - 16, 616);
+    ctx.moveTo(cx + 16, 616);
+    ctx.lineTo(cx + 74, 616);
+    ctx.stroke();
+    ctx.save();
+    ctx.translate(cx, 616);
+    ctx.rotate(Math.PI / 4);
+    ctx.strokeRect(-4, -4, 8, 8);
+    ctx.restore();
+
+    /* 한마디 — 첫 문장만 크게 (부적 안에서 읽기 좋게) */
+    var amuletQuote = R.quote.split('. ')[0];
+    if (amuletQuote.length < 10) amuletQuote = R.quote;
+    ctx.fillStyle = 'rgba(255,236,205,0.95)';
+    ctx.font = '500 24px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    var lines = wrapLines(ctx, amuletQuote, 440);
+    if (lines.length > 2) {
+      ctx.font = '500 22px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+      lines = wrapLines(ctx, amuletQuote, 470).slice(0, 2);
+    }
+    var qy = 660 - (lines.length - 1) * 19;
+    for (var li = 0; li < lines.length; li++) {
+      ctx.fillText(lines[li], cx, qy + li * 38);
+    }
+
+    /* 행운 정보 */
+    ctx.fillStyle = 'rgba(232,193,127,0.92)';
+    ctx.font = '600 13px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    drawSpaced(ctx, '행 운 컬 러', cx - 108, 760, 3);
+    drawSpaced(ctx, '행 운 아 이 템', cx + 108, 760, 3);
+
+    ctx.fillStyle = '#f6e9d4';
+    ctx.font = '600 22px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    ctx.fillText(R.color.name, cx - 108, 794);
+    ctx.fillText(R.item.name, cx + 108, 794);
+
+    /* 색 점 */
+    ctx.beginPath();
+    ctx.arc(cx - 108 + ctx.measureText(R.color.name).width / 2 + 18, 787, 7, 0, Math.PI * 2);
+    ctx.fillStyle = R.color.hex;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    /* 하단 */
+    ctx.strokeStyle = 'rgba(232,193,127,0.3)';
+    ctx.setLineDash([5, 6]);
+    ctx.beginPath();
+    ctx.moveTo(90, 826);
+    ctx.lineTo(W - 90, 826);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = 'rgba(226,200,165,0.55)';
+    ctx.font = '12px Georgia, serif';
+    drawSpaced(ctx, 'SAJU  \u00D7  TAROT  \u00B7  LUCKY  FORTUNE', cx, 858, 1.5);
+  }
+
+  function initAmulet() {
+    $('#saveAmulet').addEventListener('click', function () {
+      var cv = $('#amuletCanvas');
+      var name = '오늘의-재물부적-' + dateKey(new Date()) + '.png';
+      function save(url) {
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        toast('부적 이미지를 저장했어요');
+      }
+      function fallbackDataUrl() {
+        try {
+          save(cv.toDataURL('image/png'));
+        } catch (e) {
+          toast('저장이 안 되면 이미지를 길게 눌러 주세요');
+        }
+      }
+      if (cv.toBlob) {
+        cv.toBlob(function (blob) {
+          if (!blob) { fallbackDataUrl(); return; }
+          var url = URL.createObjectURL(blob);
+          save(url);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+        }, 'image/png');
+      } else {
+        fallbackDataUrl();
+      }
+    });
+    $('#amuletBack').addEventListener('click', function () { go('result'); });
+  }
+
+  /* =========================================================
+     10. 지름신 판독기
+     ========================================================= */
+  var wheelRot = 30;
+  var WHEEL_LABELS = ['지금 질러', '하루만 더', '참으세요', '대체품', '선물하기', '내일 다시'];
+
+  function drawWheel() {
+    var cv = $('#wheelCanvas');
+    if (!cv || cv._drawn) return;
+    var N = 6;
+    var R = 300;
+    var ctx = cv.getContext('2d');
+    ctx.clearRect(0, 0, 600, 600);
+
+    for (var i = 0; i < N; i++) {
+      var a0 = (i * 60 - 90) * Math.PI / 180;
+      var a1 = ((i + 1) * 60 - 90) * Math.PI / 180;
+      ctx.beginPath();
+      ctx.moveTo(R, R);
+      ctx.arc(R, R, R - 6, a0, a1);
+      ctx.closePath();
+      ctx.fillStyle = (i % 2) ? '#33204f' : '#241537';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(239,192,106,0.32)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(R, R);
+      var mid = (a0 + a1) / 2;
+      ctx.rotate(mid);
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#ffe6b0';
+      ctx.font = '600 27px "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+      if (mid > Math.PI / 2 && mid < Math.PI * 1.5) {
+        /* 왼쪽 조각은 글자가 거꾸로 보이지 않게 뒤집어 그린다 */
+        ctx.rotate(Math.PI);
+        ctx.textAlign = 'left';
+        ctx.fillText(WHEEL_LABELS[i], -(R - 44), 0);
+      } else {
+        ctx.textAlign = 'right';
+        ctx.fillText(WHEEL_LABELS[i], R - 44, 0);
+      }
+      ctx.restore();
+    }
+
+    ctx.beginPath();
+    ctx.arc(R, R, R - 6, 0, Math.PI * 2);
+    ctx.strokeStyle = '#efc06a';
+    ctx.lineWidth = 6;
+    ctx.stroke();
+
+    /* 12시 방향 포인터가 조각의 한가운데를 향하도록 30도 돌려둔다 */
+    cv.style.transform = 'rotate(30deg)';
+    cv._drawn = true;
+  }
+
+  function showVerdict(idx) {
+    var g = GREED[idx];
+    var price = parseInt($('#greedPrice').value, 10);
+    var itemName = ($('#greedItem').value || '').trim();
+    var desc = g.desc;
+
+    if (price > 0) {
+      var cups = Math.max(1, Math.round(price / 4500));
+      desc += ' ' + price.toLocaleString('ko-KR') + '원이면 커피 ' + cups + '잔 값이에요.';
+    }
+    if (itemName) {
+      desc = '‘' + itemName + '’ 기준 판정이에요. ' + desc;
+    }
+    $('#vTitle').textContent = g.emoji + ' ' + g.title;
+    $('#vDesc').textContent = desc;
+    $('#vIndex').textContent = '지름신 지수 ' + Math.floor(10 + Math.random() * 90);
+    var v = $('#verdict');
+    v.classList.remove('is-hide');
+    setTimeout(function () {
+      try { v.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    }, 80);
+  }
+
+  function spinWheel() {
+    if (state.spinning) return;
+    state.spinning = true;
+    drawWheel();
+    var cv = $('#wheelCanvas');
+    var idx = Math.floor(Math.random() * GREED.length);
+    var prevMod = ((wheelRot % 360) + 360) % 360;
+    /* idx 조각의 한가운데가 12시 포인터에 오는 회전각 */
+    var finalMod = ((-(30 + idx * 60)) % 360 + 360) % 360;
+    var delta = ((finalMod - prevMod) + 360) % 360;
+    wheelRot += 360 * 5 + delta;
+    cv.style.transition = 'transform 2.6s cubic-bezier(.15,.9,.2,1)';
+    cv.style.transform = 'rotate(' + wheelRot + 'deg)';
+
+    var btn = $('#spinBtn');
+    btn.disabled = true;
+    btn.textContent = '\u2026';
+
+    $('#verdict').classList.add('is-hide');
+
+    setTimeout(function () {
+      showVerdict(idx);
+      state.spinning = false;
+      btn.disabled = false;
+      btn.textContent = '한 번 더';
+    }, 2650);
+  }
+
+  function initGreed() {
+    drawWheel();
+    $('#spinBtn').addEventListener('click', spinWheel);
+    $('#greedBack').addEventListener('click', function () { go('result'); });
+  }
+
+  /* =========================================================
+     11. 공유 / 다시 보기 / 기타
+     ========================================================= */
+  function buildShareText() {
+    var R = state.result;
+    if (!R) return '';
+    var s = '\uD83D\uDD2E 오늘의 금전운 ' + R.score + '점\n';
+    s += '\u201C' + R.quote + '\u201D\n';
+    s += '행운 컬러 ' + R.color.name + ' · 행운 아이템 ' + R.item.name + '\n';
+    if (state.numbers) s += '\uD83C\uDF40 오늘의 행운 번호 ' + state.numbers.join(' ') + '\n';
+    var isWeb = location.protocol === 'http:' || location.protocol === 'https:';
+    if (isWeb) s += '\n' + location.href.split('#')[0];
+    return s;
+  }
+
+  function initShare() {
+    $('#shareBtn').addEventListener('click', function () {
+      var text = buildShareText();
+      if (!text) { toast('운세를 먼저 봐주세요'); return; }
+      if (navigator.share) {
+        navigator.share({ title: '오늘의 금전운', text: text })['catch'](function (err) {
+          if (err && err.name === 'AbortError') return;
+          copyText(text).then(function () {
+            toast('공유 문구를 복사했어요. 카톡에 붙여넣기!');
+          }, function () {});
+        });
+        return;
+      }
+      copyText(text).then(function () {
+        toast('공유 문구를 복사했어요. 카톡에 붙여넣기!');
+      }, function () {
+        toast('복사가 안 되면 화면을 길게 눌러 주세요');
+      });
+    });
+  }
+
+  function initNav() {
+    $('#backBtn').addEventListener('click', function () {
+      var target = BACK[state.current];
+      if (target) go(target);
+    });
+    $('#toLotto').addEventListener('click', function () { go('lotto'); });
+    $('#toAmulet').addEventListener('click', function () { go('amulet'); });
+    $('#toGreed').addEventListener('click', function () { go('greed'); });
+    $('#restart').addEventListener('click', function () {
+      state.result = null;
+      state.numbers = null;
+      state.drawCount = 0;
+      state.lottoDrawn = false;
+      state.card = null;
+      resetCards();
+      go('start');
+    });
+    $$('.shop-item').forEach(function (b) {
+      b.addEventListener('click', function () {
+        toast('쿠팡 파트너스 링크를 연결하면 이 버튼에서 수익이 발생해요');
+      });
+    });
+  }
+
+  /* =========================================================
+     12. 시작
+     ========================================================= */
+  function init() {
+    initStart();
+    initCards();
+    initLotto();
+    initAmulet();
+    initGreed();
+    initShare();
+    initNav();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

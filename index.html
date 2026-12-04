@@ -61,6 +61,40 @@ body {
     radial-gradient(900px 760px at -14% 88%, rgba(52, 30, 96, .40), transparent 64%),
     linear-gradient(180deg, #0b0718 0%, #07050f 46%, #05030b 100%); }
 .stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+
+/* 탭별 배경 분위기 (부드럽게 교차 전환) */
+.bg::before, .bg::after {
+  content: ""; position: absolute; inset: 0; opacity: 0;
+  transition: opacity .7s ease;
+}
+/* 선물 — 딥 로즈·버건디 + 샴페인 골드 */
+.bg::before { background:
+    radial-gradient(1000px 700px at 50% -18%, rgba(214, 92, 128, .40), transparent 62%),
+    radial-gradient(760px 560px at 106% 8%, rgba(245, 214, 160, .24), transparent 58%),
+    radial-gradient(900px 760px at -14% 88%, rgba(122, 22, 58, .46), transparent 64%),
+    linear-gradient(180deg, #210610 0%, #15040a 46%, #0a0205 100%); }
+/* 로또·부적 — 딥 에메랄드·포레스트 그린 + 금 */
+.bg::after { background:
+    radial-gradient(1000px 700px at 50% -18%, rgba(48, 170, 124, .34), transparent 62%),
+    radial-gradient(760px 540px at 104% 8%, rgba(232, 196, 122, .20), transparent 58%),
+    radial-gradient(900px 760px at -14% 88%, rgba(10, 80, 62, .48), transparent 64%),
+    linear-gradient(180deg, #05170f 0%, #04110c 46%, #020806 100%); }
+body[data-tab="gift"] .bg::before { opacity: 1; }
+body[data-tab="lotto"] .bg::after { opacity: 1; }
+/* 상단 바도 같은 분위기로 물들임 */
+.topbar, .tabs { transition: background-color .7s ease; }
+body[data-tab="gift"] .topbar { background-color: rgba(33, 6, 16, .84); }
+body[data-tab="gift"] .tabs { background-color: rgba(33, 6, 16, .90); }
+body[data-tab="lotto"] .topbar { background-color: rgba(5, 23, 15, .84); }
+body[data-tab="lotto"] .tabs { background-color: rgba(5, 23, 15, .90); }
+/* 카드·허브 버튼도 같은 분위기로 살짝 물들임 (box-shadow inset = 부드럽게 전환) */
+.card, .hub-item { transition: box-shadow .7s ease; }
+body[data-tab="gift"] .card,
+body[data-tab="gift"] .hub-item {
+  box-shadow: inset 0 0 0 2000px rgba(104, 26, 48, .52), 0 22px 46px -30px rgba(0, 0, 0, .95); }
+body[data-tab="lotto"] .card,
+body[data-tab="lotto"] .hub-item {
+  box-shadow: inset 0 0 0 2000px rgba(6, 52, 38, .52), 0 22px 46px -30px rgba(0, 0, 0, .95); }
 .stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: .38;
   box-shadow: 0 0 4px rgba(255, 255, 255, .8); animation: twinkle 5.6s ease-in-out infinite; }
 .stars i.g { background: var(--gold-hi); box-shadow: 0 0 6px rgba(255, 233, 184, .9); }
@@ -108,14 +142,15 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .tab {
   display: flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap;
-  padding: 8px 3px; border: 1px solid transparent; border-radius: 11px;
-  background: none; color: #a99ec2; font-family: inherit; font-size: 11.5px; font-weight: 700;
-  letter-spacing: -.035em; cursor: pointer; transition: color .2s, background .2s, border-color .2s;
+  padding: 8px 3px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 11px;
+  background: rgba(255, 255, 255, .075); color: #e2d9f2; font-family: inherit; font-size: 11.5px; font-weight: 700;
+  letter-spacing: -.035em; cursor: pointer; transition: color .2s, background .2s, border-color .2s, box-shadow .2s;
 }
-.tab span.ico { font-size: 12px; opacity: .85; }
+.tab span.ico { font-size: 12px; opacity: .95; }
 .tab.on { color: #2a1a06; background: linear-gradient(135deg, #ffe6b8, #dcb26a);
-  border-color: rgba(255, 233, 184, .8); box-shadow: 0 8px 18px -12px rgba(232, 196, 122, .9); }
-.tab:not(.on):active { background: rgba(255, 255, 255, .06); }
+  border-color: rgba(255, 233, 184, .9); box-shadow: 0 8px 18px -12px rgba(232, 196, 122, .9), 0 0 0 1px rgba(255, 233, 184, .25) inset; }
+.tab:not(.on):hover { background: rgba(255, 255, 255, .13); border-color: rgba(255, 255, 255, .38); color: #fff; }
+.tab:not(.on):active { background: rgba(255, 255, 255, .10); }
 
 main { padding-top: 20px; }
 
@@ -631,7 +666,17 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2699134953752021" crossorigin="anonymous"></script>
 </head>
-<body>
+<body data-tab="saju">
+<script>/* 탭별 배경 분위기를 첫 화면부터 바로 적용 (?tab=gift|lotto) */
+(function () {
+  try {
+    var q = String(location.search || '').replace(/^\?/, '');
+    var m = /(?:^|&)tab=([^&]*)/.exec(q);
+    var t = m ? decodeURIComponent(m[1]).toLowerCase() : '';
+    if (t === 'gift' || t === 'lotto' || t === 'saju') document.body.setAttribute('data-tab', t);
+  } catch (e) {}
+})();
+</script>
 <div class="bg" aria-hidden="true"></div>
 <div class="stars" id="stars" aria-hidden="true"></div>
 
@@ -2119,6 +2164,7 @@ function tabOf(s) {
 function go(id) {
   state.screen = id;
   LAST[tabOf(id)] = id;
+  document.body.setAttribute('data-tab', tabOf(id));
   $$('.screen').forEach(function (s) { s.classList.toggle('on', s.id === 'screen-' + id); });
   $$('.tab').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === tabOf(id)); });
   var back = $('#backBtn');
@@ -2138,12 +2184,41 @@ function initTabs() {
     b.addEventListener('click', function () {
       var t = b.getAttribute('data-tab');
       go(LAST[t]);
+      syncUrlTab(t);
     });
   });
   $('#backBtn').addEventListener('click', function () {
     var p = PARENT[state.screen];
     if (p) go(p);
   });
+}
+
+/* URL ?tab=gift | ?tab=lotto | ?tab=saju 로 바로 열기 */
+var TAB_START = { saju: 's-start', gift: 'g-form', lotto: 'l-hub' };
+
+function urlTab() {
+  var q = String(location.search || '').replace(/^\?/, '');
+  var m = /(?:^|&)tab=([^&]*)/.exec(q);
+  if (!m) return '';
+  var t = '';
+  try { t = decodeURIComponent(m[1]).toLowerCase(); } catch (e) { t = m[1].toLowerCase(); }
+  return TAB_START[t] ? t : '';
+}
+
+function syncUrlTab(t) {
+  if (!TAB_START[t] || !history.replaceState) return;
+  try {
+    var u = new URL(location.href);
+    u.searchParams.set('tab', t);
+    history.replaceState(null, '', u.pathname + u.search + u.hash);
+  } catch (e) {}
+}
+
+function initRoute() {
+  var t = urlTab();
+  if (!t) return;
+  go(TAB_START[t]);
+  window.scrollTo(0, 0);
 }
 
 /* =========================================================
@@ -3659,6 +3734,7 @@ function init() {
   initShare();
   initGuardian();
   initNav();
+  initRoute();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

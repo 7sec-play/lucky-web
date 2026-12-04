@@ -191,7 +191,7 @@ h1 em { font-style: normal; background: linear-gradient(112deg, #fff4d8, var(--g
 .label span { font-size: 10px; font-weight: 600; color: var(--muted); border: 1px solid rgba(255, 255, 255, .12);
   padding: 2px 7px; border-radius: 6px; }
 .field + .field { margin-top: 15px; }
-input[type="date"], input[type="text"], input[type="number"], select {
+input[type="date"], input[type="text"], input[type="number"], input[type="tel"], select {
   width: 100%; height: 49px; padding: 0 13px; border: 1px solid rgba(255, 255, 255, .12);
   border-radius: 13px; background: rgba(6, 4, 14, .6); color: #fff; font-family: inherit;
   font-size: 15px; outline: none; transition: border-color .2s, box-shadow .2s; color-scheme: dark;
@@ -214,6 +214,12 @@ input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); opaci
 .birth-picker select.is-empty { color: #a99ec2; }
 .birth-picker select:focus { color: #fff; }
 .birth-picker select option { color: #fff; background: #140d24; font-size: 16px; }
+/* 생년월일 직접 입력 — 숫자 8자리 (아래 선택 상자와 양방향 동기화) */
+input.birth-type { height: 46px; margin-bottom: 8px; font-size: 16px; font-weight: 600;
+  letter-spacing: .09em; font-variant-numeric: tabular-nums; }
+input.birth-type::placeholder { font-size: 12.5px; font-weight: 400; letter-spacing: 0; }
+.birth-type-note { margin: -1px 0 8px; font-size: 11.5px; line-height: 1.55; color: #e8c47a; }
+.birth-type-note[hidden] { display: none; }
 input[type="number"] { -moz-appearance: textfield; }
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
@@ -693,6 +699,10 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
 
         <div class="field">
           <label class="label" for="birthY">생년월일 <span>필수</span></label>
+          <input class="birth-type" id="birthType" type="tel" inputmode="numeric" autocomplete="off"
+            maxlength="10" aria-label="생년월일 숫자 8자리 직접 입력" aria-describedby="birthHint"
+            placeholder="직접 입력 (예: 19801101 또는 아래에서 선택)">
+          <p class="birth-type-note" id="birthTypeNote" hidden></p>
           <div class="birth-picker" id="birthPicker" role="group" aria-label="생년월일" aria-describedby="birthHint">
             <select id="birthY" aria-label="태어난 연도"></select>
             <select id="birthM" aria-label="태어난 월"></select>
@@ -1028,6 +1038,10 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
             <button type="button" data-gcal="solar" class="on">양력</button>
             <button type="button" data-gcal="lunar">음력</button>
           </div>
+          <input class="birth-type" id="gBirthType" type="tel" inputmode="numeric" autocomplete="off"
+            maxlength="10" aria-label="상대 생년월일 숫자 8자리 직접 입력"
+            placeholder="직접 입력 (예: 19801101 또는 아래에서 선택)">
+          <p class="birth-type-note" id="gBirthTypeNote" hidden></p>
           <div class="birth-picker" id="gBirthPicker" role="group" aria-label="상대 생년월일">
             <select id="gBirthY" aria-label="상대 태어난 연도"></select>
             <select id="gBirthM" aria-label="상대 태어난 월"></select>
@@ -2473,6 +2487,67 @@ function focusMissingBirth(prefix) {
   }
 }
 
+/* 생년월일 직접 입력(숫자 8자리) ↔ 년·월·일 선택 상자 양방향 동기화 */
+function digitsOnly(str) { return String(str || '').replace(/[^0-9]/g, ''); }
+function ensureYearOption(sel, y) {
+  var v = String(y);
+  var opts = Array.prototype.slice.call(sel.options);
+  for (var i = 0; i < opts.length; i++) if (opts[i].value === v) return;
+  var opt = document.createElement('option');
+  opt.value = v; opt.textContent = v + '년';
+  var before = null;
+  for (var j = 0; j < opts.length; j++) {
+    var ov = parseInt(opts[j].value, 10);
+    if (!isNaN(ov) && ov < y) { before = opts[j]; break; }
+  }
+  if (before) sel.insertBefore(opt, before); else sel.appendChild(opt);
+}
+function setBirthTypeNote(prefix, msg) {
+  var note = $('#' + prefix + 'TypeNote');
+  if (!note) return;
+  note.textContent = msg || '';
+  note.hidden = !msg;
+}
+function syncBirthTypeFromSelects(prefix) {
+  var input = $('#' + prefix + 'Type');
+  if (!input) return;
+  var v = birthDateValue(prefix);
+  input.value = v ? String(v.y) + pad2(v.m) + pad2(v.d) : '';
+}
+function applyBirthType(prefix, lunar) {
+  var input = $('#' + prefix + 'Type');
+  if (!input) return;
+  var raw = digitsOnly(input.value);
+  if (!raw) { setBirthTypeNote(prefix, ''); return; }
+  if (raw.length < 8) {
+    setBirthTypeNote(prefix, '숫자 8자리를 넣으면 아래 연·월·일이 자동으로 맞춰져요.');
+    return;
+  }
+  raw = raw.slice(0, 8);
+  var y = parseInt(raw.slice(0, 4), 10);
+  var m = parseInt(raw.slice(4, 6), 10);
+  var d = parseInt(raw.slice(6, 8), 10);
+  var now = new Date();
+  if (y < 1900 || y > now.getFullYear()) { setBirthTypeNote(prefix, '연도는 1900년부터 올해까지 넣을 수 있어요.'); return; }
+  if (m < 1 || m > 12) { setBirthTypeNote(prefix, '월은 1~12 사이로 넣어 주세요.'); return; }
+  if (d < 1) { setBirthTypeNote(prefix, '일을 다시 확인해 주세요.'); return; }
+  var max = lunar ? 30 : birthDayMax(y, m, false);
+  var msg = '';
+  if (d > max) { msg = m + '월은 ' + max + '일까지라 ' + max + '일로 맞췄어요.'; d = max; }
+  if (!msg && Date.UTC(y, m - 1, d) > Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) {
+    msg = '오늘보다 뒤 날짜예요. 한 번 더 확인해 주세요.';
+  }
+  ensureYearOption($('#' + prefix + 'Y'), y);
+  $('#' + prefix + 'Y').value = String(y);
+  $('#' + prefix + 'M').value = String(m);
+  refreshBirthDays(prefix, lunar);
+  $('#' + prefix + 'D').value = String(d);
+  syncEmptyState($('#' + prefix + 'Y'));
+  syncEmptyState($('#' + prefix + 'M'));
+  syncEmptyState($('#' + prefix + 'D'));
+  setBirthTypeNote(prefix, msg);
+}
+
 function initSajuForm() {
   var today = new Date();
   fillBirthYears($('#birthY'));
@@ -2483,9 +2558,14 @@ function initSajuForm() {
       if (this.id !== 'birthD') refreshBirthDays('birth', state.lunar);
       syncEmptyState(this);
       updateLeapUI();
+      syncBirthTypeFromSelects('birth');
     });
   });
   $$('#birthPicker select').forEach(syncEmptyState);
+  $('#birthType').addEventListener('input', function () {
+    applyBirthType('birth', state.lunar);
+    updateLeapUI();
+  });
 
   $$('#calSeg button').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -2494,6 +2574,7 @@ function initSajuForm() {
       state.lunar = b.getAttribute('data-cal') === 'lunar';
       refreshBirthDays('birth', state.lunar);
       updateLeapUI();
+      syncBirthTypeFromSelects('birth');
       $('#birthHint').textContent = state.lunar
         ? '음력 생일을 그대로 골라 주세요. 윤달이 있는 해에는 윤달도 고를 수 있어요.'
         : '입력한 정보는 저장되지 않고 이 화면에서만 계산돼요.';
@@ -3027,9 +3108,13 @@ function initGiftForm() {
     sel.addEventListener('change', function () {
       if (this.id !== 'gBirthD') refreshBirthDays('gBirth', info.birth.lunar);
       syncEmptyState(this);
+      syncBirthTypeFromSelects('gBirth');
     });
   });
   $$('#gBirthPicker select').forEach(syncEmptyState);
+  $('#gBirthType').addEventListener('input', function () {
+    applyBirthType('gBirth', info.birth.lunar);
+  });
 
   $$('#relChips .chip').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -3067,6 +3152,7 @@ function initGiftForm() {
       b.classList.add('on');
       info.birth.lunar = b.getAttribute('data-gcal') === 'lunar';
       refreshBirthDays('gBirth', info.birth.lunar);
+      syncBirthTypeFromSelects('gBirth');
     });
   });
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0a13">
-<meta name="description" content="7초 연구소 — 생년월일과 태어난 시간으로 보는 음양오행 사주. 오늘의 금전운, 개운 음식과 차, 원석 처방, 상대방 맞춤 선물 추천까지 설치 없이 무료로.">
+<meta name="description" content="7초 연구소 — 생년월일과 태어난 시간으로 보는 음양오행 사주. 오늘의 금전운, 개운 음식과 차, 원석 처방, 사주로 고르는 맞춤 선물 추천까지 설치 없이 무료로.">
 <meta name="format-detection" content="telephone=no">
 <title>7초 연구소 · 음양오행 사주 &amp; 오늘의 재물운 · 선물 처방</title>
 <style>
@@ -693,7 +693,7 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
 
   <nav class="tabs" id="tabs" aria-label="메뉴">
     <button class="tab on" type="button" data-tab="saju"><span class="ico" aria-hidden="true">&#128302;</span> 내 사주·금전운</button>
-    <button class="tab" type="button" data-tab="gift"><span class="ico" aria-hidden="true">&#127873;</span> 그 사람 맞춤 선물</button>
+    <button class="tab" type="button" data-tab="gift"><span class="ico" aria-hidden="true">&#127873;</span> 사주 맞춤 선물</button>
     <button class="tab" type="button" data-tab="lotto"><span class="ico" aria-hidden="true">&#127921;</span> 로또·부적</button>
   </nav>
 
@@ -1004,7 +1004,7 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
         <h3 class="h3">오늘의 기운, 이렇게 이어가세요</h3>
         <button class="btn primary big" id="toGift" type="button">
           <span class="big-ico" aria-hidden="true">&#127873;</span>
-          <span class="big-text"><b>그 사람 맞춤 선물 처방</b><small>상대의 부족한 오행을 채우는 선물</small></span>
+          <span class="big-text"><b>사주로 고르는 맞춤 선물</b><small>선물 받으실 분의 부족한 오행을 채우는 선물</small></span>
           <span class="chev" aria-hidden="true">&rarr;</span>
         </button>
         <div class="duo-btns">
@@ -1048,8 +1048,8 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
     <section class="screen" id="screen-g-form">
       <div class="gift-hero">
         <p class="kicker">GIFT PRESCRIPTION · 상대 사주</p>
-        <h1>그 사람에게 <em>지금 필요한</em><br>선물은 따로 있어요</h1>
-        <p class="lede">받는 사람의 생년월일로 오행을 읽고, 부족한 기운을 채워주는 선물 3가지를 처방해 드려요.</p>
+        <h1>선물 받으실 분에게 <em>지금 필요한</em><br>선물은 따로 있어요</h1>
+        <p class="lede">선물 받으실 분의 생년월일로 오행을 읽고, 부족한 기운을 채워주는 선물 3가지를 처방해 드려요.</p>
       </div>
 
       <div class="card">
@@ -1064,7 +1064,7 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
         </div>
 
         <div class="field">
-          <div class="label">받는 분 성별 <span>선택</span></div>
+          <div class="label">받으실 분 성별 <span>선택</span></div>
           <div class="chips" id="gGenderChips">
             <button class="chip pick" type="button" data-gender="f">여성</button>
             <button class="chip pick" type="button" data-gender="m">남성</button>
@@ -1082,7 +1082,7 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
         </div>
 
         <div class="field" id="gDateField">
-          <div class="label">상대 생년월일 <span>필수</span></div>
+          <div class="label">선물 받으실 분 생년월일 <span>필수</span></div>
           <div class="seg seg-mini" id="gCalSeg" style="margin-bottom:8px">
             <button type="button" data-gcal="solar" class="on">양력</button>
             <button type="button" data-gcal="lunar">음력</button>
@@ -1120,7 +1120,7 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
         </div>
 
         <button class="btn primary" id="giftBtn" type="button">선물 처방 받기 <span aria-hidden="true">&rarr;</span></button>
-        <p class="hint">상대의 생년월일은 저장되지 않고 이 화면에서만 쓰여요.</p>
+        <p class="hint">받으실 분의 생년월일은 저장되지 않고 이 화면에서만 쓰여요.</p>
       </div>
 
       <div class="ad" data-ad="gift-top" role="complementary" aria-label="광고 자리">
@@ -1139,7 +1139,7 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
       </div>
 
       <div class="card">
-        <div class="sec-head"><h3>이 사람의 오행과 성향</h3><span class="ln"></span></div>
+        <div class="sec-head"><h3>받으실 분의 오행과 성향</h3><span class="ln"></span></div>
         <dl class="kv" id="giftKv"></dl>
         <div class="bars" id="giftBars" style="margin-top:10px"></div>
         <p class="rel-body" id="giftPersona" style="margin-top:10px"></p>
@@ -2042,7 +2042,7 @@ var GIFT_ITEMS = [
     why: '지갑 색은 돈의 기운과 통한다고 봐요. 화가 부족한 사람에게는 붉은 계열이 지출의 리듬을 살려 줍니다.' },
 
   { el: '화', icon: '🌹', name: '브랜드 향수 50~100ml', min: 90000, max: 200000, rel: ['연인', '친구'],
-    why: '향은 그 사람의 존재감을 만드는 가장 조용한 방법이에요. 자기표현이 서툰 사람에게 특히 잘 맞는 처방입니다.' },
+    why: '향은 선물 받으실 분의 존재감을 만드는 가장 조용한 방법이에요. 자기표현이 서툰 사람에게 특히 잘 맞는 처방입니다.' },
   { el: '화', icon: '🕯', name: '아로마 캔들 · 디퓨저 프리미엄 세트', min: 70000, max: 150000, rel: ['연인', '부모', '직장'],
     why: '불과 향을 함께 담은 세트는 화의 기운을 방 안 가득 채워요. 손님이 오는 집, 모임이 많은 사람에게 좋습니다.' },
 
@@ -2145,8 +2145,8 @@ var TITLES = {
   's-start': '음양오행 사주 · 오늘의 재물운',
   's-pick': '염원 타로 · 음양오행 사주',
   's-result': '내 사주 · 오늘의 재물운',
-  'g-form': '그 사람 맞춤 선물 · 오행 선물 처방',
-  'g-result': '선물 처방 · 그 사람 맞춤 선물',
+  'g-form': '사주로 고르는 맞춤 선물 · 오행 선물 처방',
+  'g-result': '선물 처방 · 사주로 고르는 맞춤 선물',
   'l-hub': '로또·부적 · 오늘의 기운',
   'l-lotto': '사주 로또번호 · 오늘의 기운',
   'l-amulet': '재물운 부적 · 오늘의 기운',

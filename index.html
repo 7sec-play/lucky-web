@@ -390,6 +390,7 @@ body:not(.ads-on) .ad[data-ad] { display: none !important; }
   border: 1px solid rgba(222, 194, 150, .3); border-radius: 999px; font-size: 11px; font-weight: 700; color: #e7d7b6;
   background: rgba(222, 194, 150, .07); }
 .iljin-line b { color: var(--gold-hi); font-family: var(--serif); font-size: 13px; }
+.res-trust { margin: 8px 0 12px; font-size: 10.5px; line-height: 1.6; color: #9d92b6; word-break: keep-all; }
 
 .gauge-wrap { position: relative; width: 178px; height: 178px; margin: 2px auto 0; }
 .gauge { width: 100%; height: 100%; transform: rotate(-90deg); }
@@ -1072,7 +1073,7 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
 
     <!-- ================= 사주 · 염원 타로 ================= -->
     <section class="screen" id="screen-s-pick">
-      <p class="kicker">STEP 2 · 염원 담아 카드 뒤집기</p>
+      <p class="kicker">염원 타로 · 카드 세 장 뒤집기</p>
       <h2 class="h2">고민을 적고,<br>카드 세 장을 뒤집어 보세요</h2>
       <p class="sub">적지 않아도 괜찮아요. 끌리는 카드 세 장만 뒤집으면 됩니다.</p>
 
@@ -1154,6 +1155,7 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
       <div class="res-head">
         <p class="res-date" id="resDate"></p>
         <p class="iljin-line" id="resIljin"></p>
+        <p class="res-trust" id="resTrust">사주 명식과 오늘의 일진은 하루 동안 같아서, 다시 보셔도 같은 풀이가 나와요.</p>
       </div>
 
       <div class="gauge-wrap">
@@ -2820,7 +2822,9 @@ function computeSaju() {
   var seedKey = state.birth
     ? [state.birth.y, state.birth.m, state.birth.d, state.birth.hour, state.birth.lunar ? 1 : 0].join('-')
     : 'nobirth-' + dateKey(now);
-  var seed = hashStr(seedKey + '|' + dateKey(now) + '|' + (state.card ? state.card.id : 'noc'));
+  /* 카드(state.card)는 seed에 넣지 않는다 — 같은 생년월일·음양력·시간·성별·날짜면
+     오늘 운세·신년·평생·타이밍이 몇 번을 반복해도 100% 같은 결과가 나오도록. */
+  var seed = hashStr(seedKey + '|' + dateKey(now));
   state.saju = sj;
   state.today = today;
   state.result = buildReading(sj, today, seed, state.noBirth);
@@ -2835,6 +2839,11 @@ function paintResult() {
   var t = R.today;
 
   $('#resDate').textContent = dateKo(now) + ' · ' + currentTermLabel(now.getTime()) + ' 무렵';
+  if ($('#resTrust')) {
+    $('#resTrust').textContent = R.noBirth
+      ? '오늘의 일진은 하루 동안 같아서, 다시 보셔도 같은 풀이가 나와요.'
+      : '사주 명식과 오늘의 일진은 하루 동안 같아서, 다시 보셔도 같은 풀이가 나와요.';
+  }
   $('#resIljin').innerHTML = '오늘은 <b>' + t.stemH + t.branchH + '</b> ' + t.stem + t.branch + '일 · ' +
     t.stemEl + '(' + EL_H[t.stemEl] + ')' + (t.stemEl === t.branchEl ? '' : '·' + t.branchEl + '(' + EL_H[t.branchEl] + ')') + '의 기운';
 
@@ -3999,8 +4008,9 @@ function initSajuForm() {
     state.hour = state.birth.hour;
     state.card = null;
     resetCards();
-    $('#skipCardBtn').textContent = '카드 없이 사주만 보기';
-    go('s-pick');
+    /* 사주는 카드 없이 바로 결과로 — 같은 명식·같은 날이면 몇 번을 봐도 같은 풀이 */
+    if (!computeSaju()) { toast('입력을 다시 확인해 주세요'); return; }
+    go('s-result');
   });
 
   $('#tarotOnlyBtn').addEventListener('click', function () {

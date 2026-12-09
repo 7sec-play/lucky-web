@@ -3334,7 +3334,7 @@ function buildTiming(sj, gender) {
       months: marryMonths.length ? marryMonths.join('월·') + '월 무렵' : '그해 하반기, 사람이 이어 주는 자리',
       fitLabel: '잘 맞는 상대의 기운',
       fit: '일간 ' + sj.dayMaster + '(' + dmEl + ')과 합이 되는 ' + HAP_STEM[sj.dayMaster] + ' 기운, 그리고 당신에게 모자란 ' + lack + '(' + EL_H[lack] + ') 기운을 가진 사람이 편안합니다. ' + ELEM_DATA[lack].nature + ' 같은 성향 — 조용히 채워 주는 쪽이에요.',
-      caution: '넘치는 ' + over + ' 기운이 관계에서 ' + CAUTION_OVER[over] + '로 나타날 수 있어요. 내 기운이 겹치는 해(복음)에는 감정이 앞서기 쉬우니 서두르지 마세요.',
+      caution: '넘치는 ' + over + ' 기운이 관계에서 ' + CAUTION_OVER[over] + '으로 나타날 수 있어요. 내 기운이 겹치는 해(복음)에는 감정이 앞서기 쉬우니 서두르지 마세요.',
       tip: '결혼은 시기보다 준비가 먼저예요. 문이 열리는 해의 6개월 전부터 만남의 자리를 늘려 두면 그해가 헛되지 않습니다.'
     },
     {
@@ -3346,7 +3346,7 @@ function buildTiming(sj, gender) {
       monthsLabel: '움직이기 좋은 달',
       months: moveMonths.length ? moveMonths.join('월·') + '월 무렵' : '이동수가 도는 해의 봄·가을',
       fitLabel: '방향 · 환경',
-      fit: '모자란 ' + lack + '(' + EL_H[lack] + ') 기운을 채우는 쪽이 좋아요 — ' + ELEM_DATA[lack].dir + '쪽, ' + ELEM_ENV[lack] + '. 지금 사는 곳에서 그 방향으로 반 칸만 옮겨도 답답함이 덜해집니다.',
+      fit: '모자란 ' + lack + '(' + EL_H[lack] + ') 기운을 채우는 쪽이 좋아요 — ' + ELEM_DATA[lack].dir + ', ' + ELEM_ENV[lack] + '. 지금 사는 곳에서 그 방향으로 반 칸만 옮겨도 답답함이 덜해집니다.',
       caution: '이사는 계약서와 잔금 일정이 겹치는 달을 피하세요. 충(沖)이 도는 달에는 말이 오가다 일이 틀어지기 쉬워요.',
       tip: '이사 날짜는 이사수 해의 ' + (moveMonths.length ? moveMonths[0] + '월' : '봄') + ' 안에서, 비가 오지 않는 평일 오전이 좋아요.'
     },
@@ -3560,7 +3560,7 @@ function setMode(m, silent) {
     var tt = state.result.today;
     txt = '오늘 ' + tt.stem + tt.branch + '일 · ' + state.result.godKey + ' ' + state.result.god.hanja + ' — ' + state.result.god.sub;
   } else if (m === 'ny' && state.ny) {
-    txt = '2027 총운 ' + state.ny.score + '점 · 가장 좋은 달 ' + state.ny.best[0].month + '월, 조심할 달 ' + state.ny.worst[0].month + '월';
+    txt = '2027 총운 ' + state.ny.score + '점 · 가장 좋은 달 ' + state.ny.best.map(function (m) { return m.month; }).join('·') + '월, 조심할 달 ' + state.ny.worst.map(function (m) { return m.month; }).join('·') + '월';
   } else if (m === 'life' && state.life) {
     txt = '대운은 ' + state.life.dw.startAge + '세부터 ' + (state.life.dw.dir > 0 ? '순행' : '역행') + ' · ' + state.life.peak.age + '세 무렵이 가장 크게 트입니다';
   } else if (state.timing) {

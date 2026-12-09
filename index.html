@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0a13">
-<meta name="description" content="7초 연구소 — 생년월일과 태어난 시간으로 보는 음양오행 사주. 오늘의 금전운, 개운 음식과 차, 원석 처방, 사주로 고르는 맞춤 선물 추천까지 설치 없이 무료로.">
+<meta name="description" content="7초 연구소 — 생년월일과 태어난 시간으로 보는 음양오행 사주. 오늘의 금전운부터 신년운세, 평생 사주, 결혼·이사·이직 시기(인생 타이밍), 개운 음식과 원석 처방, 사주로 고르는 맞춤 선물 추천까지 설치 없이 무료로.">
 <meta name="format-detection" content="telephone=no">
-<title>7초 연구소 · 음양오행 사주 &amp; 오늘의 재물운 · 선물 처방</title>
+<title>7초 연구소 · 음양오행 사주 — 오늘 운세·신년운세·평생 사주·인생 타이밍</title>
 <style>
 /* ============================================================
    음양오행 사주 — mobile first, single file
@@ -305,6 +305,34 @@ body:not(.ads-on) .ad[data-ad] { display: none !important; }
 .hero .orn::before, .hero .orn::after { content: ""; height: 1px; flex: 1;
   background: linear-gradient(90deg, transparent, rgba(222, 194, 150, .5), transparent); }
 .form-card .btn.primary { margin-top: 15px; }
+
+/* 시작 화면 — 4가지 사주 모드 미리 고르기 */
+.mode-pick { margin: 2px 0 20px; }
+.mp-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 0 0 8px 2px;
+  font-size: 11.5px; font-weight: 700; letter-spacing: -.01em; color: #cfc3e6; }
+.mp-label span { font-size: 10px; font-weight: 600; letter-spacing: 0; color: #8b80a2; }
+.mp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.mp-chip {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  padding: 10px 11px; border-radius: 13px; text-align: left; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .035);
+  font-family: inherit; transition: border-color .18s, background .18s, transform .18s;
+}
+.mp-chip b { font-size: 12.5px; font-weight: 800; letter-spacing: -.02em; color: #e7dcc9; line-height: 1.3; }
+.mp-chip small { font-size: 10px; font-weight: 600; color: #8b80a2; letter-spacing: -.01em; }
+.mp-chip.on {
+  border-color: rgba(222, 194, 150, .58);
+  background: linear-gradient(135deg, rgba(238, 217, 182, .2), rgba(201, 164, 105, .07));
+  box-shadow: 0 8px 18px -14px rgba(222, 194, 150, .8);
+}
+.mp-chip.on b { color: #f8e7c6; }
+.mp-chip.on small { color: #c3b192; }
+.mp-chip:active { transform: scale(.985); }
+@media (max-width: 359px) {
+  .mp-chip { padding: 9px 9px; }
+  .mp-chip b { font-size: 11.5px; }
+  .mp-chip small { font-size: 9.5px; }
+}
 
 .seg-note { margin: 7px 0 0; font-size: 10.5px; color: #7c7194; }
 .seg-mini { padding: 3px; }
@@ -659,7 +687,7 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
 /* ============================================================
-   사주 모드 확장 — 2027 신년운세 · 평생 사주 · 인생 타이밍
+   사주 모드 확장 — 신년운세 · 평생 사주 · 인생 타이밍
    (눈 편한 저채도 · 골드 포인트 · 390px 기준)
    ============================================================ */
 
@@ -721,7 +749,7 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
   border-left: 2px solid var(--gold);
 }
 
-/* 2027 히어로 */
+/* 신년운세 히어로 */
 .ny-hero {
   position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px;
   padding: 16px 15px; border-radius: 20px;
@@ -900,12 +928,12 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
 <div class="app">
   <header class="topbar">
     <button class="icon-btn is-hidden" id="backBtn" type="button" aria-label="뒤로 가기">&#8592;</button>
-    <div class="brand"><span class="mark" aria-hidden="true">&#10022;</span> 명리 · 오늘의 기운</div>
+    <div class="brand"><span class="mark" aria-hidden="true">&#10022;</span> 명리 · 사주 풀이</div>
     <div class="free">무료</div>
   </header>
 
   <nav class="tabs" id="tabs" aria-label="메뉴">
-    <button class="tab on" type="button" data-tab="saju"><span class="ico" aria-hidden="true">&#128302;</span> 내 사주·금전운</button>
+    <button class="tab on" type="button" data-tab="saju"><span class="ico" aria-hidden="true">&#128302;</span> 내 사주</button>
     <button class="tab" type="button" data-tab="gift"><span class="ico" aria-hidden="true">&#127873;</span> 사주 맞춤 선물</button>
     <button class="tab" type="button" data-tab="lotto"><span class="ico" aria-hidden="true">&#127921;</span> 로또·부적</button>
   </nav>
@@ -915,9 +943,19 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
     <!-- ================= 사주 · 시작 ================= -->
     <section class="screen on" id="screen-s-start">
       <div class="hero">
-        <p class="kicker">음양오행 사주 &times; 오늘의 일진</p>
-        <h1>오늘, 내 <em>오행</em>이<br>돈을 부르는 날일까?</h1>
-        <p class="lede">태어난 날과 시간으로 만드는 사주 명식.<br>오늘의 일진과 맞물려 흐르는 재물운을 풀어드려요.</p>
+        <p class="kicker">오늘 운세 · 신년운세 · 평생 사주 · 인생 타이밍</p>
+        <h1>내 사주, <em>오늘</em>부터<br>평생 흐름까지</h1>
+        <p class="lede">태어난 날과 시간으로 보는 내 사주.<br>오늘의 기운부터 신년운세, 평생 사주,<br>결혼·이사 시기까지 한 번에 풀어드려요.</p>
+      </div>
+
+      <div class="mode-pick">
+        <p class="mp-label">무엇이 궁금한가요? <span>고른 결과로 바로 열려요</span></p>
+        <div class="mp-grid" id="startModes" role="group" aria-label="사주 보기 모드">
+          <button class="mp-chip on" type="button" data-mode="today" aria-pressed="true"><b>오늘 운세</b><small>오늘 하루 금전·일진</small></button>
+          <button class="mp-chip" type="button" data-mode="ny" aria-pressed="false"><b>신년운세</b><small>한 해 12개월 흐름</small></button>
+          <button class="mp-chip" type="button" data-mode="life" aria-pressed="false"><b>평생 사주</b><small>타고난 기질·대운</small></button>
+          <button class="mp-chip" type="button" data-mode="timing" aria-pressed="false"><b>인생 타이밍</b><small>결혼·이사·이직 시기</small></button>
+        </div>
       </div>
 
       <div class="emblem" aria-hidden="true">
@@ -1004,7 +1042,7 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
           </div>
         </div>
 
-        <button class="btn primary" id="sajuBtn" type="button">내 사주·금전운 보기 <span aria-hidden="true">&rarr;</span></button>
+        <button class="btn primary" id="sajuBtn" type="button">오늘 운세 보기 <span aria-hidden="true">&rarr;</span></button>
         <button class="btn text" id="tarotOnlyBtn" type="button">생년월일 없이 타로만 보기</button>
       </div>
 
@@ -1023,6 +1061,9 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
         <span class="chip">사주 명식</span>
         <span class="chip">오행 밸런스</span>
         <span class="chip">오늘 일진 궁합</span>
+        <span class="chip">신년운세 12개월</span>
+        <span class="chip">평생 사주·대운</span>
+        <span class="chip">결혼·이사 시기</span>
         <span class="chip">개운 음식·차</span>
         <span class="chip">원석 처방</span>
         <span class="chip">로또·부적</span>
@@ -1087,7 +1128,7 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
       <!-- 모드 전환 -->
       <div class="mode-bar" id="modeBar" role="tablist" aria-label="사주 보기 모드">
         <button class="mode-tab on" type="button" data-mode="today" role="tab" aria-selected="true">오늘 운세</button>
-        <button class="mode-tab" type="button" data-mode="ny" role="tab" aria-selected="false">2027 신년</button>
+        <button class="mode-tab" type="button" data-mode="ny" role="tab" aria-selected="false">신년</button>
         <button class="mode-tab" type="button" data-mode="life" role="tab" aria-selected="false">평생 사주</button>
         <button class="mode-tab" type="button" data-mode="timing" role="tab" aria-selected="false">인생 타이밍</button>
       </div>
@@ -1240,13 +1281,13 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
 
       </div><!-- /panel-today -->
 
-      <!-- ================= 2027 신년운세 ================= -->
+      <!-- ================= 신년운세 ================= -->
       <div class="mode-panel" id="panel-ny">
         <div class="ny-hero">
           <div class="ny-hero-l">
-            <p class="ny-kicker">다가오는 새해 · 정미년(丁未)</p>
-            <p class="ny-year">2027</p>
-            <p class="ny-sub">정(丁) <b>화(火)</b> · 미(未) <b>토(土)</b> — 불이 흙을 데우는 해</p>
+            <p class="ny-kicker" id="nyKicker">다가오는 새해</p>
+            <p class="ny-year" id="nyYear"></p>
+            <p class="ny-sub" id="nySub"></p>
           </div>
           <div class="ny-ring">
             <svg viewBox="0 0 80 80" aria-hidden="true">
@@ -1267,7 +1308,7 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
         <div class="ny-keys" id="nyKeys"></div>
 
         <div class="sec">
-          <div class="sec-head"><h3>2027년 총운</h3><span class="ln"></span></div>
+          <div class="sec-head"><h3 id="nyTotalTitle">총운</h3><span class="ln"></span></div>
           <div class="card"><p class="rel-body" id="nyBody"></p></div>
         </div>
 
@@ -1559,7 +1600,7 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
 
       <div class="card tip">
         <b>이렇게 쓰세요</b>
-        <p>먼저 <b>내 사주·금전운</b>을 보면 오늘의 일진이 번호에 반영돼요. 사주를 보지 않아도 오늘 날짜만으로 뽑을 수 있습니다. 로또 구매는 만 19세 이상만 가능해요.</p>
+        <p>먼저 <b>내 사주</b>를 보면 오늘의 일진이 번호에 반영돼요. 사주를 보지 않아도 오늘 날짜만으로 뽑을 수 있습니다. 로또 구매는 만 19세 이상만 가능해요.</p>
       </div>
     </section>
 
@@ -1657,7 +1698,7 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
 
   <footer class="foot">
     <p class="disclaimer">재미와 참고로 보는 사주입니다. 실제 투자 &middot; 구매 결정의 근거로 삼지 마세요.<br>
-    로또 구매는 만 19세 이상만 가능합니다. &copy; 2026 7초 연구소</p>
+    로또 구매는 만 19세 이상만 가능합니다. &copy; <span id="copyYear">2026</span> 7초 연구소</p>
   </footer>
 </div>
 
@@ -2489,7 +2530,7 @@ var state = {
 };
 
 var TITLES = {
-  's-start': '음양오행 사주 · 오늘의 재물운',
+  's-start': '음양오행 사주 · 오늘 운세·신년운세·평생 사주',
   's-pick': '염원 타로 · 음양오행 사주',
   's-result': '내 사주 · 오늘의 재물운',
   'g-form': '사주로 고르는 맞춤 선물 · 오행 선물 처방',
@@ -2869,10 +2910,51 @@ function paintResult() {
 }
 
 /* =========================================================
-   10-C. 사주 모드 확장 — 2027 신년운세 · 평생 사주 · 인생 타이밍
+   10-C. 사주 모드 확장 — 신년운세 · 평생 사주 · 인생 타이밍
    (같은 사주 원국·오행에서 계산 · 랜덤 없음)
    ========================================================= */
-var NY_YEAR = 2027;
+/* 신년운세 대상 연도 — 11~12월은 다가오는 해, 1~10월은 올해.
+   해가 바뀌면 접속 시점에 자동으로 그 해(또는 다음 해)로 바뀐다. */
+function upcomingYear(d) {
+  var y = d.getFullYear(), m = d.getMonth() + 1;
+  return m >= 11 ? y + 1 : y;
+}
+var NY_YEAR = upcomingYear(new Date());
+
+/* 오행 표기 도우미 — 간지에서 문장을 만들 때 조사까지 맞춘다 */
+var EL_WORD = { '목': '나무', '화': '불', '토': '흙', '금': '쇠', '수': '물' };
+var EL_READ = { '목': '목', '화': '화', '토': '토', '금': '금', '수': '수' };
+var YEAR_PHRASE = {
+  '목>화': '나무가 불을 지피는 해',
+  '화>토': '불이 흙을 데우는 해',
+  '토>금': '흙이 쇠를 벼리는 해',
+  '금>수': '쇠가 물을 불리는 해',
+  '수>목': '물이 나무를 키우는 해'
+};
+function hasJong(s) {
+  if (!s) return false;
+  var c = s.charCodeAt(s.length - 1);
+  if (c < 0xAC00 || c > 0xD7A3) return false;
+  return (c - 0xAC00) % 28 !== 0;
+}
+function josaOf(s, withJong, noJong) { return hasJong(s) ? withJong : noJong; }
+/* (火)·(土) 처럼 한자 독음으로 끝나는 말 뒤의 조사 */
+function josaRead(el, withJong, noJong) { return josaOf(EL_READ[el] || '', withJong, noJong); }
+/* 나무·불·흙·쇠·물 처럼 오행 이름 뒤의 조사 */
+function josaWord(el, withJong, noJong) { return josaOf(EL_WORD[el] || '', withJong, noJong); }
+function yearMood(gz) {
+  var a = gz.stemEl, b = gz.branchEl;
+  var p = YEAR_PHRASE[a + '>' + b];
+  if (p) return p;
+  if (a === b) return EL_WORD[a] + ' 기운이 두 겹으로 도는 해';
+  return EL_WORD[a] + josaWord(a, '과', '와') + ' ' + EL_WORD[b] + josaWord(b, '이', '가') + ' 함께 자리한 해';
+}
+function stemPhrase(gz) {
+  return gz.stem + '(' + gz.stemH + ')의 ' + EL_WORD[gz.stemEl] + josaWord(gz.stemEl, '이', '가');
+}
+function branchPhrase(gz) {
+  return gz.branchH + '(' + EL_H[gz.branchEl] + ')' + josaRead(gz.branchEl, '이', '가');
+}
 
 var DAY_MASTER = {
   '갑': { title: '곧게 뻗는 큰 나무', keys: ['개척', '정직', '성장'],
@@ -3023,21 +3105,36 @@ function monthFlow(year, dayMaster) {
   return out;
 }
 
-/* ---------- 2027 신년운세 ---------- */
-var YEAR_GOD = {
-  '비겁': { k: '동지와 경쟁', body: '정(丁)의 불이 나와 같은 기운으로 들어와요. 힘을 합치면 판이 커지지만, 나눠 쓰는 자리에서 새는 돈도 생깁니다. 2027년은 "누구와 함께하느냐"가 성과를 가르는 해예요.' },
-  '식상': { k: '표현과 확장', body: '정(丁)의 불이 내 기운을 밖으로 뻗게 해요. 말·글·콘텐츠로 드러낸 것이 그대로 성과가 되는 해라, 조용히 있으면 아깝습니다.' },
-  '재성': { k: '벌고 모으는 해', body: '정(丁)의 불이 나에게 재성으로 들어와요. 돈이 눈에 보이는 해라 벌 기회가 많고, 그만큼 쓸 자리도 함께 보입니다.' },
-  '관성': { k: '자리와 책임', body: '정(丁)의 불이 나를 다스리는 관성으로 들어와요. 이름이 오르고 책임이 늘어나는 해라, 맡은 자리에서 성과를 내면 다음 문이 열립니다.' },
-  '인성': { k: '채우고 배우는 해', body: '정(丁)의 불이 나를 살리는 인성으로 들어와요. 배움과 회복이 먼저인 해라, 급하게 벌이기보다 실력을 쌓으면 오래 갑니다.' }
+/* ---------- 신년운세 (연도는 NY_YEAR에서 자동 계산) ---------- */
+var YEAR_GOD_K = {
+  '비겁': '동지와 경쟁',
+  '식상': '표현과 확장',
+  '재성': '벌고 모으는 해',
+  '관성': '자리와 책임',
+  '인성': '채우고 배우는 해'
 };
-var YEAR_BRANCH = {
-  '비겁': '여기에 未(土)가 같은 편으로 버티는 힘을 보태, 내 고집이 세지는 해이기도 해요.',
-  '식상': '여기에 未(土)가 표현의 뒷받침이 되어, 말과 글로 벌인 일이 실제 결과로 남습니다.',
-  '재성': '여기에 未(土)가 재물의 그릇이 되어, 벌어들인 돈이 오래 남는 쪽으로 붙습니다.',
-  '관성': '여기에 未(土)가 책임의 무게를 더해, 자리는 오르지만 몸이 먼저 지칠 수 있어요.',
-  '인성': '여기에 未(土)가 나를 감싸 주어, 회복과 공부에 쓴 시간이 그대로 자산이 됩니다.'
-};
+function yearGodBody(g1, gz) {
+  var s = stemPhrase(gz);
+  var t = {
+    '비겁': s + ' 나와 같은 기운으로 들어와요. 힘을 합치면 판이 커지지만, 나눠 쓰는 자리에서 새는 돈도 생깁니다. ' + NY_YEAR + '년은 "누구와 함께하느냐"가 성과를 가르는 해예요.',
+    '식상': s + ' 내 기운을 밖으로 뻗게 해요. 말·글·콘텐츠로 드러낸 것이 그대로 성과가 되는 해라, 조용히 있으면 아깝습니다.',
+    '재성': s + ' 나에게 재성으로 들어와요. 돈이 눈에 보이는 해라 벌 기회가 많고, 그만큼 쓸 자리도 함께 보입니다.',
+    '관성': s + ' 나를 다스리는 관성으로 들어와요. 이름이 오르고 책임이 늘어나는 해라, 맡은 자리에서 성과를 내면 다음 문이 열립니다.',
+    '인성': s + ' 나를 살리는 인성으로 들어와요. 배움과 회복이 먼저인 해라, 급하게 벌이기보다 실력을 쌓으면 오래 갑니다.'
+  };
+  return t[g1];
+}
+function yearBranchBody(g2, gz) {
+  var b = branchPhrase(gz);
+  var t = {
+    '비겁': '여기에 ' + b + ' 같은 편으로 버티는 힘을 보태, 내 고집이 세지는 해이기도 해요.',
+    '식상': '여기에 ' + b + ' 표현의 뒷받침이 되어, 말과 글로 벌인 일이 실제 결과로 남습니다.',
+    '재성': '여기에 ' + b + ' 재물의 그릇이 되어, 벌어들인 돈이 오래 남는 쪽으로 붙습니다.',
+    '관성': '여기에 ' + b + ' 책임의 무게를 더해, 자리는 오르지만 몸이 먼저 지칠 수 있어요.',
+    '인성': '여기에 ' + b + ' 나를 감싸 주어, 회복과 공부에 쓴 시간이 그대로 자산이 됩니다.'
+  };
+  return t[g2];
+}
 var MONTH_WHY = {
   '재성': '돈과 성과가 눈에 보이는 달',
   '관성': '자리와 책임이 정해지는 달',
@@ -3059,9 +3156,11 @@ function halfStat(ms) {
   return { avg: Math.round(sum / ms.length), top: keys[0], n: cnt[keys[0]] };
 }
 
-function buildYear2027(sj, gender) {
+function buildNewYear(sj, gender) {
   var dm = sj.dayMaster;
   var gz = yearGanzi(NY_YEAR);
+  var yStemTxt = gz.stemEl + '(' + EL_H[gz.stemEl] + ')';
+  var yBrTxt = gz.branchEl + '(' + EL_H[gz.branchEl] + ')';
   var stGod = tenGod(dm, gz.stem);
   var brMain = JI_HIDDEN[gz.branch][0][0];
   var brGod = tenGod(dm, brMain);
@@ -3100,14 +3199,14 @@ function buildYear2027(sj, gender) {
 
   var fitTxt;
   if (gz.stemEl === lack || gz.branchEl === lack) {
-    fitTxt = '2027년의 화(火)·토(土)는 당신에게 모자라던 기운이라, 미뤄 두었던 일에 몸이 먼저 움직이는 해예요.';
+    fitTxt = NY_YEAR + '년의 ' + yStemTxt + '·' + yBrTxt + josaRead(gz.branchEl, '은', '는') + ' 당신에게 모자라던 기운이라, 미뤄 두었던 일에 몸이 먼저 움직이는 해예요.';
   } else if (gz.stemEl === over || gz.branchEl === over) {
     fitTxt = '다만 이미 넘치는 ' + over + '(' + EL_H[over] + ') 기운이 더 밀려오니, 그 기운이 터지는 자리(지출·말·감정)에서 과속하지 마세요.';
   } else {
-    fitTxt = '화(火)와 토(土)가 당신의 사주와 크게 부딪히지 않아, 흔들리기보다 차분히 쌓기 좋은 해예요.';
+    fitTxt = yStemTxt + josaRead(gz.stemEl, '과', '와') + ' ' + yBrTxt + josaRead(gz.branchEl, '이', '가') + ' 당신의 사주와 크게 부딪히지 않아, 흔들리기보다 차분히 쌓기 좋은 해예요.';
   }
-  if (rel === '충') relTxt = ' 내 일지(日支)와 2027년의 未가 충(沖)이라, 살던 자리나 하던 방식을 한 번 바꾸게 되는 일이 생깁니다.';
-  else if (rel === '합') relTxt = ' 내 일지와 未가 합(合)을 이뤄, 사람과 인연이 자연스럽게 이어지는 해예요.';
+  if (rel === '충') relTxt = ' 내 일지(日支)와 ' + NY_YEAR + '년의 ' + gz.branchH + josaOf(gz.branch, '이', '가') + ' 충(沖)이라, 살던 자리나 하던 방식을 한 번 바꾸게 되는 일이 생깁니다.';
+  else if (rel === '합') relTxt = ' 내 일지와 ' + gz.branchH + josaOf(gz.branch, '이', '가') + ' 합(合)을 이뤄, 사람과 인연이 자연스럽게 이어지는 해예요.';
 
   var moneyMonths = months.filter(function (m) { return m.group === '재성'; });
   var spouseSet = gender === 'f' ? ['정관', '편관'] : (gender === 'm' ? ['정재', '편재'] : ['정관', '편관', '정재', '편재']);
@@ -3120,7 +3219,7 @@ function buildYear2027(sj, gender) {
   var loveTxt = loveMonths.length
     ? '인연의 별이 도는 달은 ' + mList(loveMonths) + '이에요. ' + (gender === 'f' ? '관성' : gender === 'm' ? '재성' : '관성·재성') + '이 들어오는 때라, 소개·모임처럼 사람이 이어 주는 자리에서 만남이 생깁니다.'
     : '올해는 인연의 별이 앞에 서는 달이 적어요. 대신 ' + (rel === '합' ? '일지가 합을 이루는 해라, 이미 아는 사람과 가까워지는 쪽이 가능성이 큽니다.' : '새로 만나기보다 관계를 깊게 하는 데 집중하면 내년이 편해집니다.');
-  var healthTxt = '2027년은 화(火)의 기운이 도는 해예요. 당신은 ' + over + '(' + EL_H[over] + ') 기운이 넘치는 사주라 ' + ELEM_DATA[over].organ + ' 쪽이 먼저 신호를 보낼 수 있습니다. ' +
+  var healthTxt = NY_YEAR + '년은 ' + yStemTxt + '의 기운이 도는 해예요. 당신은 ' + over + '(' + EL_H[over] + ') 기운이 넘치는 사주라 ' + ELEM_DATA[over].organ + ' 쪽이 먼저 신호를 보낼 수 있습니다. ' +
     (over === '화' ? '수면과 혈압, 가슴 두근거림을 살피고 카페인은 오후에 끊으세요.' :
       over === '토' ? '소화와 체중, 늦은 야식을 줄이는 것이 그해 컨디션을 좌우해요.' :
         over === '금' ? '호흡기와 피부가 건조해지기 쉬워요. 물을 자주 마시고 환기를 챙기세요.' :
@@ -3128,12 +3227,12 @@ function buildYear2027(sj, gender) {
             '눈과 목, 어깨 긴장을 살피고 한 시간마다 일어나 스트레칭하세요.') +
     ' 모자란 ' + lack + '(' + EL_H[lack] + ') 기운은 ' + ELEM_DATA[lack].teas[0] + ' 한 잔으로 채워 주세요.';
 
-  var headline = gz.stem + '(' + gz.stemH + ')의 ' + stGod + ' 기운이 ' + gz.branch + '(' + gz.branchH + ')의 ' + brGod + ' 위에서 도는 해 — ' + YEAR_GOD[g1].k;
+  var headline = gz.stem + '(' + gz.stemH + ')의 ' + stGod + ' 기운이 ' + gz.branch + '(' + gz.branchH + ')의 ' + brGod + ' 위에서 도는 해 — ' + YEAR_GOD_K[g1];
 
   return {
     score: score, headline: headline, god: stGod, branchGod: brGod, group: g1,
     keywords: [g1 + '의 해', best[0].month + '월 · ' + best[1].month + '월 상승', '부족 ' + lack + '(' + EL_H[lack] + ') 채우기'],
-    body: YEAR_GOD[g1].body + ' ' + YEAR_BRANCH[g2] + ' ' + fitTxt + relTxt,
+    body: yearGodBody(g1, gz) + ' ' + yearBranchBody(g2, gz) + ' ' + fitTxt + relTxt,
     months: months, best: best, worst: worst,
     halves: [
       { label: '상반기 · 1~6월', avg: s1.avg, top: s1.top, n: s1.n },
@@ -3313,9 +3412,9 @@ function buildTiming(sj, gender) {
   var nowGroup = GOD_GROUP[now.stGod] || '비겁';
   var stance = (nowGroup === '관성' || nowGroup === '식상') ? 'change' : (nowGroup === '재성' ? 'deal' : 'hold');
   var stanceTxt = {
-    change: '2027년은 움직이는 쪽에 힘이 실립니다. 자리를 옮기거나 맡는 역할을 바꾸는 결정을 미루지 마세요.',
-    deal: '2027년은 조건을 따져 볼 수 있는 해예요. 옮긴다면 연봉·업무 범위를 문서로 확인하고 움직이세요.',
-    hold: '2027년은 지키는 해예요. 지금 자리에서 실적을 쌓고, 아래 문이 열리는 해에 움직이는 편이 안전합니다.'
+    change: NY_YEAR + '년은 움직이는 쪽에 힘이 실립니다. 자리를 옮기거나 맡는 역할을 바꾸는 결정을 미루지 마세요.',
+    deal: NY_YEAR + '년은 조건을 따져 볼 수 있는 해예요. 옮긴다면 연봉·업무 범위를 문서로 확인하고 움직이세요.',
+    hold: NY_YEAR + '년은 지키는 해예요. 지금 자리에서 실적을 쌓고, 아래 문이 열리는 해에 움직이는 편이 안전합니다.'
   }[stance];
 
   var moneyMonths = money.length ? monthsIn(money[0].y, sj, function (m) { return ['정재', '편재'].indexOf(m.god) >= 0; }) : [];
@@ -3560,7 +3659,7 @@ function setMode(m, silent) {
     var tt = state.result.today;
     txt = '오늘 ' + tt.stem + tt.branch + '일 · ' + state.result.godKey + ' ' + state.result.god.hanja + ' — ' + state.result.god.sub;
   } else if (m === 'ny' && state.ny) {
-    txt = '2027 총운 ' + state.ny.score + '점 · 가장 좋은 달 ' + state.ny.best.map(function (m) { return m.month; }).join('·') + '월, 조심할 달 ' + state.ny.worst.map(function (m) { return m.month; }).join('·') + '월';
+    txt = NY_YEAR + ' 총운 ' + state.ny.score + '점 · 가장 좋은 달 ' + state.ny.best.map(function (m) { return m.month; }).join('·') + '월, 조심할 달 ' + state.ny.worst.map(function (m) { return m.month; }).join('·') + '월';
   } else if (m === 'life' && state.life) {
     txt = '대운은 ' + state.life.dw.startAge + '세부터 ' + (state.life.dw.dir > 0 ? '순행' : '역행') + ' · ' + state.life.peak.age + '세 무렵이 가장 크게 트입니다';
   } else if (state.timing) {
@@ -3569,7 +3668,7 @@ function setMode(m, silent) {
   if (kl) kl.textContent = txt;
   var ft = $('#funnelTitle');
   if (ft) {
-    ft.textContent = m === 'ny' ? '2027년 기운, 이렇게 이어가세요'
+    ft.textContent = m === 'ny' ? NY_YEAR + '년 기운, 이렇게 이어가세요'
       : m === 'life' ? '내 사주, 이렇게 이어가세요'
       : m === 'timing' ? '이 시기, 이렇게 준비하세요'
       : '오늘의 기운, 이렇게 이어가세요';
@@ -3578,9 +3677,64 @@ function setMode(m, silent) {
   if (!silent) {
     try { if (window.gtag) gtag('event', 'saju_mode', { mode: m, has_birth: !!state.birth }); } catch (e) {}
   }
+  syncModePickUI();
   if (m === 'ny') animateNY();
   if (m === 'life') animateLife();
   if (m === 'timing') openQA(state.qaOpen, true);
+}
+
+/* 시작 화면의 모드 선택과 결과 화면의 모드 탭을 같은 state.mode로 묶는다 */
+function modeTitle(m) {
+  return m === 'ny' ? NY_YEAR + ' 신년운세'
+    : m === 'life' ? '평생 사주'
+    : m === 'timing' ? '인생 타이밍'
+    : '오늘 운세';
+}
+function syncModePickUI() {
+  var m = state.mode || 'today';
+  $$('#startModes .mp-chip').forEach(function (b) {
+    var on = b.getAttribute('data-mode') === m;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  var btn = $('#sajuBtn');
+  if (btn) btn.innerHTML = modeTitle(m) + ' 보기 <span aria-hidden="true">&rarr;</span>';
+}
+function initModePick() {
+  var host = $('#startModes');
+  if (!host) return;
+  host.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('.mp-chip') : null;
+    if (!b) return;
+    state.mode = b.getAttribute('data-mode');
+    syncModePickUI();
+    try { if (window.gtag) gtag('event', 'saju_pick_mode', { mode: state.mode }); } catch (err) {}
+  });
+  syncModePickUI();
+}
+
+/* 연도에 따라 바뀌는 문구를 화면에 반영 (해가 바뀌면 자동으로 다음 해) */
+function applyYearCopy() {
+  var gz = yearGanzi(NY_YEAR);
+  var nowY = new Date().getFullYear();
+  var kicker = (NY_YEAR > nowY ? '다가오는 새해' : '올해의 기운') + ' · ' +
+    gz.ganji + '년(' + gz.stemH + gz.branchH + ')';
+  var sub = gz.stem + '(' + gz.stemH + ') <b>' + gz.stemEl + '(' + EL_H[gz.stemEl] + ')</b> · ' +
+    gz.branch + '(' + gz.branchH + ') <b>' + gz.branchEl + '(' + EL_H[gz.branchEl] + ')</b> — ' + yearMood(gz);
+  var k = $('#nyKicker');
+  if (k) k.textContent = kicker;
+  var y = $('#nyYear');
+  if (y) y.textContent = NY_YEAR;
+  var sb = $('#nySub');
+  if (sb) sb.innerHTML = sub;
+  var tt = $('#nyTotalTitle');
+  if (tt) tt.textContent = NY_YEAR + '년 총운';
+  var tab = $('#modeBar .mode-tab[data-mode="ny"]');
+  if (tab) tab.textContent = NY_YEAR + ' 신년';
+  var chip = $('#startModes .mp-chip[data-mode="ny"] b');
+  if (chip) chip.textContent = NY_YEAR + ' 신년';
+  var cy = $('#copyYear');
+  if (cy) cy.textContent = nowY;
 }
 
 function animateNY() {
@@ -3653,7 +3807,7 @@ function renderModes() {
   var sj = state.saju;
   if (!sj) return;
   paintAura(sj, state.result);
-  state.ny = buildYear2027(sj, state.gender);
+  state.ny = buildNewYear(sj, state.gender);
   state.life = buildLife(sj, state.gender);
   state.timing = buildTiming(sj, state.gender);
   paintNY(state.ny, sj);
@@ -4862,6 +5016,7 @@ function initNav() {
     $$('#topicChips .chip').forEach(function (o) { o.classList.remove('on'); o.setAttribute('aria-pressed', 'false'); });
     resetCards();
     go('s-start');
+    syncModePickUI();
   });
   $('#stoneShopBtn').addEventListener('click', function (e) {
     if (!this.href || this.href.indexOf('link.coupang.com') < 0) e.preventDefault();
@@ -4884,9 +5039,11 @@ function initStars() {
 }
 
 function init() {
+  applyYearCopy();
   initStars();
   initTabs();
   initSajuForm();
+  initModePick();
   initModes();
   initCards();
   initLotto();

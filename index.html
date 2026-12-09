@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0a13">
-<meta name="description" content="7초 연구소 — 생년월일과 태어난 시간으로 보는 음양오행 사주. 오늘의 금전운부터 신년운세, 평생 사주, 결혼·이사·이직 시기(인생 타이밍), 개운 음식과 원석 처방, 사주로 고르는 맞춤 선물 추천까지 설치 없이 무료로.">
+<meta name="description" content="7초 연구소 — 생년월일과 태어난 시간으로 보는 음양오행 사주. 오늘의 금전운부터 신년운세, 평생 사주, 결혼·이사·이직 시기(인생 타이밍), 이름 풀이(발음오행), 개운 음식과 원석 처방, 사주로 고르는 맞춤 선물 추천까지 설치 없이 무료로.">
 <meta name="format-detection" content="telephone=no">
-<title>7초 연구소 · 음양오행 사주 — 오늘 운세·신년운세·평생 사주·인생 타이밍</title>
+<title>7초 연구소 · 음양오행 사주 — 오늘 운세·신년운세·평생 사주·인생 타이밍·이름 풀이</title>
 <style>
 /* ============================================================
    음양오행 사주 — mobile first, single file
@@ -695,7 +695,7 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
 /* 모드 전환 탭 */
 .mode-bar {
   position: relative; z-index: 5;
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
   margin: 0 -2px 12px; padding: 5px; border-radius: 15px;
   background: rgba(10, 8, 18, .88); border: 1px solid rgba(255, 255, 255, .09);
   -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
@@ -900,6 +900,72 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
 .no-birth-note { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; font-size: 11.5px; line-height: 1.6; color: #e8c47a;
   background: rgba(222, 194, 150, .08); border: 1px dashed rgba(222, 194, 150, .3); }
 .ny-cta { margin-top: 14px; }
+
+/* ============================================================
+   이름 풀이 — 한글 발음오행(초성) × 내 사주
+   ============================================================ */
+#startModes .mp-chip.wide { grid-column: 1 / -1; align-items: center; text-align: center; }
+.nm-lead { margin: 0 0 12px; }
+.nm-form .nm-label { display: block; margin: 0 0 7px; font-size: 11.5px; font-weight: 700; color: #cfc3e6; }
+.nm-form .nm-label span { font-size: 10px; font-weight: 600; color: #8b80a2; }
+.nm-row { display: flex; gap: 8px; align-items: stretch; }
+.nm-input {
+  flex: 1 1 auto; min-width: 0; padding: 13px 14px; border-radius: 13px; color: #f4eee8;
+  font-family: inherit; font-size: 16px; letter-spacing: .08em; -webkit-appearance: none;
+  background: rgba(0, 0, 0, .32); border: 1px solid rgba(255, 255, 255, .12);
+}
+.nm-input::placeholder { color: #6f6684; letter-spacing: 0; font-size: 13.5px; }
+.nm-input:focus { outline: none; border-color: rgba(222, 194, 150, .6); box-shadow: 0 0 0 3px rgba(222, 194, 150, .12); }
+.nm-row .btn { flex: 0 0 auto; width: auto; margin: 0; padding: 0 18px; }
+.nm-note { margin: 9px 0 0; font-size: 10.5px; line-height: 1.62; color: #8b80a2; }
+.nm-head { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 10px; }
+.nm-chars { display: flex; align-items: stretch; justify-content: center; gap: 2px; margin: 2px 0 4px; }
+.nm-ch { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 10px 2px 8px; border-radius: 15px;
+  background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .1); }
+.nm-ch .syl { font-size: 8.5px; letter-spacing: .06em; color: #7f7595; }
+.nm-ch .ch { font-family: var(--serif); font-size: 25px; line-height: 1.15; font-weight: 700; color: #f6efe3; }
+.nm-ch .cho { font-size: 10px; font-weight: 700; color: #a99ec2; }
+.nm-ch .elb { margin-top: 2px; padding: 2px 6px; border-radius: 999px; font-size: 9px; font-weight: 800; white-space: nowrap; }
+.nm-link { flex: 0 0 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  font-size: 8.5px; font-weight: 800; line-height: 1.15; text-align: center; letter-spacing: -.02em; }
+.nm-link i { font-style: normal; font-size: 12px; line-height: 1; }
+.nm-score { display: flex; align-items: baseline; gap: 7px; margin-top: 4px; }
+.nm-score b { font-family: var(--serif); font-size: 30px; line-height: 1; color: var(--gold-hi); font-variant-numeric: tabular-nums; }
+.nm-score span { font-size: 11px; color: #a99ec2; }
+.nm-meter { height: 9px; margin: 9px 0 0; border-radius: 999px; background: rgba(255, 255, 255, .07); overflow: hidden; }
+.nm-meter i { display: block; height: 100%; width: 0; border-radius: 999px;
+  background: linear-gradient(90deg, #8a6d3b, #eed9b6); transition: width .9s .1s cubic-bezier(.2, .8, .2, 1); }
+.nm-grade { margin: 9px 0 0; font-size: 12.5px; font-weight: 800; color: #f0e4d5; letter-spacing: -.01em; }
+.nm-read { margin: 7px 0 0; font-size: 12.5px; line-height: 1.72; color: #ded4ee; }
+.nm-legend { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 9px; }
+.nm-legend span { padding: 3px 7px; border-radius: 7px; font-size: 9.5px; font-weight: 700; color: #a99ec2;
+  background: rgba(255, 255, 255, .045); border: 1px solid rgba(255, 255, 255, .07); }
+.nm-sub-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 6px; margin: 14px 0 7px;
+  font-size: 11.5px; font-weight: 700; color: #cfc3e6; }
+.nm-sub-h span { font-size: 10px; font-weight: 600; color: #8b80a2; }
+.nm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.nm-chip { padding: 6px 10px; border-radius: 10px; font-size: 11px; font-weight: 700;
+  color: #e7dcc9; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .1); }
+.nm-hanja { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.nm-hj { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 12px;
+  background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .08); }
+.nm-hj b { font-family: var(--serif); font-size: 21px; line-height: 1; color: #f4e9d6; }
+.nm-hj em { display: block; font-style: normal; font-size: 10.5px; font-weight: 700; color: #ded4ee; line-height: 1.4; }
+.nm-hj i { display: block; font-style: normal; font-size: 9.5px; color: #8b80a2; line-height: 1.4; }
+.nm-ideas { display: flex; flex-direction: column; gap: 7px; }
+.nm-idea { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 9px; padding: 10px 11px; border-radius: 12px;
+  background: linear-gradient(135deg, rgba(222, 194, 150, .08), rgba(255, 255, 255, .02));
+  border: 1px solid rgba(222, 194, 150, .2); }
+.nm-idea b { flex: 0 0 auto; font-size: 14px; font-weight: 800; color: #ffe6c6; letter-spacing: .02em; }
+.nm-idea em { flex: 0 0 auto; font-style: normal; padding: 2px 6px; border-radius: 6px; font-size: 9px; font-weight: 800;
+  color: #2a1a06; background: linear-gradient(135deg, #eed9b6, #c9a469); }
+.nm-idea span { flex: 1 1 100%; font-size: 10.5px; line-height: 1.5; color: #b7acc9; }
+@media (max-width: 380px) {
+  .mode-tab { font-size: 10px; letter-spacing: -.05em; }
+  .nm-ch .ch { font-size: 22px; }
+  .nm-ch .elb { font-size: 8.5px; padding: 2px 4px; }
+}
 </style>
 <!-- Google tag (gtag.js) — GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2BRCRZWTDY"></script>
@@ -944,9 +1010,9 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
     <!-- ================= 사주 · 시작 ================= -->
     <section class="screen on" id="screen-s-start">
       <div class="hero">
-        <p class="kicker">오늘 운세 · 신년운세 · 평생 사주 · 인생 타이밍</p>
+        <p class="kicker">오늘 운세 · 신년운세 · 평생 사주 · 인생 타이밍 · 이름 풀이</p>
         <h1>내 사주, <em>오늘</em>부터<br>평생 흐름까지</h1>
-        <p class="lede">태어난 날과 시간으로 보는 내 사주.<br>오늘의 기운부터 신년운세, 평생 사주,<br>결혼·이사 시기까지 한 번에 풀어드려요.</p>
+        <p class="lede">태어난 날과 시간으로 보는 내 사주.<br>오늘의 기운부터 신년운세, 평생 사주,<br>결혼·이사 시기와 이름 궁합까지 한 번에 풀어드려요.</p>
       </div>
 
       <div class="mode-pick">
@@ -956,6 +1022,7 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
           <button class="mp-chip" type="button" data-mode="ny" aria-pressed="false"><b>신년운세</b><small>한 해 12개월 흐름</small></button>
           <button class="mp-chip" type="button" data-mode="life" aria-pressed="false"><b>평생 사주</b><small>타고난 기질·대운</small></button>
           <button class="mp-chip" type="button" data-mode="timing" aria-pressed="false"><b>인생 타이밍</b><small>결혼·이사·이직 시기</small></button>
+          <button class="mp-chip wide" type="button" data-mode="name" aria-pressed="false"><b>이름 풀이</b><small>내 사주와 이름 궁합</small></button>
         </div>
       </div>
 
@@ -1043,6 +1110,13 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
           </div>
         </div>
 
+        <div class="field is-hide" id="nameField">
+          <label class="nm-label" for="startName">이름 <span>성 포함 2~4글자 · 선택</span></label>
+          <input class="nm-input" id="startName" type="text" maxlength="6" autocomplete="off"
+            enterkeyhint="done" placeholder="예: 김민수">
+          <p class="hint">한글 발음오행(초성)으로 내 사주와 맞춰 봐요. 비워 두면 결과 화면에서 넣을 수 있어요.</p>
+        </div>
+
         <button class="btn primary" id="sajuBtn" type="button">오늘 운세 보기 <span aria-hidden="true">&rarr;</span></button>
         <button class="btn text" id="tarotOnlyBtn" type="button">생년월일 없이 타로만 보기</button>
       </div>
@@ -1065,6 +1139,7 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
         <span class="chip">신년운세 12개월</span>
         <span class="chip">평생 사주·대운</span>
         <span class="chip">결혼·이사 시기</span>
+        <span class="chip">이름 궁합·풀이</span>
         <span class="chip">개운 음식·차</span>
         <span class="chip">원석 처방</span>
         <span class="chip">로또·부적</span>
@@ -1132,6 +1207,7 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
         <button class="mode-tab" type="button" data-mode="ny" role="tab" aria-selected="false">신년</button>
         <button class="mode-tab" type="button" data-mode="life" role="tab" aria-selected="false">평생 사주</button>
         <button class="mode-tab" type="button" data-mode="timing" role="tab" aria-selected="false">인생 타이밍</button>
+        <button class="mode-tab" type="button" data-mode="name" role="tab" aria-selected="false">이름 풀이</button>
       </div>
 
       <!-- 오행 도넛 + 핵심 한 줄 (모든 모드 공통) -->
@@ -1401,6 +1477,24 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
         <p class="qa-hint">카드를 누르면 펼쳐져요</p>
         <div id="qaList"></div>
         <p class="hint">시기는 참고용이에요. 큰 결정은 그 시기에 실제 상황과 함께 판단하세요.</p>
+      </div>
+
+      <!-- ================= 이름 풀이 (발음오행) ================= -->
+      <div class="mode-panel" id="panel-name">
+        <div class="card nm-form">
+          <p class="kicker">NAME &amp; SAJU · 이름 풀이</p>
+          <h3 class="h3">이름을 넣으면, 내 사주와<br>얼마나 맞는지 풀어드려요</h3>
+          <p class="rel-body nm-lead" id="nameLead"></p>
+          <label class="nm-label" for="nameInput">성 + 이름 <span>2~4글자</span></label>
+          <div class="nm-row">
+            <input class="nm-input" id="nameInput" type="text" maxlength="6" autocomplete="off"
+              enterkeyhint="done" placeholder="예: 김민수">
+            <button class="btn primary" id="nameBtn" type="button">풀이</button>
+          </div>
+          <p class="nm-note">한글 발음오행(초성 기운) 기준으로 내 사주와 맞춰 보는 풀이입니다. 한자 획수(수리)는 보지 않아요. 입력한 이름은 저장되지 않습니다.</p>
+        </div>
+
+        <div id="nameBody"></div>
       </div>
 
       <div class="funnel">
@@ -2528,7 +2622,8 @@ var state = {
   numbers: null, drawCount: 0, lottoDrawn: false,
   picking: false, spinning: false, screen: 's-start',
   concern: '', topic: '', tarot: null,
-  giftInfo: null, giftResult: null
+  giftInfo: null, giftResult: null,
+  name: '', nameInfo: null, nameError: ''
 };
 
 var TITLES = {
@@ -3659,7 +3754,7 @@ function setMode(m, silent) {
     b.classList.toggle('on', on);
     b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
-  ['today', 'ny', 'life', 'timing'].forEach(function (k) {
+  ['today', 'ny', 'life', 'timing', 'name'].forEach(function (k) {
     var p = $('#panel-' + k);
     if (p) p.classList.toggle('on', k === m);
   });
@@ -3671,8 +3766,13 @@ function setMode(m, silent) {
     txt = NY_YEAR + ' 총운 ' + state.ny.score + '점 · 가장 좋은 달 ' + state.ny.best.map(function (m) { return m.month; }).join('·') + '월, 조심할 달 ' + state.ny.worst.map(function (m) { return m.month; }).join('·') + '월';
   } else if (m === 'life' && state.life) {
     txt = '대운은 ' + state.life.dw.startAge + '세부터 ' + (state.life.dw.dir > 0 ? '순행' : '역행') + ' · ' + state.life.peak.age + '세 무렵이 가장 크게 트입니다';
-  } else if (state.timing) {
+  } else if (m === 'timing' && state.timing) {
     txt = state.timing.keyline;
+  } else if (m === 'name' && state.saju) {
+    var lkEl = state.saju.stats.weakest;
+    txt = (state.nameInfo && !state.nameError)
+      ? '이름 ' + state.nameInfo.name + ' · 사주 보완도 ' + state.nameInfo.score + '점 — ' + state.nameInfo.grade
+      : '내 사주에 부족한 ' + lkEl + '(' + EL_H[lkEl] + ') — ' + CHO_HINT[lkEl] + ' 초성으로 채워요';
   }
   if (kl) kl.textContent = txt;
   var ft = $('#funnelTitle');
@@ -3680,6 +3780,7 @@ function setMode(m, silent) {
     ft.textContent = m === 'ny' ? NY_YEAR + '년 기운, 이렇게 이어가세요'
       : m === 'life' ? '내 사주, 이렇게 이어가세요'
       : m === 'timing' ? '이 시기, 이렇게 준비하세요'
+      : m === 'name' ? '이 이름, 이렇게 이어가세요'
       : '오늘의 기운, 이렇게 이어가세요';
   }
 
@@ -3697,6 +3798,7 @@ function modeTitle(m) {
   return m === 'ny' ? NY_YEAR + ' 신년운세'
     : m === 'life' ? '평생 사주'
     : m === 'timing' ? '인생 타이밍'
+    : m === 'name' ? '이름 풀이'
     : '오늘 운세';
 }
 function syncModePickUI() {
@@ -3708,6 +3810,8 @@ function syncModePickUI() {
   });
   var btn = $('#sajuBtn');
   if (btn) btn.innerHTML = modeTitle(m) + ' 보기 <span aria-hidden="true">&rarr;</span>';
+  var nf = $('#nameField');
+  if (nf) nf.classList.toggle('is-hide', m !== 'name');
 }
 function initModePick() {
   var host = $('#startModes');
@@ -3822,8 +3926,9 @@ function renderModes() {
   paintNY(state.ny, sj);
   paintLife(state.life, sj);
   paintTiming(state.timing, sj);
+  buildName();
   var note = state.noBirth ? '생년월일 없이 오늘 날짜의 기운으로 본 참고용 풀이예요. 생년월일을 넣으면 내 사주로 정확히 나옵니다.' : '';
-  ['panel-ny', 'panel-life', 'panel-timing'].forEach(function (id) {
+  ['panel-ny', 'panel-life', 'panel-timing', 'panel-name'].forEach(function (id) {
     var p = document.getElementById(id);
     if (!p) return;
     var old = p.querySelector('.no-birth-note');
@@ -3836,6 +3941,302 @@ function renderModes() {
     }
   });
   setMode(state.mode || 'today', true);
+}
+
+/* =========================================================
+   10-D. 이름 풀이 — 한글 발음오행(초성) × 내 사주
+   같은 사주 + 같은 이름이면 언제 봐도 결과가 같다 (랜덤 없음)
+   ========================================================= */
+var CHO_LIST = ['ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+/* 음령오행(발음오행) — 초성이 나는 자리로 오행을 정한다.
+   아음 ㄱ·ㅋ 목 / 설음 ㄴ·ㄷ·ㄹ·ㅌ 화 / 후음 ㅇ·ㅎ 토 / 치음 ㅅ·ㅈ·ㅊ 금 / 순음 ㅁ·ㅂ·ㅍ 수 */
+var CHO_ELEM = {
+  'ㄱ': '목', 'ㄲ': '목', 'ㅋ': '목',
+  'ㄴ': '화', 'ㄷ': '화', 'ㄸ': '화', 'ㄹ': '화', 'ㅌ': '화',
+  'ㅇ': '토', 'ㅎ': '토',
+  'ㅅ': '금', 'ㅆ': '금', 'ㅈ': '금', 'ㅉ': '금', 'ㅊ': '금',
+  'ㅁ': '수', 'ㅂ': '수', 'ㅃ': '수', 'ㅍ': '수'
+};
+var CHO_HINT = { '목': 'ㄱ·ㅋ', '화': 'ㄴ·ㄷ·ㄹ·ㅌ', '토': 'ㅇ·ㅎ', '금': 'ㅅ·ㅈ·ㅊ', '수': 'ㅁ·ㅂ·ㅍ' };
+var COMPOUND_SURNAME = ['남궁', '황보', '제갈', '선우', '독고', '사공', '서문', '동방', '어금', '망절'];
+
+/* 대표 한자 — 뜻(자원)으로 오행을 나눈 기본 인명용 한자만 */
+var HANJA_BY_EL = {
+  '목': [{ h: '樹', r: '수', m: '나무' }, { h: '林', r: '림', m: '수풀' }, { h: '東', r: '동', m: '동녘' },
+         { h: '松', r: '송', m: '소나무' }, { h: '春', r: '춘', m: '봄' }, { h: '秀', r: '수', m: '빼어날' }],
+  '화': [{ h: '炫', r: '현', m: '빛날' }, { h: '燦', r: '찬', m: '빛날' }, { h: '昭', r: '소', m: '밝을' },
+         { h: '煥', r: '환', m: '빛날' }, { h: '烈', r: '열', m: '매울' }, { h: '炅', r: '경', m: '빛날' }],
+  '토': [{ h: '坤', r: '곤', m: '땅' }, { h: '均', r: '균', m: '고를' }, { h: '圭', r: '규', m: '홀' },
+         { h: '基', r: '기', m: '터' }, { h: '培', r: '배', m: '북돋울' }, { h: '城', r: '성', m: '성' }],
+  '금': [{ h: '鎭', r: '진', m: '진압할' }, { h: '鉉', r: '현', m: '솥귀' }, { h: '瑞', r: '서', m: '상서' },
+         { h: '錫', r: '석', m: '주석' }, { h: '銀', r: '은', m: '은' }, { h: '鏞', r: '용', m: '큰 종' }],
+  '수': [{ h: '潤', r: '윤', m: '윤택할' }, { h: '浩', r: '호', m: '넓을' }, { h: '泳', r: '영', m: '헤엄칠' },
+         { h: '海', r: '해', m: '바다' }, { h: '澤', r: '택', m: '못' }, { h: '源', r: '원', m: '근원' }]
+};
+
+/* 부족한 오행별 이름 느낌 — 모두 그 오행 + 상생 보조 오행의 초성으로만 짰다 */
+var NAME_IDEAS = {
+  '목': [{ name: '강민', feel: '아기 이름', why: 'ㄱ(목)과 ㅁ(수) — 수가 목을 밀어주는 상생' },
+         { name: '규민', feel: '아기 이름', why: 'ㄱ(목)·ㅁ(수)로 시작의 기운을 세우는 조합' },
+         { name: '기범', feel: '부캐·예명', why: 'ㄱ(목)·ㅂ(수) — 물이 나무를 키우는 흐름' }],
+  '화': [{ name: '도경', feel: '아기 이름', why: 'ㄷ(화)·ㄱ(목) — 목이 화를 살리는 상생' },
+         { name: '다온', feel: '부캐·예명', why: 'ㄷ(화)·ㅇ(토) — 화의 기운이 흙에서 안정되는 흐름' },
+         { name: '라희', feel: '부캐·예명', why: 'ㄹ(화)·ㅎ(토) — 불이 흙으로 이어지는 상생' }],
+  '토': [{ name: '하람', feel: '아기 이름', why: 'ㅎ(토)·ㄹ(화) — 불이 흙을 데우는 상생' },
+         { name: '아란', feel: '부캐·예명', why: 'ㅇ(토)·ㄹ(화) — 흙의 기운을 따뜻하게 채우는 조합' },
+         { name: '은도', feel: '부캐·예명', why: 'ㅇ(토)·ㄷ(화) — 중심을 잡아 주는 흐름' }],
+  '금': [{ name: '서현', feel: '아기 이름', why: 'ㅅ(금)·ㅎ(토) — 토가 금을 살리는 상생' },
+         { name: '지안', feel: '아기 이름', why: 'ㅈ(금)·ㅇ(토) — 결단과 안정이 함께 가는 조합' },
+         { name: '주원', feel: '부캐·예명', why: 'ㅈ(금)·ㅇ(토) — 맺고 끊는 힘을 세우는 흐름' }],
+  '수': [{ name: '민서', feel: '아기 이름', why: 'ㅁ(수)·ㅅ(금) — 금이 수를 밀어주는 상생' },
+         { name: '보경', feel: '부캐·예명', why: 'ㅂ(수)·ㄱ(목) — 물이 나무를 살리는 흐름' },
+         { name: '미주', feel: '부캐·예명', why: 'ㅁ(수)·ㅈ(금) — 차분한 기운이 이어지는 조합' }]
+};
+
+function rgbaOf(hex, a) {
+  var n = parseInt(String(hex).slice(1), 16);
+  return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+}
+function choOf(ch) {
+  var c = String(ch || '').charCodeAt(0);
+  if (!(c >= 0xAC00 && c <= 0xD7A3)) return '';
+  return CHO_LIST[Math.floor((c - 0xAC00) / 588)] || '';
+}
+function saengSource(el) {
+  for (var k in SAENG) if (SAENG[k] === el) return k;
+  return el;
+}
+function splitName(chars) {
+  var two = chars.length >= 3 && COMPOUND_SURNAME.indexOf(chars.slice(0, 2).join('')) >= 0;
+  var sn = two ? 2 : 1;
+  return { surname: chars.slice(0, sn).join(''), given: chars.slice(sn).join(''), surnameLen: sn };
+}
+/* 글자 사이 기운 흐름 — 상생 / 비화 / 상극 */
+function pairFlow(a, b) {
+  if (a === b) return { key: '비화', label: '비화', tone: 'same', point: 2, mark: '=' };
+  if (SAENG[a] === b || SAENG[b] === a) return { key: '상생', label: '상생', tone: 'saeng', point: 8, mark: '→' };
+  return { key: '상극', label: '상극', tone: 'geuk', point: -8, mark: '↔' };
+}
+
+function analyzeName(raw, sj) {
+  var name = String(raw || '').replace(/\s+/g, '');
+  var chars = name.split('');
+  if (!chars.length) return { error: 'empty' };
+  if (chars.length < 2 || chars.length > 4) return { error: 'len' };
+  var cells = [], i;
+  for (i = 0; i < chars.length; i++) {
+    var cho = choOf(chars[i]);
+    var el = cho ? CHO_ELEM[cho] : '';
+    if (!el) return { error: 'hangul' };
+    cells.push({ ch: chars[i], cho: cho, el: el });
+  }
+  var sp = splitName(chars);
+  var lack = sj.stats.weakest, over = sj.stats.strongest, dmEl = sj.dayMasterEl;
+  var fill = 0, heavy = 0;
+  cells.forEach(function (c) { if (c.el === lack) fill++; if (c.el === over) heavy++; });
+
+  var flows = [];
+  for (i = 0; i < cells.length - 1; i++) {
+    var pf = pairFlow(cells[i].el, cells[i + 1].el);
+    pf.a = cells[i]; pf.b = cells[i + 1];
+    flows.push(pf);
+  }
+
+  var score = 50 + fill * 13 - heavy * 9;
+  flows.forEach(function (f) { score += f.point; });
+  var lastEl = cells[cells.length - 1].el;
+  if (SAENG[lastEl] === dmEl) score += 5;
+  else if (GEUK[lastEl] === dmEl) score -= 5;
+  else if (SAENG[dmEl] === lastEl) score += 2;
+  else if (GEUK[dmEl] === lastEl) score -= 2;
+  score = Math.round(clamp(score, 32, 98));
+
+  var grade = score >= 88 ? '아주 잘 맞는 이름'
+    : score >= 76 ? '잘 맞는 편'
+    : score >= 62 ? '무난하게 어울리는 이름'
+    : '기운을 조금 더 보태면 좋은 이름';
+
+  var saengN = 0, geukFlows = [];
+  flows.forEach(function (f) { if (f.key === '상생') saengN++; if (f.key === '상극') geukFlows.push(f); });
+
+  var read = [];
+  if (fill) read.push('사주에서 모자란 ' + lack + '(' + EL_H[lack] + ') 기운을 이름 ' + fill + '글자로 채워 줍니다.');
+  else read.push('사주에서 모자란 ' + lack + '(' + EL_H[lack] + ') 기운은 이 이름에 없어요. 그 결을 이름이 메워 주지는 못합니다.');
+  if (heavy) read.push('이미 과한 ' + over + '(' + EL_H[over] + ') 기운이 ' + heavy + '글자 겹쳐 그쪽으로 조금 더 실렸습니다.');
+  if (flows.length && saengN === flows.length) read.push('글자 사이 흐름은 모두 상생이라 기운이 끊기지 않고 이어집니다.');
+  if (saengN && saengN < flows.length && !geukFlows.length) read.push('상생과 비화가 섞여 있어 글자 흐름은 무난하게 이어집니다.');
+  if (geukFlows.length) {
+    var gf = geukFlows[0];
+    read.push('‘' + gf.a.ch + '’(' + gf.a.el + ')와 ‘' + gf.b.ch + '’(' + gf.b.el + ') 사이는 상극이라 그 자리에서 기운이 한 번 부딪칩니다.');
+  }
+  if (!geukFlows.length && !saengN) read.push('글자마다 같은 기운이 모인 비화로, 결이 고르게 겹칩니다.');
+
+  var own = {};
+  cells.forEach(function (c) { own[c.el] = (own[c.el] || 0) + 1; });
+
+  return {
+    error: '', name: name, cells: cells, flows: flows,
+    surname: sp.surname, given: sp.given, surnameLen: sp.surnameLen,
+    lack: lack, over: over, dmEl: dmEl, fill: fill, heavy: heavy,
+    score: score, grade: grade, read: read, own: own
+  };
+}
+
+function nameCharsHtml(info) {
+  var out = '';
+  info.cells.forEach(function (c, i) {
+    var col = ELEM_DATA[c.el].color;
+    out += '<div class="nm-ch" style="border-color:' + rgbaOf(col, .42) + '">' +
+      '<span class="syl">' + (i < info.surnameLen ? '성' : '이름') + '</span>' +
+      '<b class="ch">' + esc(c.ch) + '</b>' +
+      '<span class="cho">' + c.cho + '</span>' +
+      '<span class="elb" style="color:' + col + ';background:' + rgbaOf(col, .16) + '">' + c.el + ' ' + EL_H[c.el] + '</span>' +
+      '</div>';
+    if (i < info.flows.length) {
+      var f = info.flows[i];
+      var fc = f.key === '상생' ? '#8fd8a8' : (f.key === '상극' ? '#ff9a90' : '#a99ec2');
+      out += '<div class="nm-link" style="color:' + fc + '"><i>' + f.mark + '</i><span>' + f.label + '</span></div>';
+    }
+  });
+  return '<div class="nm-chars">' + out + '</div>';
+}
+
+function recommendHtml(lack, over, n) {
+  var helper = saengSource(lack);
+  var helperOk = helper !== lack && helper !== over;
+  var hj = HANJA_BY_EL[lack] || [];
+  var ideas = NAME_IDEAS[lack] || [];
+  var h = '<div class="card">' +
+    '<div class="sec-head"><span class="n">' + n + '</span><h3>내 사주에 맞는 이름 기운</h3><span class="ln"></span></div>' +
+  '<p class="rel-body">부족한 <b>' + lack + '(' + EL_H[lack] + ')</b>' + josaRead(lack, '은', '는') + ' 초성 <b>' + CHO_HINT[lack] + '</b>이 들어간 글자로 채워요. ' +
+      (helperOk
+        ? '여기에 <b>' + CHO_HINT[helper] + '</b> 초성을 한 자리 더하면 ' + helper + '(' + EL_H[helper] + ')' + josa(helper, '이가') + ' ' +
+          lack + '(' + EL_H[lack] + ')' + josa(lack, '을를') + ' 밀어주는 상생이 됩니다.'
+        : '이미 과한 ' + EL_H[over] + ' ' + over + josaRead(over, '은', '는') + ' 한 글자까지만 쓰는 편이 좋아요.') + '</p>' +
+    '<div class="nm-chips">' +
+      '<span class="nm-chip">' + lack + '(' + EL_H[lack] + ') · ' + CHO_HINT[lack] + '</span>' +
+      (helperOk
+        ? '<span class="nm-chip">보조 ' + helper + '(' + EL_H[helper] + ') · ' + CHO_HINT[helper] + '</span>'
+        : '<span class="nm-chip">과한 ' + over + '(' + EL_H[over] + ') · 한 글자까지</span>') +
+      (helperOk && over !== lack ? '<span class="nm-chip">과한 ' + over + '(' + EL_H[over] + ') · 한 글자까지</span>' : '') +
+    '</div>';
+  if (hj.length) {
+    h += '<p class="nm-sub-h">어울리는 대표 한자 <span>· 뜻으로 보는 오행</span></p>' +
+      '<div class="nm-hanja">' + hj.map(function (j) {
+        return '<div class="nm-hj"><b>' + j.h + '</b><div><em>' + j.r + ' · ' + j.m + '</em><i>' + EL_H[lack] + ' ' + lack + ' 기운</i></div></div>';
+      }).join('') + '</div>' +
+      '<p class="hint">한자는 뜻(자원)으로 본 오행이에요. 읽는 소리와는 다를 수 있어서 이름 전체 흐름은 위 초성 기준으로 봅니다.</p>';
+  }
+  if (ideas.length) {
+    h += '<p class="nm-sub-h">이런 이름은 어때요 <span>· 참고용</span></p>' +
+      '<div class="nm-ideas">' + ideas.map(function (it) {
+        return '<div class="nm-idea"><b>' + it.name + '</b><em>' + it.feel + '</em><span>' + it.why + '</span></div>';
+      }).join('') + '</div>' +
+      '<p class="hint">부캐·예명·아기 이름 참고용으로, 성은 빼고 이름 두 글자로 지어 봤어요.</p>';
+  }
+  h += '<p class="hint">같은 사주면 몇 번을 봐도 추천은 같아요.</p></div>';
+  return h;
+}
+
+function paintName() {
+  var host = $('#nameBody');
+  if (!host || !state.saju) return;
+  var sj = state.saju, info = state.nameInfo;
+  var lack = sj.stats.weakest, over = sj.stats.strongest, pct = sj.stats.pct;
+  var inp = $('#nameInput');
+  if (inp && !inp.value && state.name) inp.value = state.name;
+
+  var lead = $('#nameLead');
+  if (lead) lead.innerHTML = '일간 <b>' + sj.dayMaster + '(' + sj.dayMasterEl + ')</b> 기준으로, 부족한 <b>' +
+    lack + '(' + EL_H[lack] + ')</b> 기운을 이름이 채워 주는지 봅니다.';
+
+  var n = 0, h = '';
+  n++;
+  h += '<div class="card">' +
+    '<div class="sec-head"><span class="n">' + n + '</span><h3>내 사주 기준</h3><span class="ln"></span></div>' +
+    '<div class="nm-head">' +
+      '<span class="badge ok">일간 ' + sj.dayMaster + '(' + sj.dayMasterEl + ')</span>' +
+      '<span class="badge low">부족 ' + lack + ' ' + EL_H[lack] + ' ' + pct[lack].toFixed(1) + '%</span>' +
+      '<span class="badge high">과다 ' + over + ' ' + EL_H[over] + ' ' + pct[over].toFixed(1) + '%</span>' +
+    '</div>' +
+    '<p class="rel-body">' + esc(ELEM_DATA[lack].lack) + '</p>' +
+    (info ? '' : '<p class="hint">위에 이름을 넣으면 글자별 오행과 상생 흐름, 보완도 점수까지 이어서 풀어드려요.</p>') +
+    '</div>';
+
+  if (info) {
+    n++;
+    h += '<div class="card gold-edge">' +
+      '<div class="sec-head"><span class="n">' + n + '</span><h3>이름 글자별 발음오행</h3><span class="ln"></span></div>' +
+      nameCharsHtml(info) +
+      '<p class="hint" style="margin-top:6px">' + esc(info.surname) + ' 성 + ' + esc(info.given) + ' 이름 · 한글 초성 소리로 오행을 봅니다.</p>' +
+      '<div class="nm-legend">' + ELEMS.map(function (e) {
+          return '<span><b class="el-' + EL_CLS[e] + '">' + CHO_HINT[e] + '</b> ' + e + '(' + EL_H[e] + ')</span>';
+        }).join('') + '</div>' +
+      '</div>';
+
+    n++;
+    h += '<div class="card gold-edge">' +
+      '<div class="sec-head"><span class="n">' + n + '</span><h3>사주 보완도</h3><span class="ln"></span></div>' +
+      '<div class="nm-score"><b>' + info.score + '</b><span>/ 100 · 사주 보완도</span></div>' +
+      '<div class="nm-meter"><i data-w="' + info.score + '"></i></div>' +
+      '<p class="nm-grade">' + esc(info.grade) + '</p>' +
+      '<p class="nm-read">' + info.read.map(esc).join(' ') + '</p>' +
+      '<p class="hint">발음오행 기준 참고 점수예요. 한자 획수(수리성명학)는 계산하지 않습니다.</p>' +
+      '</div>';
+  } else if (state.nameError) {
+    h += '<p class="hint" style="text-align:center">' +
+      (state.nameError === 'len' ? '성과 이름을 합쳐 2~4글자로 넣어 주세요.' : '한글로 된 이름을 넣어 주세요.') + '</p>';
+  }
+
+  n++;
+  h += recommendHtml(lack, over, n);
+
+  host.innerHTML = h;
+  setTimeout(function () {
+    $$('#nameBody .nm-meter i').forEach(function (m) { m.style.width = m.getAttribute('data-w') + '%'; });
+  }, 60);
+}
+
+function buildName() {
+  if (!state.saju) return;
+  var nm = String(state.name || '').replace(/\s+/g, '');
+  state.nameInfo = null;
+  state.nameError = '';
+  if (nm) {
+    var ni = analyzeName(nm, state.saju);
+    if (ni.error) state.nameError = ni.error;
+    else { state.name = nm; state.nameInfo = ni; }
+  }
+  paintName();
+}
+
+function initName() {
+  var btn = $('#nameBtn'), input = $('#nameInput'), start = $('#startName');
+  if (!btn || !input) return;
+  function check() {
+    var v = String(input.value || '').replace(/\s+/g, '');
+    if (!v) { toast('이름을 넣어 주세요 (예: 김민수)'); input.focus(); return; }
+    var ni = analyzeName(v, state.saju);
+    if (ni.error) {
+      toast(ni.error === 'len' ? '성과 이름을 합쳐 2~4글자로 넣어 주세요' : '한글로 된 이름을 넣어 주세요');
+      input.focus();
+      return;
+    }
+    state.name = v; state.nameInfo = ni; state.nameError = '';
+    if (start) start.value = v;
+    paintName();
+    setMode('name', true);
+    try { if (window.gtag) gtag('event', 'name_check', { fill: ni.fill, grade: ni.grade, with_birth: !!state.birth }); } catch (e) {}
+  }
+  btn.addEventListener('click', check);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); check(); }
+  });
+  if (start) {
+    start.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); var sb = $('#sajuBtn'); if (sb) sb.click(); }
+    });
+  }
 }
 
 /* =========================================================
@@ -4010,6 +4411,20 @@ function initSajuForm() {
     resetCards();
     /* 사주는 카드 없이 바로 결과로 — 같은 명식·같은 날이면 몇 번을 봐도 같은 풀이 */
     if (!computeSaju()) { toast('입력을 다시 확인해 주세요'); return; }
+    if (state.mode === 'name') {
+      var nmIn = $('#startName');
+      var nm = nmIn ? String(nmIn.value || '').replace(/\s+/g, '') : '';
+      if (nm) {
+        var ni = analyzeName(nm, state.saju);
+        if (ni.error) {
+          toast(ni.error === 'len' ? '성과 이름을 합쳐 2~4글자로 넣어 주세요' : '한글로 된 이름을 넣어 주세요');
+          return;
+        }
+        state.name = nm; state.nameInfo = ni; state.nameError = '';
+      } else {
+        state.name = ''; state.nameInfo = null; state.nameError = '';
+      }
+    }
     go('s-result');
   });
 
@@ -5021,8 +5436,13 @@ function initNav() {
     state.numbers = null; state.drawCount = 0; state.lottoDrawn = false;
     state.concern = ''; state.topic = '';
     state.mode = 'today'; state.qaOpen = '';
+    state.name = ''; state.nameInfo = null; state.nameError = '';
     var ci = $('#concern');
     if (ci) ci.value = '';
+    var sn = $('#startName');
+    if (sn) sn.value = '';
+    var ni2 = $('#nameInput');
+    if (ni2) ni2.value = '';
     $$('#topicChips .chip').forEach(function (o) { o.classList.remove('on'); o.setAttribute('aria-pressed', 'false'); });
     resetCards();
     go('s-start');
@@ -5055,6 +5475,7 @@ function init() {
   initSajuForm();
   initModePick();
   initModes();
+  initName();
   initCards();
   initLotto();
   initAmulet();

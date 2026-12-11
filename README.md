@@ -57,7 +57,8 @@ v3.1에서 휴대폰에서 글씨가 작아 바꾸기 힘들던 달력의 **연�
   - **성인 분기**: 만 20세 이상이 입력하면 "지금 다시 배우거나 업을 넓힐 때" 기준으로 문장이 바뀌고, 대운도 과거 10~20대 대신 지금부터 15년을 짚습니다.
 - 공통: 오행 도넛 + 핵심 키워드 + 모드별 **핵심 한 줄 배너**(`#keyLine`), 모드 전환·카드 열기 GA4 이벤트(`saju_mode`, `timing_open`, `name_check`, `career_tab`)
 
-미리보기(390px): `preview/01-today-modes.png` `02-newyear-hero.png` `03-newyear-chart.png` `04-newyear-points.png` `05-lifetime.png` `06-lifetime-curve.png` `07-lifetime-fit.png` `08-timing-marriage.png` `09-timing-career.png` `10-career-classic.png` `11-career-easy.png`
+미리보기(390px): `preview/01-today-modes.png` `02-newyear-hero.png` `03-newyear-chart.png` `04-newyear-points.png` `05-lifetime.png` `06-lifetime-curve.png` `07-lifetime-fit.png` `08-timing-marriage.png` `09-timing-career.png`
+진로·적성 화면은 라이브에서 직접 확인하세요 — `https://7sec-play.github.io/lucky-web/` → 내 사주 → **진로·적성**
 
 ### 🔯 염원 타로 (사주 흐름 · 생년월일 없이 타로만 보기 둘 다)
 - 입력: 마음속 고민 한 줄(선택, 60자) + 주제 칩 `#연애·재회` `#금전·사업` `#이직·진로` `#인간관계` `#오늘의 선택`

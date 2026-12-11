@@ -6464,7 +6464,7 @@ function crWinCardHtml(sj, w, isAdult, seen, plain) {
       var g0 = crGradeLabel(sj.solar.y, gy0);
       var g1 = crGradeLabel(sj.solar.y, gy1);
       grade = (w.halves[w.halves.length - 1].y1 > sj.solar.y + 18)
-        ? (g0 === '고3' ? '고3 시기' : g0 + '~고3 시기')
+        ? (g0 === '고3' ? '고3 이후 시기' : g0 + '~고3 시기')
         : (g0 === g1 ? g0 + ' 시기' : g0 + '~' + g1 + ' 시기');
     }
   }
@@ -6554,7 +6554,7 @@ function crAvoidHtml(sj, f, plain) {
   if (plain) {
     return '<div class="cr-avoid"><b>이런 자리는 힘이 빠집니다</b>' +
       '<p><em>환경</em> — ' + CR_AVOID_ENV[over] + '. 가장 센 ' + EL_WORD[over] + ' 기운이 몸에서 먼저 소모돼요.</p>' +
-      '<p><em>하는 일</em> — ' + CR_AVOID_JOB[wk] + '. ' + CR_PLAIN[wk] + '이 가장 약한 편이라 그 자리에서 오래 버티기 어려워요.</p>' +
+      '<p><em>하는 일</em> — ' + CR_AVOID_JOB[wk] + '. ' + CR_PLAIN[wk] + josaOf(CR_PLAIN[wk], '이', '가') + ' 가장 약한 편이라 그 자리에서 오래 버티기 어려워요.</p>' +
       '<p>대신 ' + EL_WORD[lack] + ' 기운을 채우는 자리 — ' + ELEM_ENV[lack] + ' 같은 환경에서 회복이 빠릅니다.</p></div>';
   }
   return '<div class="cr-avoid"><b>이런 자리는 힘이 빠집니다</b>' +
@@ -6604,8 +6604,8 @@ function crFinalLine(sj, f, wins, plain) {
   var when = '';
   if (best) when = '힘이 실리는 시기는 <em>' + best.y0 + '~' + best.y1 + '년</em>이니, 그 전에 ';
   if (plain) {
-    return '가장 센 힘은 <b>' + CR_PLAIN[st.grp] + '</b>, 가장 약한 힘은 <b>' + CR_PLAIN[f.weakestGroup] + '</b>입니다. ' +
-      when + CR_PLAIN[f.weakestGroup] + '을 채워 두면 같은 노력이 두 배로 남습니다.';
+    return '가장 센 힘은 <b>' + CR_PLAIN[st.grp] + '</b>이고, 가장 약한 힘은 <b>' + CR_PLAIN[f.weakestGroup] + '</b>입니다. ' +
+      when + CR_PLAIN[f.weakestGroup] + josaOf(CR_PLAIN[f.weakestGroup], '을', '를') + ' 채워 두면 같은 노력이 두 배로 남습니다.';
   }
   return '가장 센 힘은 <b>' + st.grp + '(' + CR_AXIS[st.grp].hanja + ') ' + f.cnt[st.grp] + '개 — ' + CR_AXIS[st.grp].short + '</b>이고, ' +
     '가장 약한 힘은 <b>' + f.weakestGroup + '(' + CR_AXIS[f.weakestGroup].hanja + ')' + (f.cnt[f.weakestGroup] ? ' ' + f.cnt[f.weakestGroup] + '개</b>입니다. ' : '</b> — 원국에 없습니다. ') +
@@ -6683,7 +6683,8 @@ function crEasyHtml(sj, f, dmInfo, life, isAdult, wins, youthWins) {
   var order = crGroupOrder(f);
   h += '<div class="sec"><div class="sec-head"><span class="n">' + n + '</span><h3>' +
     (isAdult ? '업을 넓히거나 옮길 때 맞는 분야' : '어울리는 전공 · 직업군 4가지') + '</h3><span class="ln"></span></div>' +
-    '<p class="lf-arc">가장 센 힘은 <b>' + CR_PLAIN[order[0]] + '</b>, 그다음이 <b>' + CR_PLAIN[order[1]] + '</b>예요. 그 힘을 쓰는 분야부터 골랐습니다.</p>' +
+    '<p class="lf-arc">가장 센 힘은 <b>' + CR_PLAIN[order[0]] + '</b>이고, 그다음이 <b>' + CR_PLAIN[order[1]] + '</b>' +
+    josaOf(CR_PLAIN[order[1]], '이에요', '예요') + '. 그 힘을 쓰는 분야부터 골랐습니다.</p>' +
     crJobsHtml(f, sj, isAdult) +
     crAvoidHtml(sj, f, true) + '</div>';
 

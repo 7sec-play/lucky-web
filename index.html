@@ -4010,9 +4010,14 @@ function buildWonguk(sj, f, dmInfo) {
     ' <span class="st-tag">' + f.strength.label + '</span>' +
     ' <span class="st-sub">양 ' + sj.yang + ' · 음 ' + sj.yin + '</span>';
 
+  var dmEl = sj.dayMasterEl, mEl = f.monthBranchEl;
+  var monthRel = (mEl === dmEl || SAENG[mEl] === dmEl) ? '일간의 뿌리가 되어 주는'
+    : (GEUK[mEl] === dmEl) ? '일간을 다스리는'
+      : (GEUK[dmEl] === mEl) ? '일간이 힘을 빼내 쓰는'
+        : '일간이 기운을 쏟아 내는';
   var read = '일간 ' + sj.dayMaster + '(' + sj.dayMasterEl + ')이 ' + sj.pillars[2].branch + '월(' +
-    JI_H[JI.indexOf(sj.pillars[2].branch)] + ')에 태어났습니다. 월지의 ' + f.monthBranchEl + '(' + EL_H[f.monthBranchEl] + ') 기운이 ' +
-    (f.strength.ratio >= 0.42 ? '일간을 받쳐 주는' : '일간을 빼내는') + ' 구조입니다. ' + f.strength.text +
+    JI_H[JI.indexOf(sj.pillars[2].branch)] + ')에 태어났습니다. 월지의 ' + mEl + '(' + EL_H[mEl] + ') 기운이 ' +
+    monthRel + ' 구조입니다. ' + f.strength.text +
     ' 원국에서 ' + f.strongestGroup + josaOf(f.strongestGroup, '이', '가') + ' ' + f.cnt[f.strongestGroup] + '개로 가장 많고, ' +
     f.weakestGroup + josaOf(f.weakestGroup, '은', '는') + ' ' + f.cnt[f.weakestGroup] + '개입니다. ' +
     GROUP_READ[f.strongestGroup] + ' ' + GROUP_LACK_READ[f.weakestGroup];

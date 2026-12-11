@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0a13">
-<meta name="description" content="7초 연구소 — 생년월일과 태어난 시간으로 보는 음양오행 사주. 오늘의 금전운부터 신년운세, 평생 사주, 결혼·이사·이직 시기(인생 타이밍), 이름 풀이(발음오행), 개운 음식과 원석 처방, 사주로 고르는 맞춤 선물 추천까지 설치 없이 무료로.">
+<meta name="description" content="7초 연구소 — 생년월일과 태어난 시간으로 보는 음양오행 사주. 오늘의 금전운부터 신년운세, 평생 사주, 결혼·이사·이직 시기(인생 타이밍), 이름 풀이(발음오행), 청소년 진로·적성(전공·직업·부모 소통), 개운 음식과 원석 처방, 사주로 고르는 맞춤 선물 추천까지 설치 없이 무료로.">
 <meta name="format-detection" content="telephone=no">
-<title>7초 연구소 · 음양오행 사주 — 오늘 운세·신년운세·평생 사주·인생 타이밍·이름 풀이</title>
+<title>7초 연구소 · 음양오행 사주 — 오늘 운세·신년운세·평생 사주·인생 타이밍·이름 풀이·진로 적성</title>
 <style>
 /* ============================================================
    음양오행 사주 — mobile first, single file
@@ -774,15 +774,20 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
 /* 모드 전환 탭 */
 .mode-bar {
   position: relative; z-index: 5;
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
   margin: 0 -2px 12px; padding: 5px; border-radius: 15px;
   background: rgba(10, 8, 18, .88); border: 1px solid rgba(255, 255, 255, .09);
   -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
 }
+/* 6개 모드 — 320px에서도 넘치지 않게 3칸 × 2줄 */
 .mode-tab {
-  padding: 9px 1px; border: 0; border-radius: 10px; background: none; color: #a99ec2;
+  padding: 8px 3px; border: 0; border-radius: 10px; background: none; color: #a99ec2;
   font-family: inherit; font-size: 11.5px; font-weight: 700; letter-spacing: -.03em;
-  line-height: 1.2; cursor: pointer; transition: all .2s;
+  line-height: 1.25; cursor: pointer; transition: all .2s;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+@media (max-width: 359px) {
+  .mode-tab { font-size: 11px; padding: 8px 2px; letter-spacing: -.05em; }
 }
 .mode-tab.on {
   color: #2a1a06; background: linear-gradient(135deg, #eed9b6, #c9a469);
@@ -1174,6 +1179,173 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
 .ny-cta { margin-top: 14px; }
 
 /* ============================================================
+   진로·적성 — 학업·적성 두 탭 (📜 정통 명리 적성 / 💬 쉬운 말)
+   (평생 사주와 같은 카드·탭 언어 · 390px 기준 · 눈 편한 대비)
+   ============================================================ */
+/* 요약 히어로 */
+.cr-hero {
+  position: relative; overflow: hidden; padding: 16px 15px 15px; border-radius: 20px;
+  border: 1px solid rgba(222, 194, 150, .3);
+  background:
+    radial-gradient(120% 130% at 90% -20%, rgba(222, 194, 150, .16), transparent 60%),
+    linear-gradient(158deg, #1b1726, #141020 58%, #0c0a13);
+}
+.cr-hero::after {
+  content: ""; position: absolute; width: 190px; height: 190px; right: -78px; bottom: -104px;
+  background: radial-gradient(circle, rgba(222, 194, 150, .15), transparent 66%); pointer-events: none;
+}
+.cr-hero-k { margin: 0 0 5px; font-size: 9.5px; letter-spacing: .14em; color: #cfa98a; }
+.cr-hero h3 {
+  margin: 0 0 7px; font-family: var(--serif); font-size: 22px; font-weight: 700; line-height: 1.32;
+  letter-spacing: -.02em; color: #f8eddb;
+}
+.cr-hero-tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+  color: #2a1a06; background: linear-gradient(135deg, #f2e0c0, #c9a469); }
+.cr-hero p { position: relative; margin: 10px 0 0; font-size: 13.5px; line-height: 1.78; color: #f0eaf8; }
+.cr-hero p b { color: #fff; font-weight: 800; }
+.cr-hero p em { font-style: normal; color: var(--gold-hi); font-weight: 700; }
+
+/* 원국 위 요약 줄 */
+.cr-cap { margin: 0 0 12px; padding: 11px 12px; border-radius: 12px; font-size: 12.5px; line-height: 1.72;
+  color: #f6e7c9; background: linear-gradient(100deg, rgba(222, 194, 150, .15), rgba(222, 194, 150, .02));
+  border-left: 2px solid var(--gold); }
+.cr-cap b { color: #fff; font-weight: 800; }
+
+/* 5축(오행 십신) 적성 원리 */
+.cr-ax { display: grid; gap: 8px; }
+.cr-ax-row { padding: 11px 12px 12px; border-radius: 14px;
+  background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .075); }
+.cr-ax-row.is-top { border-color: rgba(222, 194, 150, .38);
+  background: linear-gradient(150deg, rgba(222, 194, 150, .1), rgba(255, 255, 255, .03) 64%); }
+.cr-ax-h { display: flex; align-items: center; gap: 7px; }
+.cr-ax-h b { font-size: 13px; font-weight: 800; color: #f5efe4; letter-spacing: -.02em; }
+.cr-ax-h b i { font-style: normal; font-family: var(--serif); font-size: 11.5px; color: #cfb894; margin-left: 2px; }
+.cr-ax-h .cr-cnt { margin-left: auto; display: flex; align-items: center; gap: 5px;
+  font-size: 10.5px; font-weight: 700; color: #cfc3e6; }
+.cr-dots { display: flex; gap: 2.5px; }
+.cr-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .15); }
+.cr-dots i.on { background: #eed9b6; }
+.cr-ax-row p { margin: 7px 0 0; font-size: 13px; line-height: 1.72; color: #eee8f6; }
+.cr-ax-row p.tip { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(255, 255, 255, .09);
+  font-size: 12.5px; color: #d9c9ae; }
+.cr-ax-row p.tip b { color: var(--gold-hi); font-weight: 800; }
+
+/* 전공·직업 카드 */
+.cr-job { padding: 13px 13px 14px; border-radius: 16px;
+  background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .08); }
+.cr-job + .cr-job { margin-top: 9px; }
+.cr-job-h { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.cr-job-n { flex: 0 0 auto; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 7px;
+  font-size: 10.5px; font-weight: 800; color: #2a1a06; background: linear-gradient(135deg, #f2e0c0, #c9a469); }
+.cr-job-h b { font-size: 14px; font-weight: 800; color: #f8f2e7; letter-spacing: -.02em; }
+.cr-job-tag { margin-left: auto; padding: 2px 7px; border-radius: 999px; font-size: 9px; font-weight: 800;
+  color: #cfc3e6; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .1); }
+.cr-job-tag.is-peak { color: #2a1a06; background: linear-gradient(135deg, #f6e3bf, #d9b87c); border-color: transparent; }
+.cr-major { display: flex; flex-wrap: wrap; gap: 4px; margin: 9px 0 8px; }
+.cr-major span { padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 600; line-height: 1.4;
+  color: #f0e4cd; background: rgba(222, 194, 150, .1); border: 1px solid rgba(222, 194, 150, .22); }
+.cr-jobs { margin: 0; font-size: 13px; line-height: 1.72; color: #f3eef9; }
+.cr-jobs b { color: var(--gold-hi); font-weight: 800; }
+.cr-why { margin: 8px 0 0; font-size: 13px; line-height: 1.76; color: #e9e3f3; }
+.cr-why b { color: #fff; }
+.cr-signal { margin: 7px 0 0; padding: 7px 9px; border-radius: 9px; font-size: 12px; line-height: 1.66;
+  color: #ded4c2; background: rgba(255, 255, 255, .04); }
+.cr-signal b { color: var(--gold); font-weight: 800; margin-right: 4px; font-size: 10px; letter-spacing: .04em; }
+
+/* 피해야 할 진로 */
+.cr-avoid { margin-top: 10px; padding: 12px 13px; border-radius: 15px;
+  border: 1px solid rgba(226, 99, 90, .26);
+  background: linear-gradient(150deg, rgba(226, 99, 90, .09), rgba(255, 255, 255, .025) 66%); }
+.cr-avoid b { display: block; margin-bottom: 6px; font-size: 11px; letter-spacing: .06em; color: #f0b0a8; }
+.cr-avoid p { margin: 0 0 6px; font-size: 13px; line-height: 1.72; color: #f3e9ec; }
+.cr-avoid p:last-child { margin-bottom: 0; }
+.cr-avoid p em { font-style: normal; color: #ffd7cf; font-weight: 700; }
+
+/* 대운(大運) 창 — 시험·진로 시기 */
+.cr-win { padding: 12px 13px 13px; border-radius: 15px;
+  background: rgba(255, 255, 255, .032); border: 1px solid rgba(255, 255, 255, .075); }
+.cr-win + .cr-win { margin-top: 9px; }
+.cr-win.is-peak { border-color: rgba(222, 194, 150, .4);
+  background: linear-gradient(150deg, rgba(222, 194, 150, .1), rgba(255, 255, 255, .03) 62%); }
+.cr-win-h { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+.cr-win-h b { font-size: 13.5px; font-weight: 800; color: #f7f0e4; }
+.cr-win-h i { font-style: normal; font-size: 10.5px; color: #9d93b2; }
+.cr-win-h .cr-badge { margin-left: auto; padding: 2px 8px; border-radius: 999px; font-size: 9.5px; font-weight: 800;
+  color: #2a1a06; background: linear-gradient(135deg, #f6e3bf, #d9b87c); }
+.cr-win-h .cr-badge.dim { color: #cfc3e6; background: rgba(255, 255, 255, .08); }
+.cr-win-grade { margin: 6px 0 0; font-size: 11px; color: #b9afcd; }
+.cr-half { margin-top: 9px; padding-top: 9px; border-top: 1px dashed rgba(255, 255, 255, .09); }
+.cr-half-h { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.cr-half-h .cr-half-l { font-size: 10.5px; font-weight: 800; color: var(--gold); letter-spacing: -.01em; }
+.cr-half-h .cr-half-y { font-size: 10.5px; color: #9d93b2; font-variant-numeric: tabular-nums; }
+.cr-half p { margin: 6px 0 0; font-size: 13px; line-height: 1.74; color: #eee8f6; }
+.cr-half p b { color: #fff; }
+.cr-half p.todo { margin-top: 5px; font-size: 12.5px; color: #d9c9ae; }
+.cr-half p.todo b { color: var(--gold-hi); font-size: 10px; letter-spacing: .05em; }
+
+/* 학년 타임라인 */
+.cr-grade { display: grid; gap: 5px; margin-top: 2px; }
+.cr-grade-row { display: grid; grid-template-columns: 80px 1fr; gap: 8px; align-items: baseline;
+  padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, .03); }
+.cr-grade-row.now { background: rgba(222, 194, 150, .13); border: 1px solid rgba(222, 194, 150, .32); }
+.cr-grade-row b { font-size: 11.5px; font-weight: 800; color: #f6efe2; }
+.cr-grade-row span { font-size: 12px; line-height: 1.6; color: #cfc3e6; }
+.cr-grade-row span em { font-style: normal; color: var(--gold-hi); font-weight: 700; }
+
+/* 부모 소통 처방 */
+.cr-say { padding: 12px 13px 13px; border-radius: 15px; }
+.cr-say + .cr-say { margin-top: 9px; }
+.cr-say.ok { background: rgba(88, 180, 122, .1); border: 1px solid rgba(88, 180, 122, .27); }
+.cr-say.no { background: rgba(226, 99, 90, .09); border: 1px solid rgba(226, 99, 90, .25); }
+.cr-say h4 { margin: 0 0 8px; font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; }
+.cr-say.ok h4 { color: #a3e6b8; }
+.cr-say.no h4 { color: #f2b4ac; }
+.cr-say ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+.cr-say li { position: relative; padding-left: 13px; font-size: 13.5px; line-height: 1.72; color: #f5f1fa; }
+.cr-say li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 4px; height: 4px; border-radius: 50%;
+  background: currentColor; opacity: .5; }
+.cr-say.ok li::before { background: #7dd79b; }
+.cr-say.no li::before { background: #e88b81; }
+.cr-say li b { color: #fff; font-weight: 800; }
+.cr-say p.fill { margin: 9px 0 0; font-size: 12.5px; line-height: 1.7; color: #ded6c6; }
+
+/* 상황별 대화 */
+.cr-sit { padding: 11px 12px; border-radius: 13px; background: rgba(255, 255, 255, .035);
+  border: 1px solid rgba(255, 255, 255, .07); }
+.cr-sit + .cr-sit { margin-top: 8px; }
+.cr-sit b { display: block; margin-bottom: 5px; font-size: 12px; font-weight: 800; color: var(--gold-hi); }
+.cr-sit p { margin: 0; font-size: 13px; line-height: 1.76; color: #eee8f6; }
+.cr-sit p em { font-style: normal; color: #fff; font-weight: 700; }
+
+/* 한 줄 총평 */
+.cr-final { padding: 13px 14px; border-radius: 16px; border: 1px solid rgba(222, 194, 150, .34);
+  background: linear-gradient(150deg, rgba(222, 194, 150, .13), rgba(255, 255, 255, .03) 66%); }
+.cr-final p { margin: 0; font-size: 14px; line-height: 1.82; color: #f7f1e5; }
+.cr-final p b { color: #fff; }
+.cr-final p em { font-style: normal; color: var(--gold-hi); font-weight: 800; }
+
+@media (max-width: 359px) {
+  .cr-hero h3 { font-size: 20px; }
+  .cr-job { padding: 12px 11px 13px; }
+  .cr-say li { font-size: 13px; }
+  .cr-grade-row { grid-template-columns: 72px 1fr; }
+}
+
+.cr-half-p { padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 800;
+  color: #e3d5b9; background: rgba(222, 194, 150, .13); border: 1px solid rgba(222, 194, 150, .22); }
+
+/* 쉬운 말 탭 보조 */
+.cr-sub-h { margin: 14px 0 4px; font-size: 11px; font-weight: 800; letter-spacing: .05em; color: var(--gold); }
+.cr-sub-h:first-child { margin-top: 0; }
+.cr-how { margin: 0 0 4px; padding: 0; list-style: none; counter-reset: crhow; display: grid; gap: 7px; }
+.cr-how li { position: relative; padding-left: 23px; font-size: 13.5px; line-height: 1.74; color: #f2eef9; counter-increment: crhow; }
+.cr-how li::before { content: counter(crhow); position: absolute; left: 0; top: 2px; width: 17px; height: 17px;
+  display: grid; place-items: center; border-radius: 5px; font-size: 9.5px; font-weight: 800;
+  color: #2a1a06; background: linear-gradient(135deg, #f2e0c0, #c9a469); }
+.cr-how li b { color: #fff; font-weight: 800; }
+.cr-tl-wrap { display: grid; gap: 9px; }
+
+/* ============================================================
    이름 풀이 — 한글 발음오행(초성) × 내 사주
    ============================================================ */
 #startModes .mp-chip.wide { grid-column: 1 / -1; align-items: center; text-align: center; }
@@ -1282,9 +1454,9 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
     <!-- ================= 사주 · 시작 ================= -->
     <section class="screen on" id="screen-s-start">
       <div class="hero">
-        <p class="kicker">오늘 운세 · 신년운세 · 평생 사주 · 인생 타이밍 · 이름 풀이</p>
+        <p class="kicker">오늘 운세 · 신년운세 · 평생 사주 · 인생 타이밍 · 이름 풀이 · <span style="white-space:nowrap">진로·적성</span></p>
         <h1>내 사주, <em>오늘</em>부터<br>평생 흐름까지</h1>
-        <p class="lede">태어난 날과 시간으로 보는 내 사주.<br>오늘의 기운부터 신년운세, 평생 사주,<br>결혼·이사 시기와 이름 궁합까지 한 번에 풀어드려요.</p>
+        <p class="lede">태어난 날과 시간으로 보는 내 사주.<br>오늘의 기운부터 신년운세, 평생 사주,<br>결혼·이사 시기와 이름 궁합,<br>아이의 진로·적성까지 한 번에 풀어드려요.</p>
       </div>
 
       <div class="mode-pick">
@@ -1294,7 +1466,8 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
           <button class="mp-chip" type="button" data-mode="ny" aria-pressed="false"><b>신년운세</b><small>한 해 12개월 흐름</small></button>
           <button class="mp-chip" type="button" data-mode="life" aria-pressed="false"><b>평생 사주</b><small>정통 원국 · 쉬운 풀이</small></button>
           <button class="mp-chip" type="button" data-mode="timing" aria-pressed="false"><b>인생 타이밍</b><small>결혼·이사·이직 시기</small></button>
-          <button class="mp-chip wide" type="button" data-mode="name" aria-pressed="false"><b>이름 풀이</b><small>내 사주와 이름 궁합</small></button>
+          <button class="mp-chip" type="button" data-mode="name" aria-pressed="false"><b>이름 풀이</b><small>내 사주와 이름 궁합</small></button>
+          <button class="mp-chip" type="button" data-mode="career" aria-pressed="false"><b>진로·적성</b><small>공부법 · 전공 · 부모 소통</small></button>
         </div>
       </div>
 
@@ -1418,6 +1591,7 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
         <span class="chip">평생 사주·대운</span>
         <span class="chip">결혼·이사 시기</span>
         <span class="chip">이름 궁합·풀이</span>
+        <span class="chip">진로·적성·전공</span>
         <span class="chip">개운 음식·차</span>
         <span class="chip">원석 처방</span>
         <span class="chip">로또·부적</span>
@@ -1486,6 +1660,7 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
         <button class="mode-tab" type="button" data-mode="life" role="tab" aria-selected="false">평생 사주</button>
         <button class="mode-tab" type="button" data-mode="timing" role="tab" aria-selected="false">인생 타이밍</button>
         <button class="mode-tab" type="button" data-mode="name" role="tab" aria-selected="false">이름 풀이</button>
+        <button class="mode-tab" type="button" data-mode="career" role="tab" aria-selected="false">진로·적성</button>
       </div>
 
       <!-- 오행 도넛 + 핵심 한 줄 (모든 모드 공통) -->
@@ -1797,6 +1972,30 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
         </div>
 
         <div id="nameBody"></div>
+      </div>
+
+<!-- ================= 진로·적성 ================= -->
+      <div class="mode-panel" id="panel-career">
+        <div class="lt-bar" id="crBar" role="tablist" aria-label="진로·적성 보기 방식">
+          <button class="lt-btn on" type="button" role="tab" id="crTabClassic" data-cr="classic" aria-selected="true" aria-controls="crPaneClassic">
+            <b>📜 정통 명리 적성</b>
+            <small>원국 · 십신 구조 · 10~20대 대운</small>
+          </button>
+          <button class="lt-btn" type="button" role="tab" id="crTabEasy" data-cr="easy" aria-selected="false" aria-controls="crPaneEasy">
+            <b>💬 쉬운 말로 술술 풀이</b>
+            <small>공부 스타일 · 전공·직업 · 부모 소통</small>
+          </button>
+        </div>
+
+        <div class="lt-pane on" id="crPaneClassic" role="tabpanel" aria-labelledby="crTabClassic">
+          <div id="crClassic"></div>
+          <p class="hint">적성은 아이를 정하는 표가 아니라, 어떤 환경에서 힘이 나는지 알려 주는 지도예요. 시험·진로 결정은 아이가 실제로 해 본 경험과 함께 판단하세요.</p>
+        </div>
+
+        <div class="lt-pane" id="crPaneEasy" role="tabpanel" aria-labelledby="crTabEasy">
+          <div id="crEasy"></div>
+          <p class="hint">쉬운 말 풀이는 같은 사주를 어려운 용어 없이 다시 쓴 거예요. 근거와 원리가 궁금하면 위의 첫 번째 탭에서 확인하세요.</p>
+        </div>
       </div>
 
       <div class="funnel">
@@ -2932,7 +3131,7 @@ var state = {
 };
 
 var TITLES = {
-  's-start': '음양오행 사주 · 오늘 운세·신년운세·평생 사주',
+  's-start': '음양오행 사주 · 오늘 운세·신년운세·평생 사주·진로 적성',
   's-pick': '염원 타로 · 음양오행 사주',
   's-result': '내 사주 · 오늘의 재물운',
   'g-form': '사주로 고르는 맞춤 선물 · 오행 선물 처방',
@@ -4991,7 +5190,7 @@ function setMode(m, silent) {
     b.classList.toggle('on', on);
     b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
-  ['today', 'ny', 'life', 'timing', 'name'].forEach(function (k) {
+  ['today', 'ny', 'life', 'timing', 'name', 'career'].forEach(function (k) {
     var p = $('#panel-' + k);
     if (p) p.classList.toggle('on', k === m);
   });
@@ -5008,6 +5207,9 @@ function setMode(m, silent) {
       : '대운은 ' + lw.dw.startAge + '세부터 10년 단위 · 전성기는 ' + lw.peak.age + '세 무렵';
   } else if (m === 'timing' && state.timing) {
     txt = state.timing.keyline;
+  } else if (m === 'career' && state.career) {
+    txt = (state.career.isAdult ? '다시 배울 때 적성 — ' : '적성 — ') + state.career.style.st.title +
+      (state.career.style.det ? ' · ' + state.career.style.det.label : '');
   } else if (m === 'name' && state.saju) {
     var lkEl = state.saju.stats.weakest;
     txt = (state.nameInfo && !state.nameError)
@@ -5021,6 +5223,7 @@ function setMode(m, silent) {
       : m === 'life' ? '내 사주, 이렇게 이어가세요'
       : m === 'timing' ? '이 시기, 이렇게 준비하세요'
       : m === 'name' ? '이 이름, 이렇게 이어가세요'
+      : m === 'career' ? '이 아이, 이렇게 이끌어 주세요'
       : '오늘의 기운, 이렇게 이어가세요';
   }
 
@@ -5039,6 +5242,7 @@ function modeTitle(m) {
     : m === 'life' ? '평생 사주'
     : m === 'timing' ? '인생 타이밍'
     : m === 'name' ? '이름 풀이'
+    : m === 'career' ? '진로·적성'
     : '오늘 운세';
 }
 function syncModePickUI() {
@@ -5167,6 +5371,7 @@ function initModes() {
     if (dl) dl.classList.toggle('open', !open);
     try { if (window.gtag) gtag('event', 'life_dw_toggle', { open: !open }); } catch (e) {}
   });
+  initCareer();
   var cta = $('#nyToTiming');
   if (cta) cta.addEventListener('click', function () {
     setMode('timing', false);
@@ -5200,8 +5405,9 @@ function renderModes() {
   paintLife(state.life, sj);
   paintTiming(state.timing, sj);
   buildName();
+  state.career = buildCareer(sj, state.gender, state.life);
   var note = state.noBirth ? '생년월일 없이 오늘 날짜의 기운으로 본 참고용 풀이예요. 생년월일을 넣으면 내 사주로 정확히 나옵니다.' : '';
-  ['panel-ny', 'panel-life', 'panel-timing', 'panel-name'].forEach(function (id) {
+  ['panel-ny', 'panel-life', 'panel-timing', 'panel-name', 'panel-career'].forEach(function (id) {
     var p = document.getElementById(id);
     if (!p) return;
     var old = p.querySelector('.no-birth-note');
@@ -5534,6 +5740,1014 @@ function initName() {
       if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); var sb = $('#sajuBtn'); if (sb) sb.click(); }
     });
   }
+}
+
+/* =========================================================
+   10-E. 진로·적성 — 전공·직업·부모 소통 (정통 / 쉬운 말 2탭)
+   같은 생년월일·시간·성별이면 언제 봐도 같은 풀이 (랜덤 없음)
+   근거는 모두 원국의 십신(十神) 구조·오행(五行) 균형·대운(大運)에서 나온다.
+   ========================================================= */
+
+/* ---------- 5축: 학업·적성에서 각 힘이 하는 일 ---------- */
+var CR_AXIS = {
+  '인성': {
+    hanja: '印星', short: '받아들이는 힘',
+    read: {
+      high: '읽고 이해해 자기 것으로 만드는 힘이 큽니다. 이해가 될 때까지 붙드는 대신 진도가 느려질 수 있어요.',
+      mid: '이해하고 받아들이는 힘이 무난합니다. 이해와 암기를 번갈아 쓰면 흔들리지 않아요.',
+      none: '원국에 인성이 없어 배우는 힘을 환경으로 채워야 합니다. 혼자보다 설명해 주는 사람·인강·스터디가 훨씬 효과적이에요.'
+    },
+    tip: '배운 것은 <b>남에게 설명하거나 한 장으로 다시 쓰게</b> 하세요. 이 사주에서는 그 과정이 반복 암기보다 오래 남습니다.'
+  },
+  '식상': {
+    hanja: '食傷', short: '꺼내는 힘',
+    read: {
+      high: '만들고 말하고 써 보며 배우는 힘이 큽니다. 발표·실기·수행평가에서 강하고, 조용히 앉아 반복하는 암기는 오래 못 갑니다.',
+      mid: '생각을 밖으로 꺼내는 힘이 고르게 있습니다. 배운 것을 말이나 글로 한 번 꺼내면 성적이 따라옵니다.',
+      none: '생각은 많은데 답을 못 쓰는 경우가 많습니다. 서술형에서 손이 굳으니 말로 먼저 풀게 하세요.'
+    },
+    tip: '배운 것을 <b>3분 발표·한 장 요약·짧은 영상</b>으로 꺼내 보게 하세요. 이 사주에서는 꺼내는 과정이 곧 복습입니다.'
+  },
+  '관성': {
+    hanja: '官星', short: '규율과 평가의 힘',
+    read: {
+      high: '계획과 규칙을 지키는 힘이 큽니다. 범위와 기준이 분명한 시험에서 성적이 잘 나오고, 대신 압박이 세지면 굳습니다.',
+      mid: '정해진 규칙을 따르는 힘이 무난합니다. 시간표만 잡아 주면 제 몫은 해냅니다.',
+      none: '규칙으로 묶는 힘이 약해 정해진 시험 대비가 흔들립니다. 시간표·체크리스트처럼 밖에서 잡아 주는 장치가 필요해요.'
+    },
+    tip: '시험 범위를 <b>날짜별로 쪼갠 표</b>로 만들게 하세요. 눈에 보이는 진도가 이 사주의 성적을 끌어올립니다.'
+  },
+  '재성': {
+    hanja: '財星', short: '현실 감각',
+    read: {
+      high: '계산과 실무 감각이 빠릅니다. 이게 어디에 쓰이는지 알면 갑자기 집중하고, 경제·기술·실용 과목에서 강합니다.',
+      mid: '현실 감각이 고르게 있습니다. 배운 것의 쓰임을 한 번 짚어 주면 이해가 빨라져요.',
+      none: '쓰임이 보이지 않으면 손을 놓습니다. 실생활 예로 바꿔 주는 것이 이 사주 학습의 열쇠예요.'
+    },
+    tip: '공식과 이론은 <b>생활 예(용돈·요리·게임 확률)</b>로 한 번 바꿔 설명하면 기억이 오래갑니다.'
+  },
+  '비겁': {
+    hanja: '比劫', short: '자기 주도와 경쟁',
+    read: {
+      high: '스스로 정한 목표에 무섭게 몰입합니다. 경쟁·기록·친구와의 약속이 있으면 힘이 붙고, 간섭받으면 하기 싫어집니다.',
+      mid: '자기 페이스가 있습니다. 목표를 스스로 정하게 하면 알아서 갑니다.',
+      none: '혼자 버티는 힘이 약해 계획이 무너지기 쉽습니다. 함께하는 스터디나 학원처럼 같이 해 주는 환경이 약이에요.'
+    },
+    tip: '목표는 부모가 아니라 <b>아이가 숫자로 정하게</b> 하세요. 그리고 지난 기록과 비교해 주세요.'
+  }
+};
+var CR_AXIS_ORDER = ['인성', '식상', '관성', '재성', '비겁'];
+/* 쉬운 말 탭에서 쓰는 이름 — 한자·명리 용어를 쓰지 않는다 */
+var CR_PLAIN = {
+  '인성': '배우는 힘', '식상': '표현하는 힘', '관성': '규칙·책임의 힘',
+  '재성': '현실 감각', '비겁': '자기 주도'
+};
+
+/* ---------- 일간(日干) 10가지 — 공부 그릇 ---------- */
+var CR_DM = {
+  '갑': {
+    learn: '큰 틀을 먼저 잡고 위에서 아래로 내려오며 배웁니다. 목차와 전체 지도가 없으면 시작을 못 합니다.',
+    subject: '국어·역사·사회처럼 줄글과 흐름을 읽는 과목, 논술형 서술',
+    weak: '단순 반복 암기, 정답만 요구하는 문제',
+    teacher: '왜 그런지 먼저 설명해 주는 선생님, 판서가 구조적인 수업'
+  },
+  '을': {
+    learn: '작은 것부터 하나씩 손에 익히며 배웁니다. 예시와 모범 답안을 여러 번 보면 자기 것이 됩니다.',
+    subject: '국어·영어 독해, 필기 정리, 암기 과목',
+    weak: '갑자기 범위가 넓어지는 시험, 처음 보는 유형',
+    teacher: '차근차근 예시를 들어 주는 선생님, 반복해서 봐 주는 수업'
+  },
+  '병': {
+    learn: '설명을 듣고 바로 말해 보며 배웁니다. 소리 내어 정리하고 남에게 설명할 때 기억이 오래 갑니다.',
+    subject: '발표·토론·구술이 있는 과목, 사회·국어',
+    weak: '혼자 조용히 오래 앉아 있는 자습',
+    teacher: '질문을 던지고 반응해 주는 선생님, 에너지가 있는 수업'
+  },
+  '정': {
+    learn: '조용히 오래 집중해 한 과목을 깊이 파고듭니다. 좋아하는 단원은 끝까지, 싫은 단원은 손이 안 갑니다.',
+    subject: '탐구·심화, 좋아하는 단원의 서술형',
+    weak: '여러 과목을 번갈아 해야 하는 멀티태스킹',
+    teacher: '한 주제를 깊게 다뤄 주는 선생님'
+  },
+  '무': {
+    learn: '정해진 시간표와 루틴으로 배웁니다. 한번 자리를 잡으면 흔들리지 않지만 시작이 느립니다.',
+    subject: '수학·과학처럼 단계가 쌓이는 과목',
+    weak: '즉흥적인 시험 대비, 계획이 자주 바뀌는 상황',
+    teacher: '진도와 규칙이 분명한 수업'
+  },
+  '기': {
+    learn: '정리하고 요약하며 배웁니다. 노트 필기와 오답 정리가 잘 맞고, 자기만의 표를 만듭니다.',
+    subject: '암기·정리형 과목, 영어 단어·문법',
+    weak: '양이 많은 서술형, 시간 압박',
+    teacher: '정리법을 알려 주는 선생님, 채점 기준이 분명한 수업'
+  },
+  '경': {
+    learn: '문제를 먼저 풀고 틀린 것에서 배웁니다. 이론보다 실전 문제가 빠릅니다.',
+    subject: '수학·과학 문제 풀이, 실기·실습',
+    weak: '이론만 길게 설명하는 수업, 감상·서술',
+    teacher: '문제 풀이 중심, 피드백이 바로 오는 수업'
+  },
+  '신': {
+    learn: '기준을 세우고 완벽해질 때까지 다듬습니다. 한 단원을 제대로 끝내야 다음으로 갑니다.',
+    subject: '정확도가 중요한 과목 — 수학 계산, 영어 문법, 코딩',
+    weak: '시간 안에 다 못 끝내는 시험, 대충 넘어가기',
+    teacher: '채점 기준을 분명히 주고 교정해 주는 선생님'
+  },
+  '임': {
+    learn: '넓게 훑고 연결하며 배웁니다. 여러 자료를 엮어 자기 그림을 만듭니다.',
+    subject: '통합·탐구·독서, 사회·과학 융합',
+    weak: '단편 암기, 좁은 범위 반복',
+    teacher: '큰 그림과 배경을 설명해 주는 선생님'
+  },
+  '계': {
+    learn: '조용히 듣고 마음속으로 정리합니다. 물어보면 정확하지만 먼저 말하지 않습니다.',
+    subject: '독해·어휘·감상, 조용한 실내 과목',
+    weak: '발표·토론 비중이 큰 수행평가',
+    teacher: '조용한 분위기, 글로 피드백해 주는 선생님'
+  }
+};
+var CR_TIME = {
+  '목': '아침 6~9시', '화': '오전 10시~정오', '토': '오후 2~6시',
+  '금': '저녁 7~10시', '수': '밤 9시~자정'
+};
+
+/* ---------- 타고난 공부·집중 스타일 (5형) ---------- */
+var CR_STYLE = {
+  '인성': {
+    title: '혼자 파고드는 탐구형', tag: '조용히, 오래, 깊게',
+    lead: '궁금한 게 생기면 끝을 봐야 직성이 풀리는 아이예요. 설명을 외우기보다 원리를 이해해야 오래 남고, 이해가 안 되면 다음으로 넘어가질 못합니다. 여럿이 떠드는 교실보다 조용한 방에서 혼자 책이나 영상으로 파고들 때 집중이 훨씬 오래갑니다.',
+    how: [
+      '하루 한 단원은 <b>남에게 설명할 수 있을 만큼</b> 이해하고 넘어가게 하세요. 진도보다 깊이가 이 아이의 속도예요.',
+      '모르는 것은 그날 안에 질문으로 끝내고 노트에 표시해 두게 하세요. 며칠 쌓이면 손을 못 댑니다.',
+      '요약 노트는 베끼지 말고 <b>자기 말로 다시 쓴 한 문장</b>으로 만들게 하세요.'
+    ],
+    env: '문 닫은 조용한 방, 한 시간 단위 집중, 책과 영상을 바로 찾을 수 있는 자리',
+    subject: '국어 독서·과학 탐구·사회 서술형처럼 이해와 정리가 필요한 과목에 강하고, 시간에 쫓기는 계산 문제와 단순 반복 암기는 약합니다.',
+    drain: '소음, 중간에 자주 끊기는 환경, 왜 필요한지 설명 없이 외우기만 시키는 수업',
+    adultLead: '궁금한 게 생기면 끝을 봐야 풀리는 사람이에요. 설명을 외우기보다 원리를 이해해야 오래 남고, 이해가 안 되면 다음으로 넘어가질 못합니다. 여럿이 떠드는 자리보다 조용한 공간에서 혼자 책과 자료로 파고들 때 집중이 오래갑니다.',
+    howAdult: ['하루 한 단원은 남에게 설명할 수 있을 만큼 이해하고 넘어가세요. 진도보다 깊이가 속도를 정합니다.', '모르는 것은 그날 안에 질문으로 끝내고 표시해 두세요. 며칠 쌓이면 손을 못 댑니다.', '요약 노트는 베끼지 말고 자기 말로 다시 쓴 한 문장으로 만드세요.'],
+    adult: '이미 자기 방식이 굳어 있어요. 새로 배울 때는 학원 진도보다 <b>한 권을 끝내는 경험</b>이 먼저입니다.',
+    god: {
+      '정인': { label: '차분히 정리해 쌓는 형', note: '교재와 모범 답안을 반복해 자기 것으로 만드는 쪽입니다. 정리된 자료를 주면 무섭게 흡수해요.' },
+      '편인': { label: '궁금한 것만 끝까지 파는 형', note: '관심사가 교과서 밖으로 새면 진도가 밀립니다. 그 관심사를 시험 범위와 한 줄로 연결해 주세요.' }
+    }
+  },
+  '식상': {
+    title: '만들고 말하는 표현형', tag: '해 보고, 말해 봐야 안다',
+    lead: '직접 만들어 보거나 말해 봐야 이해하는 아이예요. 설명을 듣는 것보다 발표·실험·글쓰기·만들기에서 눈이 살아나고, 재미없으면 몸이 먼저 도망갑니다. 머리에 있는 걸 밖으로 꺼낼 때 실력이 드러나는 타입입니다.',
+    how: [
+      '배운 것을 <b>3분 발표·한 장 요약·짧은 영상</b> 중 하나로 꺼내 보게 하세요.',
+      '문제집을 풀기 전에 <b>백지에 말로 풀어 보게</b> 하세요. 설명하다 막히는 곳이 진짜 약점입니다.',
+      '수행평가는 주제를 본인이 고르게 하세요. 남이 정한 주제에는 힘이 안 붙습니다.'
+    ],
+    env: '벽에 붙이는 화이트보드, 소리 내 말할 수 있는 공간, 결과물을 모아 두는 자리',
+    subject: '국어 발표·글쓰기, 미술·음악·기술, 과학 실험에 강하고, 조용히 오래 앉아 반복하는 암기 과목은 약합니다.',
+    drain: '말없이 앉아 필기만 하는 수업, 결과물이 남지 않는 반복 숙제',
+    adultLead: '직접 만들어 보거나 말해 봐야 이해하는 사람이에요. 설명을 듣는 것보다 기획·발표·글쓰기·만들기에서 눈이 살아나고, 재미가 없으면 손이 먼저 멈춥니다. 머리에 있는 걸 밖으로 꺼낼 때 실력이 드러납니다.',
+    howAdult: ['배운 것을 3분 발표·한 장 요약·짧은 영상 중 하나로 꺼내 보세요.', '문제를 풀기 전에 백지에 말로 풀어 보세요. 설명하다 막히는 곳이 진짜 약점입니다.', '배우는 주제는 내가 고르세요. 남이 정한 주제에는 힘이 안 붙습니다.'],
+    adult: '지금 배우는 것도 <b>바로 써 먹을 곳</b>을 하나 정해 두면 속도가 두 배가 됩니다. 기록으로 남기세요.',
+    god: {
+      '식신': { label: '차곡차곡 만들어 내는 형', note: '한 우물을 오래 파서 완성도로 승부합니다. 마감만 정해 주면 알아서 끝냅니다.' },
+      '상관': { label: '말과 재능으로 터뜨리는 형', note: '발표·토론에서 빛나지만 공개 지적에는 크게 상처받습니다. 칭찬은 앞에서, 지적은 따로 하세요.' }
+    }
+  },
+  '재성': {
+    title: '실전·손재주형', tag: '쓰임이 보여야 움직인다',
+    lead: '쓰임이 보여야 배우는 아이예요. 이게 어디에 쓰이는지 알면 갑자기 집중하고, 계산·측정·만들기처럼 손으로 결과가 나오는 일을 잘합니다. 이론만 길게 늘어놓으면 딴생각이 시작됩니다.',
+    how: [
+      '공식과 이론은 <b>생활 예(용돈 관리·요리·게임 확률)</b>로 바꿔 익히게 하세요.',
+      '문제는 시간을 재고 실전처럼 풀게 하세요. 준비된 상태보다 긴장이 있을 때 집중합니다.',
+      '동아리 운영·아르바이트·공모전처럼 <b>결과가 남는 경험</b>을 하나 붙여 주세요.'
+    ],
+    env: '책상에 도구와 재료, 만든 것을 모아 두는 공간, 결과를 눈으로 확인할 수 있는 자리',
+    subject: '수학 실용 문제, 기술·가정, 사회 경제 단원에 강하고, 결론 없는 토론과 긴 감상문은 약합니다.',
+    drain: '쓰임이 설명되지 않는 이론 수업, 성적 말고는 보상이 없는 반복',
+    adultLead: '쓰임이 보여야 움직이는 사람이에요. 이게 어디에 쓰이는지 알면 갑자기 집중하고, 계산·측정·만들기처럼 결과가 눈에 보이는 일을 잘합니다. 이론만 길게 늘어놓으면 흥미가 식습니다.',
+    howAdult: ['공식과 이론은 생활 예(돈 관리·요리·업무 지표)로 바꿔 익히세요.', '문제는 시간을 재고 실전처럼 푸세요. 준비된 상태보다 긴장이 있을 때 집중합니다.', '결과가 남는 일을 하나 붙이세요. 사이드 프로젝트·공모전·자격 실습처럼요.'],
+    adult: '지금 하는 일과 <b>겹치는 부분부터</b> 배우면 오래 갑니다. 완전히 새로운 분야는 하나만 고르세요.',
+    god: {
+      '정재': { label: '계획 세워 꼼꼼히 해내는 형', note: '정해진 양을 꾸준히 하는 힘이 좋습니다. 대신 목표가 없으면 최소한만 하고 멈춥니다.' },
+      '편재': { label: '판을 보고 빠르게 움직이는 형', note: '큰 그림을 빨리 잡지만 마무리가 약합니다. 시작할 때 끝낼 날짜를 같이 정하세요.' }
+    }
+  },
+  '관성': {
+    title: '사람·조직형', tag: '규칙과 역할이 있으면 강하다',
+    lead: '규칙과 역할이 분명할 때 마음이 놓이는 아이예요. 계획표와 시간표를 지키는 힘이 좋고, 맡은 역할이 있으면 책임감으로 끝까지 해냅니다. 반대로 기준이 자주 바뀌거나 압박이 세지면 몸이 먼저 굳습니다.',
+    how: [
+      '주간 계획표를 <b>아이가 직접 짜고 체크</b>하게 하세요. 부모는 검토만 합니다.',
+      '시험은 범위를 날짜별로 나눠 배분하게 하세요. 한꺼번에 몰아 하면 불안이 커집니다.',
+      '모르는 것은 <b>질문 목록</b>으로 모아 정해진 시간에 묻게 하세요. 즉석 질문은 놓칩니다.'
+    ],
+    env: '정돈된 책상, 시간표가 보이는 벽, 늘 같은 시간에 같은 자리',
+    subject: '전 과목을 고르게, 특히 암기·정리형에 강하고, 갑자기 바뀌는 일정과 자유 과제는 약합니다.',
+    drain: '규칙이 자주 바뀌는 반, 기준 없는 평가, 결과를 혼내는 방식의 압박',
+    adultLead: '규칙과 역할이 분명할 때 마음이 놓이는 사람이에요. 계획을 지키는 힘이 좋고, 맡은 일이 있으면 책임감으로 끝까지 해냅니다. 반대로 기준이 자주 바뀌거나 압박이 세지면 몸이 먼저 굳습니다.',
+    howAdult: ['주간 계획표를 직접 짜고 체크하세요. 검토는 한 사람에게만 받으면 됩니다.', '시험·자격은 범위를 날짜별로 나눠 배분하세요. 한꺼번에 몰아 하면 불안이 커집니다.', '모르는 것은 질문 목록으로 모아 정해진 시간에 물으세요. 즉석 질문은 놓칩니다.'],
+    adult: '새로운 걸 배울 때도 <b>정해진 시간과 순서</b>를 만들면 오래 갑니다. 자격·수료증이 있는 과정이 잘 맞아요.',
+    god: {
+      '정관': { label: '규칙 지켜 반듯하게 가는 형', note: '정석대로 쌓으면 흔들리지 않습니다. 대신 실수에 너무 오래 매달리지 않게 해 주세요.' },
+      '편관': { label: '목표 정하면 밀어붙이는 형', note: '압박을 이겨 내는 힘이 세지만 몸이 먼저 지칩니다. 잠과 식사 시간을 먼저 지키게 하세요.' }
+    }
+  },
+  '비겁': {
+    title: '내 페이스 승부형', tag: '내가 정해야 움직인다',
+    lead: '스스로 정해야 움직이는 아이예요. 시키면 하기 싫고, 목표를 자기 것으로 만들면 무섭게 밀어붙입니다. 경쟁이나 기록이 있으면 힘이 붙고, 남과 비교당하면 의욕부터 꺾입니다.',
+    how: [
+      '목표를 <b>아이가 숫자로 정하게</b> 하세요(등급·문제 수·공부 시간).',
+      '혼자 하는 공부와 함께하는 공부를 섞어 주세요. 스터디·경시대회가 자극이 됩니다.',
+      '지난달 기록과 비교하는 표를 만들게 하세요. 남과의 비교는 이 아이에게 역효과예요.'
+    ],
+    env: '자기 방, 자기 순서대로 할 수 있는 책상, 가끔 자극이 되는 친구',
+    subject: '체육·실기, 수학 문제 양치기에 강하고, 남이 정한 순서와 통제에는 약합니다.',
+    drain: '간섭과 잔소리, 친구와 비교당하는 자리',
+    adultLead: '스스로 정해야 움직이는 사람이에요. 시키면 하기 싫고, 목표를 자기 것으로 만들면 무섭게 밀어붙입니다. 경쟁이나 기록이 있으면 힘이 붙고, 남과 비교당하면 의욕이 꺾입니다.',
+    howAdult: ['목표를 숫자로 정하세요. 등급·문제 수·공부 시간처럼 셀 수 있는 것으로요.', '혼자 하는 공부와 함께하는 공부를 섞으세요. 스터디·경시대회가 자극이 됩니다.', '지난 기록과 비교하는 표를 만드세요. 남과의 비교는 역효과입니다.'],
+    adult: '지금 배우는 이유를 <b>내가 정한 목표</b>로 바꿔 쓰세요. 남이 시킨 공부는 오래 못 갑니다.',
+    god: {
+      '비견': { label: '내 페이스로 가는 형', note: '혼자서도 잘 갑니다. 대신 막혔을 때 도움을 청하는 연습이 필요해요.' },
+      '겁재': { label: '경쟁 붙으면 살아나는 형', note: '겨루는 자리에서 기록이 확 오릅니다. 지나친 비교는 역효과이니 상대는 어제의 나로 두세요.' }
+    }
+  }
+};
+
+/* ---------- 어울리는 전공·직업군 ---------- */
+var CR_JOB = {
+  '식상': [
+    { field: '방송·영상·콘텐츠', majors: ['신문방송학', '미디어커뮤니케이션학', '영상학'], jobs: 'PD·영상 편집자, 유튜브 콘텐츠 기획자, 카피라이터, 광고 기획자',
+      why: '말과 그림으로 사람을 움직이는 일입니다. 머릿속 그림을 결과물로 꺼내는 힘이 이 아이의 무기예요.',
+      signal: '영상·밈을 따라 만들고, 편집을 혼자 배워서라도 해 보는 아이' },
+    { field: '디자인·창작', majors: ['시각디자인학', '산업디자인학', '웹툰·애니메이션학'], jobs: 'UX/UI 디자이너, 브랜드 디자이너, 일러스트레이터, 웹툰 작가',
+      why: '정답이 없는 과제에서 오히려 힘이 납니다. 손으로 만들고 다듬는 과정을 즐기는 쪽이에요.',
+      signal: '노트 가장자리에 그림을 그리고, 자기 물건을 꾸미고 고치는 아이' },
+    { field: '교육·강의', majors: ['교육학', '국어교육학', '평생교육학'], jobs: '교사, 학원·온라인 강사, 교육 콘텐츠 개발자, 기업 교육 담당',
+      why: '설명을 잘하고, 남이 이해했을 때 보람을 느낍니다. 아는 것을 남에게 옮기는 일이 곧 성과가 됩니다.',
+      signal: '친구에게 문제를 가르쳐 주고, 설명하다 보면 자기 것도 정리되는 아이' },
+    { field: '요리·미용·실기 기술', majors: ['조리학', '식품영양학', '미용학'], jobs: '셰프·파티시에, 헤어·메이크업 디자이너, 공예가, 연주자·작곡가',
+      why: '몸으로 익히는 기술이 빠릅니다. 이론보다 손으로 반복할 때 실력이 붙고 결과가 바로 보여요.',
+      signal: '레시피 없이 요리해 보고, 손으로 만드는 일을 오래 붙드는 아이' }
+  ],
+  '인성': [
+    { field: '연구·이공계', majors: ['물리학', '화학', '생명과학'], jobs: '대학원 연구원, 기업 R&D 연구원, 데이터 분석가, 과학 커뮤니케이터',
+      why: '하나를 오래 파고드는 힘이 그대로 직업이 됩니다. 정답이 정해지지 않은 질문을 붙드는 쪽이에요.',
+      signal: '같은 질문을 며칠씩 다시 꺼내고, 검색으로 끝내지 않고 직접 확인하는 아이' },
+    { field: '의료·보건', majors: ['의예과', '약학과', '간호학'], jobs: '의사, 약사, 간호사, 임상병리사·방사선사',
+      why: '정확해야 하고 사람을 오래 살펴야 하는 일입니다. 꼼꼼함과 인내가 그대로 값이 됩니다.',
+      signal: '아픈 사람을 유심히 보고, 몸과 생명에 관한 책·영상을 오래 보는 아이' },
+    { field: 'IT·공학 설계', majors: ['컴퓨터공학', '소프트웨어학', '인공지능학'], jobs: '백엔드 개발자, 정보보안 전문가, 임베디드 엔지니어, AI 엔지니어',
+      why: '혼자 깊이 생각해 구조를 만드는 일이 맞습니다. 문제를 오래 붙들고 해결하는 힘이 그대로 성과예요.',
+      signal: '게임 규칙·기계 구조를 뜯어보고, 코딩을 혼자 시작해 본 아이' },
+    { field: '법·행정·기록', majors: ['법학', '행정학', '문헌정보학'], jobs: '변호사·법무사, 공무원, 사서·기록물 관리사, 정책 연구원',
+      why: '근거를 찾아 논리로 세우는 일입니다. 읽고 정리해 남을 설득하는 힘이 강점이에요.',
+      signal: '규칙이 왜 그런지 따지고, 자료를 모아 정리해 두는 아이' }
+  ],
+  '관성': [
+    { field: '공공·행정', majors: ['행정학', '정치외교학', '경찰행정학'], jobs: '공무원, 외교관, 경찰·소방, 공공기관 사무',
+      why: '규칙과 책임이 분명한 자리에서 안정적으로 힘을 냅니다. 맡은 일을 끝까지 해내는 힘이 인정받는 곳이에요.',
+      signal: '약속과 시간을 잘 지키고, 반 규칙을 먼저 지키는 아이' },
+    { field: '금융·회계', majors: ['경영학', '회계학', '세무학'], jobs: '공인회계사, 세무사, 은행·증권 실무, 감정평가사',
+      why: '기준과 숫자가 분명한 일에서 강합니다. 정확하게 맞춰야 하는 일을 오히려 편해하는 쪽이에요.',
+      signal: '용돈을 정확히 세고, 계산이 틀리면 끝까지 다시 하는 아이' },
+    { field: '의료·돌봄 조직', majors: ['간호학', '사회복지학', '재활학'], jobs: '간호사, 사회복지사, 병원 행정, 요양·재활 관리',
+      why: '사람을 돕는 규칙과 절차 안에서 오래 일할 수 있습니다. 책임감이 오래가는 힘이 됩니다.',
+      signal: '챙겨야 할 사람을 기억하고, 정해진 절차를 지키려는 아이' },
+    { field: '교육·인사·훈련', majors: ['교육학', '체육교육학', '심리학'], jobs: '교사, 기업 인사·교육 담당, 직업훈련 교사, 군 간부',
+      why: '사람을 정해진 틀 안에서 키우는 일이 맞습니다. 규칙을 세우고 지키게 하는 힘이 있어요.',
+      signal: '동생·친구에게 규칙을 알려 주고, 역할을 나눠 놀이를 이끄는 아이' }
+  ],
+  '재성': [
+    { field: '경영·영업·마케팅', majors: ['경영학', '마케팅학', '무역학'], jobs: '영업 관리자, 마케터, MD(상품기획), 무역 실무',
+      why: '사람과 돈이 오가는 자리에서 감각이 살아납니다. 목표가 숫자로 보이면 집중이 오래갑니다.',
+      signal: '물건 값을 비교하고, 어떻게 팔지 아이디어를 내는 아이' },
+    { field: '창업·유통·부동산', majors: ['유통학', '창업학', '부동산학'], jobs: '소상공인·프랜차이즈 운영, 부동산 중개, 이커머스 운영, 구매·물류 관리',
+      why: '직접 굴려 봐야 아는 쪽입니다. 손익을 따지고 판을 키우는 감각이 일찍 드러납니다.',
+      signal: '중고 거래·장사 놀이를 오래 하고, 남는 계산을 해 보는 아이' },
+    { field: '금융 실무', majors: ['금융학', '회계학', '경제학'], jobs: '재무·회계 담당, 펀드 매니저, 보험·자산 관리, 세무 회계',
+      why: '숫자를 다루는 일이 무섭지 않습니다. 계산과 기록을 꾸준히 하는 힘이 재물로 이어집니다.',
+      signal: '가계부를 스스로 쓰고, 이자·할인 계산을 재미있어하는 아이' },
+    { field: '현장 기술·생산', majors: ['기계공학', '전기공학', '자동차공학'], jobs: '설비·전기 기사, 생산 관리, 현장 감독, 자동차 정비',
+      why: '눈앞의 결과를 만들어 내는 일이 맞습니다. 손으로 고치고 맞추는 힘이 곧 실력이에요.',
+      signal: '고장 난 물건을 뜯어보고, 공구 다루기를 좋아하는 아이' }
+  ],
+  '비겁': [
+    { field: '스포츠·신체', majors: ['체육학', '스포츠과학', '재활운동학'], jobs: '선수, 트레이너, 스포츠 강사, 재활 운동사',
+      why: '몸으로 부딪히며 성장하는 쪽입니다. 경쟁과 기록이 있으면 무섭게 몰입합니다.',
+      signal: '몸을 쓰는 활동을 오래 하고, 기록과 승부에 민감한 아이' },
+    { field: '자영·1인 사업', majors: ['창업학', '실용음악학', '사진학'], jobs: '자영업, 프리랜서 사진가·작가, 1인 미디어 사업',
+      why: '시키는 일보다 내 판을 짜는 일에서 힘이 납니다. 책임을 스스로 지는 쪽이 오래 갑니다.',
+      signal: '혼자 무언가를 팔거나 만들어 보려는 시도를 하는 아이' },
+    { field: '영업 1선·현장', majors: ['마케팅학', '관광학', '스포츠경영학'], jobs: '영업 사원, 영업 관리, 보험·금융 영업, 관광·서비스 기획',
+      why: '사람을 직접 만나 밀어붙이는 자리에서 성과가 납니다. 거절에 쉽게 꺾이지 않습니다.',
+      signal: '낯선 사람에게도 먼저 말을 걸고, 원하는 걸 끝까지 설득하는 아이' },
+    { field: '공공 안전·현장', majors: ['경찰행정학', '소방방재학', '군사학'], jobs: '경찰, 소방관, 군인, 경호·보안',
+      why: '책임과 몸을 함께 쓰는 자리입니다. 위기에서 버티는 힘이 강점이에요.',
+      signal: '위험한 상황에서 먼저 나서고, 규칙과 의리를 중시하는 아이' }
+  ]
+};
+
+/* ---------- 일간 오행의 결 — 이 기운이 사는 분야 ---------- */
+var CR_ELEM_FIELD = {
+  '목': { field: '교육·환경·기획', majors: ['교육학', '환경학', '도시계획학'], jobs: '교사·교육 기획자, 환경 컨설턴트, 도시·조경 기획자, 농림·원예 연구원',
+    why: '나무의 기운은 자라게 하는 힘입니다. 사람을 키우거나 환경을 가꾸는 일에서 오래 갑니다.' },
+  '화': { field: '미디어·서비스·관광', majors: ['미디어학', '호텔경영학', '관광학'], jobs: '방송·콘텐츠 기획, 호텔·서비스 매니저, 관광·이벤트 기획, 스포츠 마케터',
+    why: '불의 기운은 사람을 밝히고 데우는 힘입니다. 사람을 상대하는 자리에서 존재감이 살아납니다.' },
+  '토': { field: '부동산·식품·행정', majors: ['부동산학', '식품영양학', '행정학'], jobs: '부동산·자산 관리, 식품·급식 관리, 공공 행정, 건축 시공 관리',
+    why: '흙의 기운은 실물을 다루고 자리를 잡아 주는 힘입니다. 눈에 보이는 것을 관리하는 일이 맞습니다.' },
+  '금': { field: '금융·기계·법무', majors: ['금융학', '기계공학', '법학'], jobs: '금융 분석·심사, 기계·설비 엔지니어, 법무·계약 담당, 품질 관리',
+    why: '쇠의 기운은 기준을 세우고 잘라 정리하는 힘입니다. 정확과 규칙이 중요한 자리에서 강합니다.' },
+  '수': { field: '데이터·연구·물류', majors: ['통계학', '데이터과학', '물류학'], jobs: '데이터 분석가, 연구·통계 조사, 물류·SCM 관리, 해양·수산 연구',
+    why: '물의 기운은 흐름을 읽고 잇는 힘입니다. 정보와 사람을 연결하는 자리에서 오래 갑니다.' }
+};
+
+/* ---------- 약한 힘을 채우는 분야 ---------- */
+var CR_WEAK_FIELD = {
+  '인성': { field: '배움을 직업으로 잇는 길', majors: ['교육학', '심리학', '문헌정보학'], jobs: '강사·교육 기획, 자격 기반 전문직, 콘텐츠 연구·큐레이션',
+    why: '배우는 힘을 의식적으로 채워야 오래 갑니다. 자격과 학위가 곧 힘이 되는 길이 안전해요.' },
+  '식상': { field: '만든 것을 밖으로 꺼내는 길', majors: ['마케팅학', '디자인학', '미디어학'], jobs: '콘텐츠 기획, 브랜드 마케팅, 발표·강의, 포트폴리오 직군',
+    why: '표현이 느린 편이라, 결과물을 밖으로 내놓는 훈련이 곧 실력이 됩니다. 기록을 남기는 습관이 약이에요.' },
+  '관성': { field: '자격과 규칙이 힘이 되는 길', majors: ['행정학', '회계학', '간호학'], jobs: '공무원·공공기관, 회계·세무, 보건·의료 자격직',
+    why: '규율로 묶는 힘이 약하니, 자격과 절차가 정해진 길에서 오히려 편하게 오래 갑니다.' },
+  '재성': { field: '결과를 숫자로 만드는 길', majors: ['경영학', '통계학', '회계학'], jobs: '영업·성과 관리, 데이터·통계 실무, 회계·자산 관리',
+    why: '현실 감각을 채워야 동기가 생깁니다. 성과가 숫자로 보이는 자리에서 꾸준해집니다.' },
+  '비겁': { field: '내 편과 함께 버티는 길', majors: ['경영학', '사회복지학', '체육학'], jobs: '조직·팀 단위 직무, 협업 프로젝트, 스포츠·지도 직군',
+    why: '혼자 버티는 힘이 약해 함께하는 구조가 필요합니다. 팀·동아리 경험이 그대로 경력이 됩니다.' }
+};
+
+/* ---------- 대운 반기 해설 ---------- */
+var CR_HALF = {
+  '관성': {
+    tag: '시험·입시가 힘을 받는',
+    text: '규칙과 기준이 분명한 평가에서 성적이 잘 나옵니다. 이 5년에 중요한 시험이나 입시가 걸리면 유리해요. 반대로 압박이 세지면 굳을 수 있으니 잠과 식사 시간을 먼저 지키게 하세요.',
+    textAdult: '규칙과 기준이 분명한 일에서 성과가 잘 납니다. 이 5년에 중요한 시험이나 평가가 걸리면 유리해요. 반대로 압박이 세지면 굳을 수 있으니 잠과 식사 시간을 먼저 지키세요.',
+    todo: '모의고사·내신처럼 정해진 시험을 이 구간에 걸고, 자격·검정 시험도 여기서 끝내 두세요.',
+    todoAdult: '모의고사·자격 시험을 이 구간에 걸고, 준비 기간을 달력에 먼저 표시하세요.',
+    again: '앞서 해 본 루틴이 그대로 통합니다. 새 방법을 찾기보다 잘 되던 방식을 굳히세요 — 반복이 성적으로 바뀌는 구간이에요.'
+  },
+  '인성': {
+    tag: '배움이 깊어지는',
+    text: '배우고 채우는 힘이 커지는 5년입니다. 이해가 빠르고 오래 남습니다. 진도를 앞서 나가기보다 한 단원을 제대로 끝내는 쪽이 유리해요.',
+    todo: '새 과목·제2외국어·자격 공부를 이 구간에 시작하면 흡수가 빠릅니다.',
+    todoAdult: '새 자격·제2외국어·업무 지식을 이 구간에 시작하면 흡수가 빠릅니다.',
+    again: '앞서 시작한 공부를 끝까지 밀어붙이기 좋습니다. 새 과목을 벌이기보다 하나를 완성하는 쪽이 남아요.'
+  },
+  '식상': {
+    tag: '특기·실기로 드러나는',
+    text: '만든 것과 말하는 힘이 밖으로 드러납니다. 발표·실기·수행평가·동아리에서 두각을 보여요. 대신 조용한 암기 과목은 뒤로 밀릴 수 있습니다.',
+    todo: '수행평가·실기·대회·포트폴리오를 이 5년에 몰아서 준비하세요.',
+    todoAdult: '포트폴리오·발표·공모전 결과물을 이 5년에 몰아서 준비하세요.',
+    again: '앞서 만든 결과물을 다듬어 내놓기 좋습니다. 새로 시작하기보다 있던 것을 완성하세요.'
+  },
+  '재성': {
+    tag: '성과·실무로 이어지는',
+    text: '성과가 눈에 보이기 시작합니다. 아르바이트·인턴·프로젝트처럼 결과가 남는 경험이 값이 됩니다. 공부만 붙들면 동기가 떨어질 수 있어요.',
+    todo: '실무·아르바이트·공모전처럼 결과물이 남는 경험을 하나 붙이세요.',
+    todoAdult: '사이드 프로젝트·공모전처럼 결과물이 남는 일을 하나 붙이세요.',
+    again: '앞서 벌인 일을 정리해 값으로 바꾸기 좋습니다. 벌이는 일보다 매듭짓는 일에 힘을 쓰세요.'
+  },
+  '비겁': {
+    tag: '경쟁·자립으로 버티는',
+    text: '경쟁과 자립의 힘이 세집니다. 스스로 목표를 세우면 무섭게 밀어붙이지만, 간섭을 싫어해 부딪히기 쉬워요.',
+    todo: '스터디·경시대회처럼 겨루는 자리를 주고, 목표는 아이가 정하게 하세요.',
+    todoAdult: '스터디·경연처럼 겨루는 자리를 만들고, 목표는 본인이 정하세요.',
+    again: '앞서 세운 목표를 한 단계 올려 잡아 보세요. 이미 해 본 만큼 속도가 붙습니다.'
+  }
+};
+
+/* ---------- 기운이 꺾이는 진로 ---------- */
+var CR_AVOID_ENV = {
+  '목': '하루 종일 화면만 보는 사무 — 눈과 목이 먼저 지쳐 집중이 무너집니다',
+  '화': '감정 노동이 크고 야근이 잦은 자리 — 기운이 빨리 타 버립니다',
+  '토': '자리에서 거의 움직이지 않는 업무 — 몸이 굳고 의욕이 가라앉습니다',
+  '금': '소음·분진이 심한 현장 — 호흡기와 피부가 먼저 신호를 보냅니다',
+  '수': '밤샘·교대가 반복되는 자리 — 회복이 느려 오래 못 버팁니다'
+};
+var CR_AVOID_JOB = {
+  '인성': '배울 시간 없이 바로 성과를 내라는 자리 — 익힐 시간이 없으면 재능이 삽니다',
+  '식상': '말과 결과가 남지 않는 회의 중심 조직 — 만들 시간이 없으면 의욕이 먼저 식습니다',
+  '관성': '규정이 너무 촘촘해 재량이 없는 자리 — 내 판단이 들어갈 여지가 필요합니다',
+  '재성': '실적 압박만 크고 성과가 보이지 않는 자리 — 숫자만 쫓다 몸이 먼저 지칩니다',
+  '비겁': '혼자 모든 걸 짊어지는 1인 자영업 — 내 편이 없으면 오래 못 갑니다'
+};
+
+/* ---------- 부모·주변인 소통 처방 ---------- */
+var CR_SAY = {
+  '인성': {
+    ok: [
+      '요즘 뭐가 제일 궁금해? 엄마가 궁금해서 그래.',
+      '네가 정리한 거 보니까 네 방식이 있구나. 그대로 해 봐.',
+      '결과보다 어디서 막혔는지 같이 보자. 엄마는 설명만 해 줄게.',
+      '오늘은 여기까지 하고 쉬자. 내일 이어서 하면 돼.'
+    ],
+    no: [
+      '그거 공부에 무슨 도움이 돼?',
+      '왜 그것밖에 못 했어?',
+      '옆집 ○○이는 벌써 끝냈대.',
+      '네가 뭘 안다고.',
+      '엄마가 너 때문에 못 살겠다.'
+    ],
+    signal: '말수가 줄고 방문을 닫아 두는 날이 길어지면, 성적보다 “요즘 뭐가 제일 힘들어?”를 먼저 물어보세요.'
+  },
+  '식상': {
+    ok: [
+      '네가 만든 거 보여 줘. 어떻게 생각한 거야?',
+      '발표하는 거 보니까 네 말이 제일 재밌더라.',
+      '이번 주에 하고 싶은 거 하나 정해 봐. 대신 마감은 지키자.',
+      '네 생각을 먼저 물어볼게. 엄마 생각은 그다음에 말할게.'
+    ],
+    no: [
+      '말대꾸하지 마.',
+      '조용히 좀 해.',
+      '그런 걸로 먹고살 수는 없어.',
+      '왜 맨날 튀어?',
+      '네가 뭘 안다고.'
+    ],
+    signal: '말이 갑자기 없어지거나 “어차피 안 될 거” 같은 말이 늘면, 평가보다 인정이 먼저 필요해요.'
+  },
+  '재성': {
+    ok: [
+      '얼마면 될 것 같아? 같이 계산해 보자.',
+      '네 계획대로 해 보고, 안 되면 어떻게 할지도 정해 두자.',
+      '일한 만큼 받는 경험을 해 봐. 아르바이트도 좋아.',
+      '이번엔 네가 정한 방법으로 해 봐. 결과는 같이 보자.'
+    ],
+    no: [
+      '돈 걱정은 네가 할 거 없어.',
+      '그거 해서 뭐 해.',
+      '공부 말고는 답 없어.',
+      '네가 계산이 되겠어?',
+      '괜히 욕심 부리지 마.'
+    ],
+    signal: '갑자기 돈·성과 얘기만 하거나 “남는 게 없으면 안 해”라고 말하면, 성과 압박이 큰 상태예요.'
+  },
+  '관성': {
+    ok: [
+      '네가 정한 규칙, 엄마가 지켜 줄게.',
+      '이번 계획표는 네가 짜 봐. 검토만 해 줄게.',
+      '실수해도 다시 하면 돼. 약속만 지키자.',
+      '네가 결정한 거면 엄마는 응원할게.'
+    ],
+    no: [
+      '시키는 대로만 해.',
+      '너는 왜 그렇게 융통성이 없어.',
+      '네가 뭘 안다고 결정해.',
+      '또 실수했네.',
+      '엄마가 다 해 줄 테니까 가만히 있어.'
+    ],
+    signal: '몸이 아프다거나 시험 전에 잠을 못 자면, 책임이 너무 무거워진 신호예요. 기준을 낮춰 주세요.'
+  },
+  '비겁': {
+    ok: [
+      '네 속도로 가도 돼. 대신 멈추지는 말자.',
+      '이번 목표는 네가 정해 봐. 엄마 목표 말고.',
+      '지난달의 너랑 비교하자. 친구랑 말고.',
+      '하고 싶은 거 말해 봐. 엄마는 들어볼게.'
+    ],
+    no: [
+      '너는 왜 남들보다 느리니.',
+      '친구는 벌써 다 했대.',
+      '네가 하겠다고 했잖아.',
+      '그렇게 해서 뭐가 되겠어.',
+      '엄마가 시키는 대로만 해.'
+    ],
+    signal: '반항이 세지거나 “내가 알아서 할게”로 대화를 끊으면, 통제가 아니라 자율을 요구하는 신호예요.'
+  }
+};
+
+/* ---------- 상황별 대화 (모든 유형 공통, 부모용) ---------- */
+var CR_SIT = [
+  { t: '성적표를 받았을 때', p: '점수부터 말하지 마세요. <em>“이번에 제일 아쉬웠던 과목이 뭐야?”</em>로 시작하고, 아이가 말한 걸 그대로 한 번 되짚어 주세요(“수학에서 시간이 모자랐구나”). 해결책은 아이가 먼저 말하게 하고, 부모는 하나만 보태세요.' },
+  { t: '진로를 말할 때', p: '바로 반대하지 말고 세 번 물으세요. <em>“왜 그게 좋아?”</em> <em>“그 일에서 어떤 부분이 제일 재밌어?”</em> <em>“그거 하려면 무엇부터 해야 할까?”</em> 세 번째 답이 나오면 그게 진짜 준비입니다. 반대는 그 뒤에, 조건으로 말하세요.' },
+  { t: '학원을 그만두겠다고 할 때', p: '<em>“그럼 그 시간에 뭘 할지 먼저 정하자”</em>로 받으세요. 빈 시간을 그냥 두면 습관이 무너집니다. 줄이는 건 괜찮지만, 대신 지킬 한 가지를 같이 정하게 하세요.' },
+  { t: '폰·게임 때문에 다툴 때', p: '끊으라고 하면 숨깁니다. <em>하는 시간을 아이가 정하고, 부모는 그 경계만 지켜 주세요.</em> 대신 끝난 뒤 할 일을 미리 정해 두게 하면 다툼이 줄어요.' },
+  { t: '부모끼리 기준이 다를 때', p: '한쪽이 혼내고 다른 쪽이 감싸면 아이는 그 틈을 배웁니다. 기준은 두 사람이 <em>같은 말로, 같은 자리에서</em> 이야기하세요.' }
+];
+
+/* ---------- 진로·적성: 계산과 조립 ---------- */
+function crGroupOrder(f) {
+  var pri = ['인성', '식상', '관성', '재성', '비겁'];
+  return pri.slice().sort(function (a, b) {
+    return (f.cnt[b] - f.cnt[a]) || (pri.indexOf(a) - pri.indexOf(b));
+  });
+}
+function crDominantGod(f, grp) {
+  var list = Object.keys(f.byGod).filter(function (g) { return GOD_GROUP[g] === grp; });
+  if (!list.length) return null;
+  var pref = { '정인': 0, '편인': 1, '식신': 0, '상관': 1, '정관': 0, '편관': 1, '정재': 0, '편재': 1, '비견': 0, '겁재': 1 };
+  list.sort(function (a, b) { return (f.byGod[b] - f.byGod[a]) || (pref[a] - pref[b]); });
+  return list[0];
+}
+function crStyleInfo(f) {
+  var grp = crGroupOrder(f)[0];
+  var god = crDominantGod(f, grp);
+  var st = CR_STYLE[grp];
+  return { grp: grp, god: god, st: st, det: (st.god && god) ? st.god[god] : null };
+}
+/* 성인 입력에서는 '아이'라는 말을 '본인'으로 바꿔 읽게 한다 */
+function crAdultize(t) {
+  return String(t).replace(/이 아이의/g, '본인의').replace(/이 아이/g, '본인').replace(/아이(?!디어)/g, '본인');
+}
+function crDotHtml(n) {
+  var s = '';
+  for (var i = 0; i < 5; i++) s += '<i class="' + (i < Math.min(n, 5) ? 'on' : '') + '"></i>';
+  return '<span class="cr-dots" aria-hidden="true">' + s + '</span>';
+}
+
+/* 원국표 (평생 사주와 같은 표 — 진로 관점 설명을 붙인다) */
+function crGridHtml(sj) {
+  var cols = ['hour', 'day', 'month', 'year'];
+  var labels = { hour: '시주', day: '일주', month: '월주', year: '년주' };
+  function cell(p) {
+    if (!p.stem) return '<div class="wg-cell is-empty"><b>—</b><i>시간 모름</i></div>';
+    var si = STEM_IDX[p.stem];
+    var sg = p.key === 'day' ? '일간' : tenGod(sj.dayMaster, p.stem);
+    return '<div class="wg-cell' + (p.key === 'day' ? ' is-day' : '') + '">' +
+      '<b class="el-' + EL_CLS[p.stemEl] + '">' + CHEON_H[si] + '</b>' +
+      '<i class="wg-kr">' + p.stem + '</i>' +
+      '<em class="wg-el el-' + EL_CLS[p.stemEl] + '">' + EL_H[p.stemEl] + ' ' + p.stemEl + '</em>' +
+      '<u style="color:' + (p.key === 'day' ? 'var(--gold-hi)' : (GOD_COLOR[GOD_GROUP[sg]] || '#c0b9d0')) + '">' + sg + '</u>' +
+      '</div>';
+  }
+  function cellB(p) {
+    if (!p.stem) return '<div class="wg-cell is-empty"><b>—</b><i>&nbsp;</i></div>';
+    var bi = JI.indexOf(p.branch);
+    var bg = tenGod(sj.dayMaster, JI_HIDDEN[p.branch][0][0]);
+    return '<div class="wg-cell">' +
+      '<b class="el-' + EL_CLS[p.branchEl] + '">' + JI_H[bi] + '</b>' +
+      '<i class="wg-kr">' + p.branch + '</i>' +
+      '<em class="wg-el el-' + EL_CLS[p.branchEl] + '">' + EL_H[p.branchEl] + ' ' + p.branchEl + '</em>' +
+      '<u style="color:' + (GOD_COLOR[GOD_GROUP[bg]] || '#c0b9d0') + '">' + bg + '</u>' +
+      '</div>';
+  }
+  var hd = '<div class="wg-row wg-hd"><span class="wg-lb"></span>' +
+    cols.map(function (k) { return '<span>' + labels[k] + '</span>'; }).join('') + '</div>';
+  var r1 = '<div class="wg-row"><span class="wg-lb">천간</span>' +
+    cols.map(function (k) { return cell(sj.pillars[cols.indexOf(k)]); }).join('') + '</div>';
+  var r2 = '<div class="wg-row"><span class="wg-lb">지지</span>' +
+    cols.map(function (k) { return cellB(sj.pillars[cols.indexOf(k)]); }).join('') + '</div>';
+  return hd + r1 + r2;
+}
+
+function crWonguk(sj, f, dmInfo) {
+  var b = state.birth;
+  var birthLine = '';
+  if (b) {
+    birthLine = '양력 ' + sj.solar.y + '.' + pad2(sj.solar.m) + '.' + pad2(sj.solar.d) +
+      (sj.hourBranch >= 0 ? ' · ' + HOUR_NAME[sj.hourBranch] + '(' + HOUR_RANGE[sj.hourBranch] + ')' : ' · 태어난 시간 모름') +
+      ' · 만 ' + manAge(sj) + '세';
+  } else {
+    birthLine = '생년월일 없이 오늘 날짜의 만세력으로 본 참고용 풀이입니다';
+  }
+
+  var mGod = tenGod(sj.dayMaster, JI_HIDDEN[sj.pillars[2].branch][0][0]);
+  var mGrp = GOD_GROUP[mGod];
+  var st = crStyleInfo(f);
+
+  var dmLine = '일간 <b>' + sj.dayMaster + ' ' + CHEON_H[STEM_IDX[sj.dayMaster]] + '</b> · ' +
+    sj.dayMasterEl + ' ' + EL_H[sj.dayMasterEl] + ' — ' + dmInfo.title +
+    ' <span class="st-tag">' + f.strength.label + '</span>' +
+    ' <span class="st-sub">양 ' + sj.yang + ' · 음 ' + sj.yin + '</span>';
+
+  var read = '일간(日干) ' + sj.dayMaster + '(' + CHEON_H[STEM_IDX[sj.dayMaster]] + josaOf(sj.dayMaster, ')은 ', ')는 ') +
+    sj.dayMasterEl + '(' + EL_H[sj.dayMasterEl] + ') 기운입니다. 태어난 달의 자리인 월지(月支)에는 ' +
+    sj.pillars[2].branch + '(' + JI_H[JI.indexOf(sj.pillars[2].branch)] + ') ' + mGod + '(' + GOD_HANJA[mGod] + josaOf(mGod, ')이 ', ')가 ') + '앉아 있어, ' +
+    '공부 환경에서는 <em>' + CR_AXIS[mGrp].short + '</em>이 먼저 작동합니다. ' +
+    '원국에서 ' + f.strongestGroup + '(' + CR_AXIS[f.strongestGroup].hanja + ')이 ' + f.cnt[f.strongestGroup] + '개로 가장 많고, ' +
+    f.weakestGroup + '(' + CR_AXIS[f.weakestGroup].hanja + (f.cnt[f.weakestGroup] ? ')이 ' + f.cnt[f.weakestGroup] + '개로 가장 적습니다. ' : ')은 원국에 없습니다. ') +
+    '그래서 이 사주의 공부 방식은 <b>' + st.st.title + '</b> 쪽으로 기웁니다.';
+
+  var oh = ELEMS.map(function (e) {
+    var cls = (e === sj.stats.weakest ? ' is-low' : (e === sj.stats.strongest ? ' is-high' : ''));
+    return '<span class="oh-chip' + cls + '"><b class="el-' + EL_CLS[e] + '">' + EL_H[e] + '</b>' + e +
+      '<i>' + sj.stats.pct[e].toFixed(1) + '%</i></span>';
+  }).join('');
+
+  var hourNote = sj.hourBranch < 0
+    ? '<p class="wg-note">태어난 시간을 몰라 시주를 비워 두고 세 기둥으로 풀었습니다. 시간을 넣으면 시주와 20대 이후 흐름이 더 정확해져요.</p>'
+    : '';
+
+  return '<div class="wg-card-head"><p class="kicker">사주팔자 원국 · 진로 관점</p>' +
+    '<p class="wg-birth">' + birthLine + '</p></div>' +
+    '<div class="wg">' + crGridHtml(sj) + '</div>' +
+    '<p class="wg-dm">' + dmLine + '</p>' +
+    '<p class="wg-read">' + read + '</p>' +
+    hourNote +
+    '<div class="wg-oh">' + oh + '</div>';
+}
+
+function crAxisHtml(sj, f) {
+  var st = crStyleInfo(f);
+  return '<div class="cr-ax">' + CR_AXIS_ORDER.map(function (g) {
+    var n = f.cnt[g] || 0;
+    var A = CR_AXIS[g];
+    var read = n >= 3 ? A.read.high : (n >= 1 ? A.read.mid : A.read.none);
+    return '<div class="cr-ax-row' + (g === st.grp ? ' is-top' : '') + '">' +
+      '<div class="cr-ax-h"><b>' + g + ' <i>' + A.hanja + '</i></b>' +
+      '<span class="cr-cnt">' + crDotHtml(n) + n + '개</span></div>' +
+      '<p>' + read + '</p>' +
+      '<p class="tip"><b>공부에 쓰는 법</b> ' + A.tip + '</p>' +
+      '</div>';
+  }).join('') + '</div>';
+}
+
+function crDmHtml(sj) {
+  var d = CR_DM[sj.dayMaster] || CR_DM['갑'];
+  var el = sj.dayMasterEl;
+  return '<div class="card"><p class="kicker">일간(日干) ' + sj.dayMaster + ' · ' + el + '(' + EL_H[el] + ')</p>' +
+    '<h3 class="dm-title">' + (DAY_MASTER[sj.dayMaster] || DAY_MASTER['갑']).title + '</h3>' +
+    '<p class="dm-sub">같은 사주라도 일간이 다르면 배우는 방식이 달라집니다.</p>' +
+    '<div class="dm-grid">' +
+    '<div><b>배우는 방식</b><p>' + d.learn + '</p></div>' +
+    '<div><b>잘 붙는 과목</b><p>' + d.subject + '</p></div>' +
+    '<div><b>막히는 지점</b><p>' + d.weak + '</p></div>' +
+    '<div><b>맞는 수업</b><p>' + d.teacher + '</p></div>' +
+    '</div>' +
+    '<p class="hint">집중이 잘 되는 시간 — ' + el + '(' + EL_H[el] + ') 기운은 <b>' + CR_TIME[el] + '</b>에 살아납니다. 잠을 줄이지 않는 선에서 맞춰 보세요.</p>' +
+    '</div>';
+}
+
+/* 대운 반기 — 전반기/후반기 5년 (YYYY~YYYY년) */
+function crHalfRows(d) {
+  return [
+    { which: 'stem', label: '전반기 5년', y0: d.fromYear, y1: d.fromYear + 4, a0: d.fromAge, a1: d.fromAge + 4, god: d.god, el: d.stemEl },
+    { which: 'branch', label: '후반기 5년', y0: d.fromYear + 5, y1: d.toYear, a0: d.fromAge + 5, a1: d.toAge, god: d.branchGod, el: d.branchEl }
+  ];
+}
+function crHalfWeight(sj, h) {
+  var grp = GOD_GROUP[h.god];
+  var w = { '관성': 3, '인성': 3, '식상': 2, '재성': 1, '비겁': 1 }[grp] || 1;
+  if (h.el === sj.stats.weakest) w += 1;
+  else if (h.el === sj.stats.strongest) w -= 1;
+  if (h.god === '정관' || h.god === '정인') w += 1;
+  return clamp(w, 1, 6);
+}
+function crHalfBadge(w) {
+  if (w >= 5) return { txt: '가장 트이는 5년', cls: '' };
+  if (w === 4) return { txt: '시험이 잘 풀리는 5년', cls: '' };
+  if (w === 3) return { txt: '준비하기 좋은 5년', cls: ' dim' };
+  return { txt: '기초를 다지는 5년', cls: ' dim' };
+}
+function crWindows(sj, dw, from, to) {
+  var out = [];
+  dw.list.forEach(function (d) {
+    var halves = crHalfRows(d).filter(function (h) { return h.a1 >= from && h.a0 <= to; });
+    if (!halves.length) return;
+    halves.forEach(function (h) {
+      h.w = crHalfWeight(sj, h);
+      h.grp = GOD_GROUP[h.god] || '비겁';
+      h.badge = crHalfBadge(h.w);
+    });
+    var best = halves.slice().sort(function (a, b) { return (b.w - a.w) || (a.a0 - b.a0); })[0];
+    out.push({ d: d, halves: halves, best: best });
+  });
+  return out;
+}
+function crHalfOfYear(wins, year) {
+  for (var i = 0; i < wins.length; i++) {
+    for (var j = 0; j < wins[i].halves.length; j++) {
+      var h = wins[i].halves[j];
+      if (year >= h.y0 && year <= h.y1) return h;
+    }
+  }
+  return null;
+}
+
+/* 학년 계산 (3월 입학 기준 · 또래 기준) */
+function crGradeLabel(by, year) {
+  var s = year - (by + 7) + 1;
+  if (s <= 0) return '미취학';
+  if (s <= 6) return '초' + s;
+  if (s <= 9) return '중' + (s - 6);
+  if (s <= 12) return '고' + (s - 9);
+  return '대' + (s - 12) + '학년';
+}
+function crAcadYear(now) { return (now.getMonth() + 1 >= 3) ? now.getFullYear() : now.getFullYear() - 1; }
+function crGradeNote(label) {
+  var map = {
+    '중1': '중학교 첫 내신 — 공부 습관이 잡히는 해',
+    '중2': '내신 등급이 처음 쌓이는 해',
+    '중3': '고입·진로 첫 갈림길, 고교 선택',
+    '고1': '고교 첫 내신 — 대입 준비의 출발',
+    '고2': '내신과 생기부가 쌓이는 핵심 2년',
+    '고3': '수능·수시 지원 — 이 해에 결과가 갈린다',
+    '대1': '전공과 진로를 다시 고르는 해',
+    '대2': '전공 심화와 취업 준비가 갈리는 해'
+  };
+  return map[label] || '다음 단계로 넘어가는 해';
+}
+function crTimelineHtml(sj, by, wins, isAdult, plain) {
+  if (isAdult) return '';
+  var now = new Date();
+  var acad = crAcadYear(now);
+  var rows = [];
+  var last = by + 18;
+  var start = Math.max(by + 13, acad);
+  if (start > last) return '';
+  for (var y = start; y <= last; y++) {
+    var g = crGradeLabel(by, y);
+    var h = crHalfOfYear(wins, y);
+    rows.push('<div class="cr-grade-row' + (y === acad ? ' now' : '') + '">' +
+      '<b>' + g + ' · ' + y + '년</b>' +
+      '<span>' + crGradeNote(g) + (h ? ' · <em>' + (plain ? CR_PLAIN[h.grp] : h.god + '(' + GOD_HANJA[h.god] + ')') + ' ' + h.label + '</em>' : '') + '</span>' +
+      '</div>');
+  }
+  return '<div class="cr-grade">' + rows.join('') + '</div>' +
+    '<p class="hint">3월 입학 기준 또래 학년이에요. 1~2월생은 한 학년 다를 수 있습니다. 수능은 고3 해의 11월, 입학은 그다음 해 3월입니다.</p>';
+}
+
+function crWinCardHtml(sj, w, isAdult, seen, plain) {
+  seen = seen || {};
+  var d = w.d;
+  var grade = '';
+  if (!isAdult) {
+    var gy0 = Math.max(w.halves[0].y0, sj.solar.y + 7);
+    var gy1 = Math.min(w.halves[w.halves.length - 1].y1, sj.solar.y + 18);
+    if (gy0 <= gy1) {
+      var g0 = crGradeLabel(sj.solar.y, gy0);
+      var g1 = crGradeLabel(sj.solar.y, gy1);
+      grade = (w.halves[w.halves.length - 1].y1 > sj.solar.y + 18)
+        ? (g0 === '고3' ? '고3 시기' : g0 + '~고3 시기')
+        : (g0 === g1 ? g0 + ' 시기' : g0 + '~' + g1 + ' 시기');
+    }
+  }
+  var peak = w.best.w >= 5;
+  var h = '<article class="cr-win' + (peak ? ' is-peak' : '') + '">' +
+    '<div class="cr-win-h"><b>' + d.fromAge + '~' + d.toAge + '세</b>' +
+    '<i>' + d.fromYear + '~' + d.toYear + '년' + (plain ? '' : ' · ' + d.stemH + d.branchH + ' ' + d.ganji) + '</i>' +
+    '<span class="cr-badge' + (peak ? '' : ' dim') + '">' + w.best.badge.txt + '</span></div>' +
+    (grade ? '<p class="cr-win-grade">' + grade + '</p>' : '');
+  w.halves.forEach(function (h2) {
+    var C = CR_HALF[h2.grp];
+    var rep = !!seen[h2.grp];
+    seen[h2.grp] = (seen[h2.grp] || 0) + 1;
+    h += '<div class="cr-half">' +
+      '<div class="cr-half-h"><span class="cr-half-l">' + h2.label + '</span>' +
+      '<span class="cr-half-y">(' + h2.y0 + '~' + h2.y1 + '년)</span>' +
+      (plain
+        ? '<span class="cr-half-p">' + CR_PLAIN[h2.grp] + '</span>'
+        : '<span class="gd gd-' + grpKey(h2.grp) + '">' + h2.god + '(' + GOD_HANJA[h2.god] + ')</span>') + '</div>' +
+      '<p><b>' + C.tag + ' 5년.</b> ' + (isAdult && C.textAdult ? C.textAdult : (rep && C.again ? C.again : C.text)) + '</p>' +
+      '<p class="todo"><b>할 일</b> ' + (isAdult && C.todoAdult ? C.todoAdult : C.todo) + '</p>' +
+      '</div>';
+  });
+  return h + '</article>';
+}
+
+function crWinListHtml(sj, wins, isAdult, plain) {
+  var seen = {};
+  return wins.map(function (w) { return crWinCardHtml(sj, w, isAdult, seen, plain); }).join('');
+}
+
+/* 전공·직업 4가지 */
+function crJobs(f, sj) {
+  var order = crGroupOrder(f);
+  var ei = ELEMS.indexOf(sj.dayMasterEl);
+  var used = {}, picks = [];
+  function majorsUsed() {
+    var m = [];
+    picks.forEach(function (p) { m = m.concat(p.c.majors || []); });
+    return m;
+  }
+  function dup(c) {
+    var u = majorsUsed(), n = 0;
+    (c.majors || []).forEach(function (m) { if (u.indexOf(m) >= 0) n++; });
+    return n >= 2;
+  }
+  function pickCluster(grp, start, tag, peak) {
+    for (var k = 0; k < 4; k++) {
+      var c = CR_JOB[grp][(start + k) % 4];
+      if (!used[c.field] && !dup(c)) {
+        used[c.field] = 1;
+        picks.push({ c: c, tag: tag, peak: peak });
+        return true;
+      }
+    }
+    return false;
+  }
+  pickCluster(order[0], ei % 4, '가장 힘이 사는 분야', true);
+  pickCluster(order[1], (ei + 2) % 4, '두 번째로 센 기운', false);
+  var ef = CR_ELEM_FIELD[sj.dayMasterEl];
+  if (!used[ef.field] && !dup(ef)) { used[ef.field] = 1; picks.push({ c: ef, tag: '타고난 결', peak: false }); }
+  var wf = CR_WEAK_FIELD[f.weakestGroup];
+  if (!used[wf.field] && !dup(wf)) { used[wf.field] = 1; picks.push({ c: wf, tag: '약한 힘을 채우는 길', peak: false }); }
+  var gi = 0;
+  while (picks.length < 4 && gi < order.length) {
+    if (!pickCluster(order[gi], (ei + 1) % 4, gi === 0 ? '같은 결의 다른 갈래' : '함께 키우면 좋은 결', false)) gi++;
+  }
+  return picks.slice(0, 4);
+}
+function crJobsHtml(f, sj, isAdult) {
+  var picks = crJobs(f, sj);
+  var AD = isAdult ? crAdultize : function (t) { return t; };
+  return picks.map(function (p, i) {
+    var c = p.c;
+    return '<article class="cr-job">' +
+      '<div class="cr-job-h"><span class="cr-job-n">' + (i + 1) + '</span><b>' + c.field + '</b>' +
+      '<span class="cr-job-tag' + (p.peak ? ' is-peak' : '') + '">' + p.tag + '</span></div>' +
+      '<div class="cr-major">' + c.majors.map(function (m) { return '<span>' + m + '</span>'; }).join('') + '</div>' +
+      '<p class="cr-jobs"><b>직업</b> ' + c.jobs + '</p>' +
+      '<p class="cr-why">' + AD(c.why) + '</p>' +
+      (c.signal ? '<p class="cr-signal"><b>' + (isAdult ? '이런 결이 보인다면' : '이런 신호') + '</b>' + AD(c.signal) + '</p>' : '') +
+      '</article>';
+  }).join('');
+}
+function crAvoidHtml(sj, f, plain) {
+  var over = sj.stats.strongest, lack = sj.stats.weakest, wk = f.weakestGroup;
+  if (plain) {
+    return '<div class="cr-avoid"><b>이런 자리는 힘이 빠집니다</b>' +
+      '<p><em>환경</em> — ' + CR_AVOID_ENV[over] + '. 가장 센 ' + EL_WORD[over] + ' 기운이 몸에서 먼저 소모돼요.</p>' +
+      '<p><em>하는 일</em> — ' + CR_AVOID_JOB[wk] + '. ' + CR_PLAIN[wk] + '이 가장 약한 편이라 그 자리에서 오래 버티기 어려워요.</p>' +
+      '<p>대신 ' + EL_WORD[lack] + ' 기운을 채우는 자리 — ' + ELEM_ENV[lack] + ' 같은 환경에서 회복이 빠릅니다.</p></div>';
+  }
+  return '<div class="cr-avoid"><b>이런 자리는 힘이 빠집니다</b>' +
+    '<p><em>환경</em> — ' + CR_AVOID_ENV[over] + '. 넘치는 ' + over + '(' + EL_H[over] + ') 기운이 몸에서 먼저 소모됩니다.</p>' +
+    '<p><em>직무</em> — ' + CR_AVOID_JOB[wk] + '. ' + wk + '(' + CR_AXIS[wk].hanja + ')' + (f.cnt[wk] ? '이 ' + f.cnt[wk] + '개로 가장 적은 사주예요.' : '이 원국에 없는 사주예요.') + '</p>' +
+    '<p>대신 ' + lack + '(' + EL_H[lack] + ') 기운을 채우는 자리 — ' +
+    ELEM_ENV[lack] + ' 같은 환경에서 회복이 빠릅니다.</p></div>';
+}
+
+/* 부모·주변인 소통 */
+function crSayHtml(f, isAdult) {
+  var st = crStyleInfo(f);
+  var S = CR_SAY[st.grp] || CR_SAY['인성'];
+  var h = '<div class="cr-say ok"><h4>✅ 이렇게 말하고 밀어주면 큽니다</h4><ul>' +
+    S.ok.map(function (s) { return '<li>' + s + '</li>'; }).join('') +
+    '</ul><p class="fill">' + (isAdult
+      ? '성인이라면 이 말들을 가족·배우자·동료가 <b>나에게</b> 해 주는 말로 읽어 보세요. 내가 윗사람·후배에게 쓸 말로도 그대로 통해요. 이 사람은 <b>지시보다 제안</b>에 움직입니다.'
+      : '이 말들은 아이를 칭찬하는 말이 아니라 <b>아이가 자기 일을 설명하게 만드는 질문</b>이에요. 하루 한 번이면 충분합니다.') +
+    '</p></div>' +
+    '<div class="cr-say no"><h4>⚠️ 이 말은 자존심만 꺾어요</h4><ul>' +
+    S.no.map(function (s) { return '<li>' + s + '</li>'; }).join('') +
+    '</ul><p class="fill">' + (isAdult
+      ? '특히 사람이 많은 자리에서의 지적은 오래 남습니다. 따로, 짧게 말하세요.'
+      : '특히 <b>사람이 많은 자리</b>에서 이 말이 나오면 아이는 그 자리만 기억합니다. 지적은 따로, 짧게 하세요.') +
+    '</p></div>' +
+    '<div class="cr-sit"><b>' + (isAdult ? '힘들 때 보내는 신호' : '아이가 힘들 때 보내는 신호') + '</b><p>' + S.signal + '</p></div>';
+  return h;
+}
+function crSitHtml() {
+  return CR_SIT.map(function (s) {
+    return '<div class="cr-sit"><b>' + s.t + '</b><p>' + s.p + '</p></div>';
+  }).join('');
+}
+
+/* 두 탭 조립 */
+function crBestFuture(wins) {
+  var nowY = new Date().getFullYear();
+  var all = [];
+  wins.forEach(function (w) { w.halves.forEach(function (h) { if (h.y1 >= nowY) all.push(h); }); });
+  if (!all.length) return null;
+  all.sort(function (a, b) { return (b.w - a.w) || (a.y0 - b.y0); });
+  return all[0];
+}
+function crFinalLine(sj, f, wins, plain) {
+  var st = crStyleInfo(f);
+  var best = crBestFuture(wins);
+  var when = '';
+  if (best) when = '힘이 실리는 시기는 <em>' + best.y0 + '~' + best.y1 + '년</em>이니, 그 전에 ';
+  if (plain) {
+    return '가장 센 힘은 <b>' + CR_PLAIN[st.grp] + '</b>, 가장 약한 힘은 <b>' + CR_PLAIN[f.weakestGroup] + '</b>입니다. ' +
+      when + CR_PLAIN[f.weakestGroup] + '을 채워 두면 같은 노력이 두 배로 남습니다.';
+  }
+  return '가장 센 힘은 <b>' + st.grp + '(' + CR_AXIS[st.grp].hanja + ') ' + f.cnt[st.grp] + '개 — ' + CR_AXIS[st.grp].short + '</b>이고, ' +
+    '가장 약한 힘은 <b>' + f.weakestGroup + '(' + CR_AXIS[f.weakestGroup].hanja + ')' + (f.cnt[f.weakestGroup] ? ' ' + f.cnt[f.weakestGroup] + '개</b>입니다. ' : '</b> — 원국에 없습니다. ') +
+    when + CR_AXIS[f.weakestGroup].short + '을 채워 두면 같은 노력이 두 배로 남습니다.';
+}
+
+function crClassicHtml(sj, f, dmInfo, life, isAdult, wins, youthWins) {
+  var st = crStyleInfo(f);
+
+  var capBest = crBestFuture(wins);
+  var h = '<p class="cr-cap">' + (isAdult ? '다시 배우고 업을 넓힐 때 — ' : '공부·진로에서 힘이 나는 결 — ') +
+    '<b>' + (st.det ? st.det.label : st.st.title) + '</b>' +
+    (capBest ? '. 힘이 가장 잘 실리는 때는 <em>' + capBest.y0 + '~' + capBest.y1 + '년</em>입니다.' : '.') + '</p>';
+
+  h += '<div class="card wg-wrap">' + crWonguk(sj, f, dmInfo) + '</div>';
+
+  h += '<div class="sec"><div class="sec-head"><span class="n">1</span><h3>학업·적성 5축 — 어떤 힘이 센가</h3><span class="ln"></span></div>' +
+    crAxisHtml(sj, f) + '</div>';
+
+  h += '<div class="sec"><div class="sec-head"><span class="n">2</span><h3>일간(日干)의 공부 그릇</h3><span class="ln"></span></div>' +
+    crDmHtml(sj) + '</div>';
+
+  h += '<div class="sec"><div class="sec-head"><span class="n">3</span><h3>' +
+    (isAdult ? '지금부터의 대운(大運) — 다시 배울 시기' : '10대~20대 대운(大運) — 시험·입시가 트이는 시기') +
+    '</h3><span class="ln"></span></div>' +
+    '<p class="lf-arc">' + (isAdult
+      ? '10~20대는 이미 지나갔으니, 지금부터 15년의 대운에서 배움·자격·전환의 문이 열리는 구간을 짚었습니다.'
+      : '대운은 10년 단위로 바뀌고, 그 안에서도 전반기 5년은 천간(天干), 후반기 5년은 지지(地支)의 기운이 먼저 작용합니다. 시험·진로가 트이는 5년을 표시했어요.') +
+    '</p>' +
+    (crTimelineHtml(sj, sj.solar.y, youthWins, isAdult)) +
+    '<div class="cr-tl-wrap">' + (wins.length ? crWinListHtml(sj, wins, isAdult)
+      : '<p class="hint">대운 정보를 계산할 수 없어요. 생년월일과 성별을 다시 확인해 주세요.</p>') + '</div>' +
+    '</div>';
+
+  h += '<div class="sec"><div class="sec-head"><span class="n">4</span><h3>기운이 꺾이는 진로</h3><span class="ln"></span></div>' +
+    crAvoidHtml(sj, f) + '</div>';
+
+  h += '<div class="sec"><div class="sec-head"><span class="n">5</span><h3>적성 총평</h3><span class="ln"></span></div>' +
+    '<div class="cr-final"><p>' + crFinalLine(sj, f, wins) + '</p></div></div>';
+
+  return h;
+}
+
+function crEasyHtml(sj, f, dmInfo, life, isAdult, wins, youthWins) {
+  var st = crStyleInfo(f);
+  var AD = isAdult ? crAdultize : function (t) { return t; };
+  var best = crBestFuture(wins);
+  var whenTxt = best ? best.y0 + '~' + best.y1 + '년' : '지금부터 차근차근';
+
+  var h = '<div class="cr-hero">' +
+    '<p class="cr-hero-k">' + (isAdult ? 'APTITUDE · 지금 다시 배울 때' : 'APTITUDE · 이 아이의 적성') + '</p>' +
+    '<h3>' + st.st.title + '</h3>' +
+    '<span class="cr-hero-tag">' + st.st.tag + '</span>' +
+    '<p>' + (isAdult && st.st.adultLead ? st.st.adultLead : st.st.lead) + '</p>' +
+    (st.det ? '<p><b>' + st.det.label + '</b> — ' + st.det.note + '</p>' : '') +
+    (isAdult ? '<p>' + st.st.adult + '</p>' : '') +
+    '<p>힘이 가장 잘 실리는 때는 <em>' + whenTxt + '</em>입니다.</p>' +
+    '</div>';
+
+  var n = 0;
+  n++;
+  h += '<div class="sec"><div class="sec-head"><span class="n">' + n + '</span><h3>' +
+    (isAdult ? '다시 배울 때 맞는 공부법' : '타고난 공부·집중 스타일') + '</h3><span class="ln"></span></div>' +
+    '<div class="card ez-card">' +
+    '<p class="cr-sub-h">집중이 붙는 환경</p><p class="ez-p">' + AD(st.st.env) + '</p>' +
+    '<p class="cr-sub-h">잘하는 과목 · 약한 과목</p><p class="ez-p">' + AD(st.st.subject) + '</p>' +
+    '<p class="cr-sub-h">이렇게 공부하면 됩니다</p>' +
+    '<ol class="cr-how">' + (isAdult && st.st.howAdult ? st.st.howAdult : st.st.how).map(function (x) { return '<li>' + AD(x) + '</li>'; }).join('') + '</ol>' +
+    '<p class="cr-sub-h">무너지는 조건</p><p class="ez-p">' + AD(st.st.drain) + '</p>' +
+    '<p class="cr-sub-h">집중이 잘 되는 시간</p><p class="ez-p">' + EL_WORD[sj.dayMasterEl] + ' 기운은 <b>' +
+    CR_TIME[sj.dayMasterEl] + '</b>에 살아납니다. 잠을 줄이지 않는 선에서 맞춰 보세요.</p>' +
+    '</div></div>';
+
+  n++;
+  var order = crGroupOrder(f);
+  h += '<div class="sec"><div class="sec-head"><span class="n">' + n + '</span><h3>' +
+    (isAdult ? '업을 넓히거나 옮길 때 맞는 분야' : '어울리는 전공 · 직업군 4가지') + '</h3><span class="ln"></span></div>' +
+    '<p class="lf-arc">가장 센 힘은 <b>' + CR_PLAIN[order[0]] + '</b>, 그다음이 <b>' + CR_PLAIN[order[1]] + '</b>예요. 그 힘을 쓰는 분야부터 골랐습니다.</p>' +
+    crJobsHtml(f, sj, isAdult) +
+    crAvoidHtml(sj, f, true) + '</div>';
+
+  n++;
+  h += '<div class="sec"><div class="sec-head"><span class="n">' + n + '</span><h3>' +
+    (isAdult ? '지금부터의 전환 타이밍' : '시험 · 진로 전환 타이밍') + '</h3><span class="ln"></span></div>' +
+    (isAdult
+      ? '<p class="lf-arc">이미 지나온 10~20대 대신, 지금부터 15년에서 배움·자격·전환의 문이 열리는 5년을 짚었어요.</p>'
+      : '<p class="lf-arc">학년과 연도를 먼저 놓고, 그 위에 힘이 실리는 5년을 겹쳐 봤어요. 같은 시험이라도 어느 5년에 걸리느냐로 결과가 달라집니다.</p>') +
+    crTimelineHtml(sj, sj.solar.y, youthWins, isAdult, true) +
+    '<div class="cr-tl-wrap">' + crWinListHtml(sj, wins, isAdult, true) + '</div></div>';
+
+  n++;
+  h += '<div class="sec"><div class="sec-head"><span class="n">' + n + '</span><h3>' +
+    (isAdult ? '가까운 사람과 소통하는 법' : '부모·주변인의 소통 처방') + '</h3><span class="ln"></span></div>' +
+    crSayHtml(f, isAdult) +
+    '<p class="cr-sub-h" style="margin-top:16px">상황별로 이렇게 말하세요</p>' + crSitHtml() + '</div>';
+
+  h += '<div class="sec"><div class="cr-final"><p>' + crFinalLine(sj, f, wins, true) + '</p></div></div>';
+  return h;
+}
+
+function buildCareer(sj, gender, life) {
+  if (!sj || !life) return null;
+  var f = life.f;
+  var dmInfo = life.dmInfo;
+  var age = life.age;
+  var isAdult = age >= 20;
+  var wins = crWindows(sj, life.dw, isAdult ? Math.max(0, age) : 10, isAdult ? age + 15 : 29)
+    .filter(function (w) { return isAdult || w.d.fromAge <= 25; });
+  if (isAdult) wins = wins.slice(0, 2);
+  var youthWins = crWindows(sj, life.dw, 10, 29).filter(function (w) { return w.d.fromAge <= 25; });
+  var host = $('#crClassic');
+  if (host) host.innerHTML = crClassicHtml(sj, f, dmInfo, life, isAdult, wins, youthWins);
+  var host2 = $('#crEasy');
+  if (host2) host2.innerHTML = crEasyHtml(sj, f, dmInfo, life, isAdult, wins, youthWins);
+  state.career = { isAdult: isAdult, style: crStyleInfo(f), wins: wins, youth: youthWins };
+  return state.career;
+}
+
+function setCrTab(k, silent) {
+  state.crTab = k;
+  $$('#crBar .lt-btn').forEach(function (b) {
+    var on = b.getAttribute('data-cr') === k;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  var c = $('#crPaneClassic'), e = $('#crPaneEasy');
+  if (c) c.classList.toggle('on', k === 'classic');
+  if (e) e.classList.toggle('on', k === 'easy');
+  var bar = $('#crBar');
+  if (bar) {
+    var y = bar.getBoundingClientRect().top + window.pageYOffset - 8;
+    if (window.pageYOffset > y + 4) window.scrollTo(0, Math.max(0, y));
+  }
+  if (!silent) { try { if (window.gtag) gtag('event', 'career_tab', { tab: k }); } catch (err) {} }
+}
+function initCareer() {
+  var bar = $('#crBar');
+  if (!bar) return;
+  bar.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.lt-btn') : null;
+    if (btn) setCrTab(btn.getAttribute('data-cr'), false);
+  });
 }
 
 /* =========================================================

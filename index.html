@@ -249,6 +249,81 @@ input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); opaci
 .birth-picker select.is-empty { color: #a99ec2; }
 .birth-picker select:focus { color: #fff; }
 .birth-picker select option { color: #fff; background: #140d24; font-size: 16px; }
+
+/* ---------- 원터치 자동 진행 날짜·시간 선택기 ----------
+   네이티브 select는 고른 뒤 '이전/다음'을 눌러야 다음 칸으로 갔음 →
+   한 번 탭하면 바로 다음 칸으로 넘어가는 바텀시트로 바꿈 */
+.tp-native { display: none !important; }
+.tp-row { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 8px; }
+.tp-btn { display: flex; align-items: center; justify-content: center; gap: 5px; height: 49px;
+  padding: 0 6px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 13px;
+  background: rgba(6, 4, 14, .6); color: #fff; font-family: inherit; font-size: 15.5px; font-weight: 700;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: border-color .18s, background .18s, box-shadow .18s; }
+.tp-btn .tp-caret { font-size: 9px; color: #c0b9d0; }
+.tp-btn.is-empty { color: #b8b0c9; font-weight: 600; }
+.tp-btn:active { border-color: rgba(237, 217, 182, .7); background: rgba(237, 217, 182, .12); }
+.tp-wide { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; height: 50px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 13px; background: rgba(6, 4, 14, .6); color: #fff; font-family: inherit;
+  font-size: 15.5px; font-weight: 700; text-align: left; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; transition: border-color .18s, background .18s; }
+.tp-wide.is-empty { color: #b8b0c9; font-weight: 600; }
+.tp-wide .tp-chev { flex: none; font-size: 18px; color: #c0b9d0; }
+.tp-wide:active { border-color: rgba(237, 217, 182, .7); background: rgba(237, 217, 182, .12); }
+.tp-btn:focus-visible, .tp-wide:focus-visible { outline: none; border-color: rgba(222, 194, 150, .62);
+  box-shadow: 0 0 0 3px rgba(222, 194, 150, .14); }
+
+.tp-sheet { position: fixed; inset: 0; z-index: 96; display: flex; align-items: flex-end; }
+.tp-sheet[hidden] { display: none; }
+.tp-veil { position: absolute; inset: 0; background: rgba(4, 3, 10, .64); }
+.tp-panel { position: relative; width: 100%; max-height: 86vh; display: flex; flex-direction: column;
+  background: linear-gradient(180deg, #1c1329 0%, #120d20 100%); border-top: 1px solid rgba(222, 194, 150, .34);
+  border-radius: 22px 22px 0 0; box-shadow: 0 -20px 60px rgba(0, 0, 0, .62);
+  padding-bottom: env(safe-area-inset-bottom); animation: tpUp .2s ease-out; }
+@keyframes tpUp { from { transform: translateY(16px); opacity: .5; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .tp-panel { animation: none; } }
+.tp-head { display: flex; align-items: center; gap: 6px; padding: 12px 10px 6px; }
+.tp-hbtn { min-width: 66px; height: 36px; padding: 0 8px; border: 0; border-radius: 10px; background: none;
+  color: #eddfc4; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.tp-hbtn.is-off { visibility: hidden; pointer-events: none; }
+.tp-head .tp-hbtn:last-child { text-align: right; }
+.tp-mid { flex: 1; min-width: 0; text-align: center; }
+.tp-htitle { margin: 0; font-family: var(--serif); font-size: 17.5px; font-weight: 700; color: #fff; letter-spacing: -.2px; }
+.tp-hsub { margin: 3px 0 0; font-size: 11.5px; line-height: 1.4; color: #bdb6cc; }
+.tp-steps { display: flex; gap: 5px; padding: 2px 16px 10px; }
+.tp-step { flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .13); }
+.tp-step.done { background: rgba(237, 217, 182, .5); }
+.tp-step.on { background: linear-gradient(90deg, #f0dcb8, #c9ab7e); }
+.tp-body { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  padding: 0 14px 12px; }
+.tp-decs { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px;
+  padding: 6px 0 9px; margin-bottom: 2px; background: rgba(24, 17, 38, .97);
+  backdrop-filter: blur(6px); }
+.tp-dec { flex: 0 0 auto; padding: 7px 11px; border-radius: 9px; border: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(255, 255, 255, .04); color: #ded7ea; font-family: inherit; font-size: 12.5px;
+  font-weight: 700; cursor: pointer; }
+.tp-dec:active { border-color: rgba(237, 217, 182, .8); color: #f0dcb8; }
+.tp-grid { display: grid; gap: 7px; }
+.tp-grid.years, .tp-grid.months { grid-template-columns: repeat(4, 1fr); }
+.tp-grid.days { grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.tp-grid.hours { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.tp-cell { height: 44px; border-radius: 11px; border: 1px solid rgba(255, 255, 255, .11);
+  background: rgba(255, 255, 255, .045); color: #f5f7fb; font-family: inherit; font-size: 15px;
+  font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: border-color .15s, background .15s; }
+.tp-cell:active { border-color: rgba(237, 217, 182, .75); background: rgba(237, 217, 182, .14); }
+.tp-cell.on { border-color: rgba(237, 217, 182, .95); background: linear-gradient(135deg, #edd9b6, #c9ab7e); color: #2a1a06; }
+.tp-grid.hours .tp-cell { height: 52px; padding: 0 12px; text-align: left; }
+.tp-hn { display: block; font-size: 15.5px; font-weight: 800; }
+.tp-hr { display: block; margin-top: 1px; font-size: 11px; font-weight: 600; color: #bdb6cc; }
+.tp-cell.on .tp-hr { color: #4a3313; }
+.tp-foot { padding: 8px 14px 14px; border-top: 1px solid rgba(255, 255, 255, .07); }
+.tp-foot[hidden] { display: none; }
+.tp-skip { width: 100%; height: 48px; border-radius: 13px; border: 1px solid rgba(237, 217, 182, .42);
+  background: rgba(237, 217, 182, .1); color: #f0dcb8; font-family: inherit; font-size: 14.5px;
+  font-weight: 700; cursor: pointer; }
+body.tp-lock { overflow: hidden; }
 /* 생년월일 직접 입력 — 숫자 8자리 (아래 선택 상자와 양방향 동기화) */
 input.birth-type { height: 46px; margin-bottom: 8px; font-size: 16px; font-weight: 600;
   letter-spacing: .09em; font-variant-numeric: tabular-nums; }
@@ -1088,10 +1163,13 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
             maxlength="10" aria-label="생년월일 숫자 8자리 직접 입력" aria-describedby="birthHint"
             placeholder="직접 입력 (예: 19960512 또는 아래에서 선택)">
           <p class="birth-type-note" id="birthTypeNote" hidden></p>
-          <div class="birth-picker" id="birthPicker" role="group" aria-label="생년월일" aria-describedby="birthHint">
-            <select id="birthY" aria-label="태어난 연도"></select>
-            <select id="birthM" aria-label="태어난 월"></select>
-            <select id="birthD" aria-label="태어난 일"></select>
+          <div class="tp-row" id="birthPicker" role="group" aria-label="생년월일" aria-describedby="birthHint">
+            <button class="tp-btn is-empty" type="button" id="birthBtnY" aria-haspopup="dialog" aria-label="태어난 연도 고르기"><span class="tp-val">년도</span><span class="tp-caret" aria-hidden="true">▼</span></button>
+            <button class="tp-btn is-empty" type="button" id="birthBtnM" aria-haspopup="dialog" aria-label="태어난 월 고르기"><span class="tp-val">월</span><span class="tp-caret" aria-hidden="true">▼</span></button>
+            <button class="tp-btn is-empty" type="button" id="birthBtnD" aria-haspopup="dialog" aria-label="태어난 일 고르기"><span class="tp-val">일</span><span class="tp-caret" aria-hidden="true">▼</span></button>
+            <select class="tp-native" id="birthY" aria-label="태어난 연도"></select>
+            <select class="tp-native" id="birthM" aria-label="태어난 월"></select>
+            <select class="tp-native" id="birthD" aria-label="태어난 일"></select>
           </div>
           <p class="hint" id="birthHint">입력한 정보는 저장되지 않고 이 화면에서만 계산돼요.</p>
           <label class="leap-toggle" id="leapWrap" hidden>
@@ -1100,8 +1178,11 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
         </div>
 
         <div class="field">
-          <label class="label" for="hour">태어난 시간 <span>모르면 '모름'</span></label>
-          <select id="hour">
+          <div class="label" id="hourLabel">태어난 시간 <span>모르면 '모름'</span></div>
+          <button class="tp-wide is-empty" type="button" id="hourBtn" aria-haspopup="dialog" aria-labelledby="hourLabel">
+            <span class="tp-val">모름 · 시간 모름으로 보기</span><span class="tp-chev" aria-hidden="true">›</span>
+          </button>
+          <select class="tp-native" id="hour">
             <option value="-1" selected>모름 · 시간 모름으로 보기</option>
             <option value="0">자시 (23:00~01:00)</option>
             <option value="1">축시 (01:00~03:00)</option>
@@ -1605,10 +1686,13 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
             maxlength="10" aria-label="상대 생년월일 숫자 8자리 직접 입력"
             placeholder="직접 입력 (예: 19960512 또는 아래에서 선택)">
           <p class="birth-type-note" id="gBirthTypeNote" hidden></p>
-          <div class="birth-picker" id="gBirthPicker" role="group" aria-label="상대 생년월일">
-            <select id="gBirthY" aria-label="상대 태어난 연도"></select>
-            <select id="gBirthM" aria-label="상대 태어난 월"></select>
-            <select id="gBirthD" aria-label="상대 태어난 일"></select>
+          <div class="tp-row" id="gBirthPicker" role="group" aria-label="상대 생년월일">
+            <button class="tp-btn is-empty" type="button" id="gBirthBtnY" aria-haspopup="dialog" aria-label="상대 태어난 연도 고르기"><span class="tp-val">년도</span><span class="tp-caret" aria-hidden="true">▼</span></button>
+            <button class="tp-btn is-empty" type="button" id="gBirthBtnM" aria-haspopup="dialog" aria-label="상대 태어난 월 고르기"><span class="tp-val">월</span><span class="tp-caret" aria-hidden="true">▼</span></button>
+            <button class="tp-btn is-empty" type="button" id="gBirthBtnD" aria-haspopup="dialog" aria-label="상대 태어난 일 고르기"><span class="tp-val">일</span><span class="tp-caret" aria-hidden="true">▼</span></button>
+            <select class="tp-native" id="gBirthY" aria-label="상대 태어난 연도"></select>
+            <select class="tp-native" id="gBirthM" aria-label="상대 태어난 월"></select>
+            <select class="tp-native" id="gBirthD" aria-label="상대 태어난 일"></select>
           </div>
         </div>
 
@@ -2919,6 +3003,16 @@ function countUp(el, to, dur) {
   el._raf = requestAnimationFrame(step);
 }
 
+/* 음력으로 넣든 양력으로 넣든 '같은 실제 생일'이면 같은 결과가 나오도록
+   시드 키는 입력한 달력이 아니라 양력 날짜로 만든다. (양력 입력 결과는 예전과 동일) */
+function birthSolarKey() {
+  var b = state.birth;
+  if (!b) return 'nobirth';
+  var sol = b.lunar ? lunarToSolar(b.y, b.m, b.d, b.leap) : { y: b.y, m: b.m, d: b.d };
+  if (!sol) sol = { y: b.y, m: b.m, d: b.d };
+  return [sol.y, sol.m, sol.d, b.hour, 0].join('-');
+}
+
 function computeSaju() {
   var now = new Date();
   var today = todayGanzi(now);
@@ -2931,9 +3025,7 @@ function computeSaju() {
     sj = calcSaju({ y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate(), hour: -1 });
     state.noBirth = true;
   }
-  var seedKey = state.birth
-    ? [state.birth.y, state.birth.m, state.birth.d, state.birth.hour, state.birth.lunar ? 1 : 0].join('-')
-    : 'nobirth-' + dateKey(now);
+  var seedKey = state.birth ? birthSolarKey() : 'nobirth-' + dateKey(now);
   /* 카드(state.card)는 seed에 넣지 않는다 — 같은 생년월일·음양력·시간·성별·날짜면
      오늘 운세·신년·평생·타이밍이 몇 번을 반복해도 100% 같은 결과가 나오도록. */
   var seed = hashStr(seedKey + '|' + dateKey(now));
@@ -4313,6 +4405,7 @@ function refreshBirthDays(prefix, lunar) {
   dSel.innerHTML = html;
   if (keep && keep <= max) dSel.value = String(keep);
   syncEmptyState(dSel);
+  tpSyncPills(prefix);
 }
 function birthDateValue(prefix) {
   var y = $('#' + prefix + 'Y').value, m = $('#' + prefix + 'M').value, d = $('#' + prefix + 'D').value;
@@ -4320,11 +4413,8 @@ function birthDateValue(prefix) {
   return { y: parseInt(y, 10), m: parseInt(m, 10), d: parseInt(d, 10) };
 }
 function focusMissingBirth(prefix) {
-  var parts = ['Y', 'M', 'D'];
-  for (var i = 0; i < parts.length; i++) {
-    var el = $('#' + prefix + parts[i]);
-    if (!el.value) { el.focus(); return; }
-  }
+  var miss = tpMissing(prefix);
+  tpOpen(prefix, miss < 0 ? 0 : miss);
 }
 
 /* 생년월일 직접 입력(숫자 8자리) ↔ 년·월·일 선택 상자 양방향 동기화 */
@@ -4386,6 +4476,7 @@ function applyBirthType(prefix, lunar) {
   syncEmptyState($('#' + prefix + 'M'));
   syncEmptyState($('#' + prefix + 'D'));
   setBirthTypeNote(prefix, msg);
+  tpSyncPills(prefix);
 }
 
 function initSajuForm() {
@@ -4402,6 +4493,7 @@ function initSajuForm() {
     });
   });
   $$('#birthPicker select').forEach(syncEmptyState);
+  tpBind('birth');
   $('#birthType').addEventListener('input', function () {
     applyBirthType('birth', state.lunar);
     updateLeapUI();
@@ -4528,6 +4620,288 @@ function updateLeapUI() {
     wrap.hidden = true;
     $('#leapChk').checked = false;
   }
+}
+
+/* =========================================================
+   11-B. 원터치 자동 진행 날짜·시간 선택기 (커스텀 바텀시트)
+   ---------------------------------------------------------
+   모바일에서는 네이티브 select를 골라도 다음 select를 코드로 열 수 없어
+   '이전/다음'을 눌러야 다음 칸으로 갔습니다.
+   연 → 달 → 날 → 시간을 한 화면씩 띄우고, 한 번 탭하면 바로 다음 칸으로
+   넘어가게 바꿨습니다. 고른 값은 기존 select(#birthY/M/D, #hour)에 그대로
+   들어가므로 계산·검증 코드는 예전 그대로입니다.
+   ========================================================= */
+var TP_STEPS = ['Y', 'M', 'D', 'H'];
+var TP_FORMS = {
+  birth: { hasHour: true, hourSel: 'hour', btnY: 'birthBtnY', btnM: 'birthBtnM', btnD: 'birthBtnD', hourBtn: 'hourBtn' },
+  gBirth: { hasHour: false, hourSel: null, btnY: 'gBirthBtnY', btnM: 'gBirthBtnM', btnD: 'gBirthBtnD', hourBtn: null }
+};
+var TP = { sheet: null, body: null, active: null, step: 0, opener: null };
+
+function tpEl(id) { return document.getElementById(id); }
+function tpVal(prefix, part) { var el = tpEl(prefix + part); return el ? el.value : ''; }
+function tpMax(prefix) { return TP_FORMS[prefix].hasHour ? 3 : 2; }
+function tpMissing(prefix) {
+  if (!tpVal(prefix, 'Y')) return 0;
+  if (!tpVal(prefix, 'M')) return 1;
+  if (!tpVal(prefix, 'D')) return 2;
+  return -1;
+}
+function tpPill(btn, text, empty) {
+  if (!btn) return;
+  var v = btn.querySelector('.tp-val');
+  if (v) v.textContent = text;
+  btn.classList.toggle('is-empty', !!empty);
+}
+function tpSyncPills(prefix) {
+  var f = TP_FORMS[prefix];
+  if (!f) return;
+  var y = tpVal(prefix, 'Y'), m = tpVal(prefix, 'M'), d = tpVal(prefix, 'D');
+  tpPill(tpEl(f.btnY), y ? y + '년' : '년도', !y);
+  tpPill(tpEl(f.btnM), m ? m + '월' : '월', !m);
+  tpPill(tpEl(f.btnD), d ? pad2(parseInt(d, 10)) + '일' : '일', !d);
+  if (f.hourSel) {
+    var h = tpEl(f.hourSel), btn = tpEl(f.hourBtn);
+    if (h && btn) {
+      var opt = h.options[h.selectedIndex];
+      tpPill(btn, h.value === '-1' ? '모름 · 시간 모름으로 보기' : (opt ? opt.text : '시간'), h.value === '-1');
+    }
+  }
+}
+function tpEnsureSheet() {
+  if (TP.sheet) return;
+  var s = document.createElement('div');
+  s.className = 'tp-sheet';
+  s.id = 'tpSheet';
+  s.hidden = true;
+  s.innerHTML =
+    '<div class="tp-veil" data-nav="close"></div>' +
+    '<div class="tp-panel" role="dialog" aria-modal="true" aria-labelledby="tpTitle">' +
+      '<div class="tp-head">' +
+        '<button class="tp-hbtn is-off" type="button" data-nav="prev" id="tpPrev">← 이전</button>' +
+        '<div class="tp-mid"><p class="tp-htitle" id="tpTitle">태어난 해</p><p class="tp-hsub" id="tpSub"></p></div>' +
+        '<button class="tp-hbtn" type="button" data-nav="close" aria-label="선택기 닫기">닫기 ✕</button>' +
+      '</div>' +
+      '<div class="tp-steps" id="tpSteps"></div>' +
+      '<div class="tp-body" id="tpBody"></div>' +
+      '<div class="tp-foot" id="tpFoot" hidden></div>' +
+    '</div>';
+  document.body.appendChild(s);
+  TP.sheet = s;
+  TP.body = s.querySelector('#tpBody');
+  s.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-nav],[data-pick],[data-dec]') : null;
+    if (!t) return;
+    var nav = t.getAttribute('data-nav');
+    if (nav === 'prev') { tpPrev(); return; }
+    if (nav === 'close') { tpClose(); return; }
+    if (nav === 'skip') { tpSkipHour(); return; }
+    var dec = t.getAttribute('data-dec');
+    if (dec) { tpJumpDecade(dec); return; }
+    var part = t.getAttribute('data-pick');
+    if (part) tpChoose(part, t.getAttribute('data-val'));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!TP.sheet || TP.sheet.hidden) return;
+    if (e.key === 'Escape' || e.keyCode === 27) { e.preventDefault(); tpClose(); }
+  });
+}
+function tpOpen(prefix, step) {
+  var f = TP_FORMS[prefix];
+  if (!f) return;
+  tpEnsureSheet();
+  var need = tpMissing(prefix);
+  var idx = typeof step === 'number' ? step : 0;
+  if (need >= 0 && idx > need) idx = need;      /* 아직 비어 있는 칸이 있으면 그 칸부터 */
+  if (idx < 0) idx = 0;
+  if (idx > tpMax(prefix)) idx = tpMax(prefix);
+  TP.active = prefix;
+  TP.step = idx;
+  TP.sheet.hidden = false;
+  document.body.classList.add('tp-lock');
+  tpRender();
+}
+function tpClose() {
+  if (!TP.sheet) return;
+  TP.sheet.hidden = true;
+  document.body.classList.remove('tp-lock');
+  var o = TP.opener;
+  TP.active = null;
+  if (o && o.focus) { try { o.focus({ preventScroll: true }); } catch (err) { try { o.focus(); } catch (e2) {} } }
+}
+function tpPrev() {
+  if (TP.active === null) return;
+  if (TP.step === 0) { tpClose(); return; }
+  TP.step -= 1;
+  tpRender();
+}
+function tpRender() {
+  var prefix = TP.active;
+  if (!prefix) return;
+  var f = TP_FORMS[prefix];
+  var step = TP_STEPS[TP.step];
+  var titles = { Y: '태어난 해', M: '태어난 달', D: '태어난 날', H: '태어난 시간' };
+  var subs = {
+    Y: '연도를 한 번 탭하면 바로 달로 넘어가요',
+    M: '달을 한 번 탭하면 바로 날로 넘어가요',
+    D: f.hasHour ? '날을 한 번 탭하면 바로 시간으로 넘어가요' : '날을 탭하면 선택이 끝나요',
+    H: '탭하면 선택이 끝나요 · 모르면 아래 버튼'
+  };
+  var t = TP.sheet.querySelector('#tpTitle');
+  var sb = TP.sheet.querySelector('#tpSub');
+  if (t) t.textContent = titles[step];
+  if (sb) sb.textContent = subs[step];
+  var bars = '', i;
+  for (i = 0; i <= tpMax(prefix); i++) {
+    bars += '<span class="tp-step' + (i === TP.step ? ' on' : (i < TP.step ? ' done' : '')) + '"></span>';
+  }
+  var st = TP.sheet.querySelector('#tpSteps');
+  if (st) st.innerHTML = bars;
+  var prev = TP.sheet.querySelector('#tpPrev');
+  if (prev) {
+    prev.textContent = '← 이전';
+    prev.classList.toggle('is-off', TP.step === 0);
+  }
+  var foot = TP.sheet.querySelector('#tpFoot');
+  if (foot) {
+    if (step === 'H') {
+      foot.hidden = false;
+      foot.innerHTML = '<button class="tp-skip" type="button" data-nav="skip">태어난 시간 모름 · 시간 없이 보기</button>';
+    } else {
+      foot.hidden = true;
+      foot.innerHTML = '';
+    }
+  }
+  var html = '';
+  if (step === 'Y') html = tpYearsHtml(prefix);
+  else if (step === 'M') html = tpMonthsHtml(prefix);
+  else if (step === 'D') html = tpDaysHtml(prefix);
+  else html = tpHoursHtml(prefix);
+  TP.body.innerHTML = html;
+  TP.body.scrollTop = 0;
+  tpScrollToPicked();
+}
+function tpYearsHtml(prefix) {
+  var cur = tpVal(prefix, 'Y');
+  var nowY = new Date().getFullYear();
+  var minY = BIRTH_FIRST_YEAR;
+  var decs = '';
+  for (var d2 = Math.floor(nowY / 10) * 10; d2 >= Math.floor(minY / 10) * 10; d2 -= 10) {
+    decs += '<button class="tp-dec" type="button" data-dec="' + d2 + '">' + d2 + '년대</button>';
+  }
+  var cells = '';
+  for (var y = nowY; y >= minY; y--) {
+    cells += '<button class="tp-cell' + (String(y) === cur ? ' on' : '') + '" type="button" data-pick="Y" data-val="' + y + '"' +
+      (y % 10 === 0 ? ' data-dec-target="' + y + '"' : '') + '>' + y + '</button>';
+  }
+  return '<div class="tp-decs">' + decs + '</div><div class="tp-grid years">' + cells + '</div>';
+}
+function tpMonthsHtml(prefix) {
+  var cur = tpVal(prefix, 'M');
+  var c = '';
+  for (var m = 1; m <= 12; m++) {
+    c += '<button class="tp-cell' + (String(m) === cur ? ' on' : '') + '" type="button" data-pick="M" data-val="' + m + '">' + m + '월</button>';
+  }
+  return '<div class="tp-grid months">' + c + '</div>';
+}
+function tpDaysHtml(prefix) {
+  var cur = tpVal(prefix, 'D');
+  var sel = tpEl(prefix + 'D');
+  var max = sel && sel.options.length > 1 ? sel.options.length - 1 : 31;
+  var c = '';
+  for (var d = 1; d <= max; d++) {
+    c += '<button class="tp-cell' + (String(d) === cur ? ' on' : '') + '" type="button" data-pick="D" data-val="' + d + '">' + d + '</button>';
+  }
+  return '<div class="tp-grid days">' + c + '</div>';
+}
+function tpHoursHtml(prefix) {
+  var f = TP_FORMS[prefix];
+  var sel = f.hourSel ? tpEl(f.hourSel) : null;
+  var cur = sel ? sel.value : '-1';
+  var c = '';
+  for (var i = 0; i < 12; i++) {
+    c += '<button class="tp-cell' + (String(i) === cur ? ' on' : '') + '" type="button" data-pick="H" data-val="' + i + '">' +
+      '<span class="tp-hn">' + HOUR_NAME[i] + '</span><span class="tp-hr">' + HOUR_RANGE[i] + '</span></button>';
+  }
+  return '<div class="tp-grid hours">' + c + '</div>';
+}
+function tpScrollToPicked() {
+  var on = TP.body.querySelector('.tp-cell.on');
+  if (!on || !TP.body.clientHeight) return;
+  var bt = TP.body.getBoundingClientRect().top;
+  var tt = on.getBoundingClientRect().top;
+  var delta = tt - bt - (TP.body.clientHeight / 2) + (on.offsetHeight / 2);
+  TP.body.scrollTop = Math.max(0, TP.body.scrollTop + delta);
+}
+function tpJumpDecade(d2) {
+  var target = TP.body.querySelector('[data-dec-target="' + d2 + '"]');
+  if (!target) return;
+  var bt = TP.body.getBoundingClientRect().top;
+  var tt = target.getBoundingClientRect().top;
+  TP.body.scrollTop = Math.max(0, TP.body.scrollTop + (tt - bt) - 46);
+}
+function tpChoose(part, val) {
+  var prefix = TP.active;
+  if (!prefix) return;
+  var f = TP_FORMS[prefix];
+  var el = part === 'H' ? (f.hourSel ? tpEl(f.hourSel) : null) : tpEl(prefix + part);
+  if (!el) return;
+  if (el.value !== val) {
+    el.value = val;
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  } else {
+    syncEmptyState(el);
+  }
+  tpSyncPills(prefix);
+  if (part === 'H') { tpFinish(); return; }
+  var next = TP_STEPS.indexOf(part) + 1;
+  if (next > tpMax(prefix)) { tpFinish(); return; }
+  TP.step = next;
+  tpRender();
+}
+function tpFinish() {
+  var prefix = TP.active;
+  if (!prefix) return;
+  tpSyncPills(prefix);
+  tpClose();
+  toast(prefix === 'birth' ? '생년월일 선택 완료!' : '상대 생년월일 선택 완료!');
+}
+function tpSkipHour() {
+  var prefix = TP.active;
+  if (!prefix) return;
+  var f = TP_FORMS[prefix];
+  if (!f || !f.hourSel) { tpFinish(); return; }
+  var el = tpEl(f.hourSel);
+  if (el && el.value !== '-1') {
+    el.value = '-1';
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  tpFinish();
+}
+function tpBind(prefix) {
+  var f = TP_FORMS[prefix];
+  if (!f) return;
+  function bindBtn(id, step) {
+    var b = tpEl(id);
+    if (!b) return;
+    b.addEventListener('click', function () {
+      TP.opener = b;
+      tpOpen(prefix, step);
+    });
+  }
+  bindBtn(f.btnY, 0);
+  bindBtn(f.btnM, 1);
+  bindBtn(f.btnD, 2);
+  bindBtn(f.hourBtn, 3);
+  ['Y', 'M', 'D'].forEach(function (part) {
+    var el = tpEl(prefix + part);
+    if (el) el.addEventListener('change', function () { tpSyncPills(prefix); });
+  });
+  if (f.hourSel) {
+    var h = tpEl(f.hourSel);
+    if (h) h.addEventListener('change', function () { tpSyncPills(prefix); });
+  }
+  tpSyncPills(prefix);
 }
 
 /* =========================================================
@@ -4678,9 +5052,7 @@ function tarotContext() {
 }
 
 function makeSpread() {
-  var b = state.birth
-    ? [state.birth.y, state.birth.m, state.birth.d, state.birth.hour, state.birth.lunar ? 1 : 0].join('-')
-    : 'nobirth';
+  var b = birthSolarKey();
   var ctx = tarotContext();
   var key = 'tarot|' + dateKey(new Date()) + '|' + b + '|' + (ctx.topic || 'custom') + '|' + ctx.q;
   var r = rng(hashStr(key));
@@ -4967,6 +5339,7 @@ function initGiftForm() {
     });
   });
   $$('#gBirthPicker select').forEach(syncEmptyState);
+  tpBind('gBirth');
   $('#gBirthType').addEventListener('input', function () {
     applyBirthType('gBirth', info.birth.lunar);
   });
@@ -5090,7 +5463,7 @@ function drawLotto() {
   clearLottoTimers();
   var now = new Date();
   var t = todayGanzi(now);
-  var sjKey = state.birth ? [state.birth.y, state.birth.m, state.birth.d, state.birth.hour, state.birth.lunar ? 1 : 0].join('-') : 'today';
+  var sjKey = state.birth ? birthSolarKey() : 'today';
   var seed = hashStr(sjKey + '|' + dateKey(now) + '|lotto|' + state.drawCount);
   var nums = pickNumbers(seed);
   state.numbers = nums;

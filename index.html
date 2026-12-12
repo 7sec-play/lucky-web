@@ -914,6 +914,7 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
 
 /* 반기 카드 */
 .half-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+@media (max-width: 359px) { .half-grid { grid-template-columns: 1fr; } }
 .half-card { padding: 12px 12px 13px; border-radius: 16px; background: rgba(255, 255, 255, .038);
   border: 1px solid rgba(255, 255, 255, .08); }
 .half-card .hc-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
@@ -7188,7 +7189,7 @@ function crAxisHtml(sj, f) {
     var isTop = (n > 0 && n === maxN) || (maxN === 0 && g === st.grp);
     return '<div class="cr-ax-row' + (isTop ? ' is-top' : '') + '">' +
       '<div class="cr-ax-h"><b>' + g + ' <i>' + A.hanja + '</i>' +
-      '<em class="cr-ax-plain">· ' + (CR_AXIS_MEAN[g] || '') + '</em></b>' +
+      '<em class="cr-ax-plain"> · ' + (CR_AXIS_MEAN[g] || '') + '</em></b>' +
       (isTop ? '<span class="cr-ax-badge">주 무기</span>' : '') +
       '<span class="cr-cnt">' + crDotHtml(n) + n + '개</span></div>' +
       '<p>' + read + '</p>' +

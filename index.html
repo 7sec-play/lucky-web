@@ -1335,15 +1335,29 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 10px; font-family: ui-mo
 .cr-major { display: flex; flex-wrap: wrap; gap: 4px; margin: 9px 0 8px; }
 .cr-major span { padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 600; line-height: 1.4;
   color: #f0e4cd; background: rgba(222, 194, 150, .1); border: 1px solid rgba(222, 194, 150, .22); }
-.cr-jobs { margin: 0; font-size: 13px; line-height: 1.72; color: #f3eef9; }
-.cr-jobs b { color: var(--gold-hi); font-weight: 800; }
+.cr-jobs { margin: 0; padding: 9px 11px 10px; border-radius: 11px;
+  font-size: 13.5px; font-weight: 700; line-height: 1.7; letter-spacing: -.01em; color: #f6d57a;
+  background: linear-gradient(120deg, rgba(246, 213, 122, .15), rgba(246, 213, 122, .04));
+  border: 1px solid rgba(246, 213, 122, .3); }
+.cr-jobs b { display: inline-block; margin-right: 6px; padding: 1px 6px 2px; border-radius: 6px;
+  font-size: 10px; font-weight: 800; letter-spacing: .06em; color: #2a1a06; vertical-align: 2px;
+  background: linear-gradient(135deg, #f8e5b4, #dfb76c); }
 .cr-why { margin: 8px 0 0; font-size: 13px; line-height: 1.76; color: #e9e3f3; }
 .cr-why b { color: #fff; }
 .cr-signal { margin: 7px 0 0; padding: 7px 9px; border-radius: 9px; font-size: 12px; line-height: 1.66;
   color: #ded4c2; background: rgba(255, 255, 255, .04); }
 .cr-signal b { color: var(--gold); font-weight: 800; margin-right: 4px; font-size: 10px; letter-spacing: .04em; }
 
-/* 피해야 할 진로 */
+/* 피해야 할 진로 — 추천에서 넘어오는 구간 */
+.cr-avoid-sec.has-head { margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(226, 99, 90, .28); }
+.cr-avoid-sec .cr-avoid { margin-top: 0; }
+.cr-avoid-k { margin: 0 0 7px; }
+.cr-avoid-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 5px; border-radius: 999px;
+  font-size: 12px; font-weight: 800; letter-spacing: -.01em; color: #ffd2c9;
+  background: linear-gradient(135deg, rgba(226, 99, 90, .24), rgba(226, 99, 90, .07));
+  border: 1px solid rgba(226, 99, 90, .34); }
+.cr-avoid-bridge { margin: 0 0 10px; font-size: 12.5px; line-height: 1.72; color: #d5c9dd; }
+.cr-avoid-bridge b { color: #efe3cd; font-weight: 700; }
 .cr-avoid { margin-top: 10px; padding: 12px 13px; border-radius: 15px;
   border: 1px solid rgba(226, 99, 90, .26);
   background: linear-gradient(150deg, rgba(226, 99, 90, .09), rgba(255, 255, 255, .025) 66%); }
@@ -7399,19 +7413,30 @@ function crJobsHtml(f, sj, isAdult) {
       '</article>';
   }).join('');
 }
-function crAvoidHtml(sj, f, plain) {
+function crAvoidHtml(sj, f, plain, noTitle) {
   var over = sj.stats.strongest, lack = sj.stats.weakest, wk = f.weakestGroup;
+  var lead = noTitle ? '' : '<b>이런 자리는 힘이 빠집니다</b>';
   if (plain) {
-    return '<div class="cr-avoid"><b>이런 자리는 힘이 빠집니다</b>' +
+    return '<div class="cr-avoid">' + lead +
       '<p><em>환경</em> — ' + CR_AVOID_ENV[over] + '. 가장 센 ' + EL_WORD[over] + ' 기운이 몸에서 먼저 소모돼요.</p>' +
       '<p><em>하는 일</em> — ' + CR_AVOID_JOB[wk] + '. ' + CR_PLAIN[wk] + josaOf(CR_PLAIN[wk], '이', '가') + ' 가장 약한 편이라 그 자리에서 오래 버티기 어려워요.</p>' +
       '<p>대신 ' + EL_WORD[lack] + ' 기운을 채우는 자리 — ' + ELEM_ENV[lack] + ' 같은 환경에서 회복이 빠릅니다.</p></div>';
   }
-  return '<div class="cr-avoid"><b>이런 자리는 힘이 빠집니다</b>' +
+  return '<div class="cr-avoid">' + lead +
     '<p><em>환경</em> — ' + CR_AVOID_ENV[over] + '. 넘치는 ' + over + '(' + EL_H[over] + ') 기운이 몸에서 먼저 소모됩니다.</p>' +
     '<p><em>직무</em> — ' + CR_AVOID_JOB[wk] + '. ' + wk + '(' + CR_AXIS[wk].hanja + ')' + (f.cnt[wk] ? '이 ' + f.cnt[wk] + '개로 가장 적은 사주예요.' : '이 원국에 없는 사주예요.') + '</p>' +
     '<p>대신 ' + lack + '(' + EL_H[lack] + ') 기운을 채우는 자리 — ' +
     ELEM_ENV[lack] + ' 같은 환경에서 회복이 빠릅니다.</p></div>';
+}
+
+/* 추천 → 비추천 전환 묶음 */
+function crAvoidSecHtml(sj, f, plain, opt) {
+  opt = opt || {};
+  var h = '<div class="cr-avoid-sec' + (opt.head ? ' has-head' : '') + '">';
+  if (opt.head) h += '<p class="cr-avoid-k"><span class="cr-avoid-pill"><span aria-hidden="true">\u26a0\ufe0f</span>' + opt.head + '</span></p>';
+  if (opt.bridge) h += '<p class="cr-avoid-bridge">' + opt.bridge + '</p>';
+  h += crAvoidHtml(sj, f, plain, !!opt.head) + '</div>';
+  return h;
 }
 
 /* 부모·주변인 소통 */
@@ -7491,7 +7516,9 @@ function crClassicHtml(sj, f, dmInfo, life, isAdult, wins, youthWins) {
     '</div>';
 
   h += '<div class="sec"><div class="sec-head"><span class="n">4</span><h3>기운이 꺾이는 진로</h3><span class="ln"></span></div>' +
-    crAvoidHtml(sj, f) + '</div>';
+    crAvoidSecHtml(sj, f, false, {
+      bridge: '위에서 고른 분야와는 <b>반대 결</b>의 환경입니다. 넘치는 힘이 먼저 닳는 자리라 같은 노력으로도 오래 버티기 어렵습니다.'
+    }) + '</div>';
 
   h += '<div class="sec"><div class="sec-head"><span class="n">5</span><h3>적성 총평</h3><span class="ln"></span></div>' +
     '<div class="cr-final"><p>' + crFinalLine(sj, f, wins) + '</p></div></div>';
@@ -7536,7 +7563,10 @@ function crEasyHtml(sj, f, dmInfo, life, isAdult, wins, youthWins) {
     '<p class="lf-arc">가장 센 힘은 <b>' + CR_PLAIN[order[0]] + '</b>이고, 그다음이 <b>' + CR_PLAIN[order[1]] + '</b>' +
     josaOf(CR_PLAIN[order[1]], '이에요', '예요') + '. 그 힘을 쓰는 분야부터 골랐습니다.</p>' +
     crJobsHtml(f, sj, isAdult) +
-    crAvoidHtml(sj, f, true) + '</div>';
+    crAvoidSecHtml(sj, f, true, {
+      head: ' 반대로, 이런 자리는 힘이 빠집니다',
+      bridge: '잘 맞는 길만큼 <b>피해야 할 환경</b>도 분명합니다. 아래 자리는 기운이 빨리 소모되니 주의하세요.'
+    }) + '</div>';
 
   n++;
   h += '<div class="sec"><div class="sec-head"><span class="n">' + n + '</span><h3>' +

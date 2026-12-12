@@ -599,9 +599,20 @@ body:not(.ads-on) .ad[data-ad] { display: none !important; }
 .read-block p { margin: 0; font-size: 17px; line-height: 1.82; color: #f4f6fb; letter-spacing: -.004em; }
 .read-block p b { color: #ffffff; font-weight: 800; }
 .read-block p + p { margin-top: 5px; }
-.read-block .when { display: inline-block; margin-top: 7px; padding: 3px 9px; border-radius: 7px;
-  font-size: 13.5px; font-weight: 700; color: #2a1a06; background: linear-gradient(135deg, #edd9b6, #c9ab7e); }
-.read-block .when.warn { color: #f9d7d3; background: rgba(226, 99, 90, .2); border: 1px solid rgba(226, 99, 90, .42); }
+.read-block .when-box { display: flex; flex-direction: column; align-items: flex-start; gap: 7px;
+  margin-top: 10px; padding: 10px 12px 11px; border-radius: 12px;
+  background: rgba(222, 194, 150, .07); border: 1px solid rgba(222, 194, 150, .26); }
+.read-block .when-label { font-size: 13px; font-weight: 800; letter-spacing: .07em; color: #e3c489; }
+.read-block .when-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.read-block .time-chip { display: inline-flex; align-items: baseline; gap: 5px; padding: 4px 10px 5px;
+  border-radius: 9px; font-size: 15.5px; font-weight: 800; letter-spacing: -.01em;
+  color: #2a1a06; background: linear-gradient(135deg, #f2e2c4, #d3b17c); }
+.read-block .time-chip em { font-style: normal; font-size: 12.5px; font-weight: 700; opacity: .72; }
+.read-block .when-note { font-size: 14.5px; line-height: 1.6; color: #d9a9a3; }
+.read-block .when-box.warn { background: rgba(226, 99, 90, .1); border-color: rgba(226, 99, 90, .3); }
+.read-block .when-box.warn .when-label { color: #f0a9a2; }
+.read-block .when-box.warn .time-chip { color: #ffe7e3; background: rgba(226, 99, 90, .24); border: 1px solid rgba(226, 99, 90, .48); }
+.read-block .when-box.warn .time-chip em { color: #ffd2cc; opacity: .9; }
 
 .food-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
 .food { padding: 5px 10px; border-radius: 9px; font-size: 14.5px; color: #e6dcf3;
@@ -664,7 +675,7 @@ body:not(.ads-on) .ad[data-ad] { display: none !important; }
 
 /* --- 수호 캐릭터 --- */
 .guardian-card { text-align: center; }
-.guard-frame { max-width: 252px; margin: 2px auto 12px; border-radius: 16px; overflow: hidden;
+.guard-frame { max-width: 278px; margin: 2px auto 12px; border-radius: 16px; overflow: hidden;
   border: 1px solid rgba(222, 194, 150, .3); box-shadow: 0 22px 44px -26px #000, 0 0 0 4px rgba(222, 194, 150, .05); }
 .guard-frame canvas { display: block; width: 100%; height: auto; }
 .guard-name { margin: 0 0 3px; font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--gold-hi); }
@@ -672,13 +683,15 @@ body:not(.ads-on) .ad[data-ad] { display: none !important; }
 #saveGuardian { width: 100%; }
 .guard-note { margin: 9px 0 0; font-size: 14.5px; line-height: 1.65; color: #b3adc3; }
 
-.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 12px 0 0; }
-.mini-card { padding: 12px; text-align: center; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 12px 0 0; align-items: stretch; }
+.duo > .card + .card { margin-top: 0; }
+.mini-card { display: flex; flex-direction: column; padding: 12px; text-align: center; }
 .mini-label { margin: 0 0 8px; font-size: 13.5px; font-weight: 700; letter-spacing: .08em; color: #b9b2cc; }
-.swatch { width: 30px; height: 30px; margin: 0 auto 7px; border-radius: 50%;
+.mini-chip { height: 44px; display: flex; align-items: center; justify-content: center; margin-bottom: 2px; }
+.swatch { width: 30px; height: 30px; margin: 0; border-radius: 50%;
   box-shadow: 0 0 0 3px rgba(255, 255, 255, .08), 0 8px 18px -7px currentColor; }
-.itemIcon { height: 30px; margin-bottom: 7px; font-size: 23px; line-height: 30px; }
-.mini-main { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+.itemIcon { margin: 0; font-size: 24px; line-height: 1; }
+.mini-main { margin: auto 0 0; font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
 
 .funnel { margin-top: 20px; }
 
@@ -688,28 +701,28 @@ body:not(.ads-on) .ad[data-ad] { display: none !important; }
 .shop-sub { margin: 0 0 11px; font-size: 16px; line-height: 1.6; color: #cbbfe0; }
 .tag { padding: 2px 6px; border: 1px solid rgba(222, 194, 150, .32); border-radius: 5px; font-size: 11px;
   font-weight: 700; color: #c9a45e; }
-.shop-item { display: grid; grid-template-columns: 46px minmax(0, 1fr); align-items: start; gap: 4px 12px;
-  width: 100%; margin-bottom: 11px; padding: 12px 13px 13px;
-  border: 1px solid rgba(222, 194, 150, .44); border-radius: 16px;
-  background: linear-gradient(152deg, rgba(222, 194, 150, .14), rgba(255, 255, 255, .028) 68%);
-  box-shadow: 0 16px 30px -26px rgba(222, 194, 150, .85);
+.shop-item { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 12px;
+  width: 100%; margin-bottom: 10px; padding: 13px 14px;
+  border: 1px solid rgba(222, 194, 150, .32); border-radius: 15px;
+  background: linear-gradient(152deg, rgba(222, 194, 150, .1), rgba(255, 255, 255, .022) 68%);
+  box-shadow: 0 14px 26px -26px rgba(222, 194, 150, .8);
   color: inherit; font-family: inherit; text-align: left; cursor: pointer; text-decoration: none;
   transition: background .2s, border-color .2s, transform .2s; }
-.shop-item:active { background: linear-gradient(152deg, rgba(222, 194, 150, .2), rgba(255, 255, 255, .04) 68%);
-  border-color: rgba(240, 214, 170, .7); }
-.shop-badge { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: 5px;
-  margin-bottom: 8px; padding: 5px 11px 6px; border-radius: 999px; font-size: 15.5px; font-weight: 800; letter-spacing: -.01em;
-  color: #2a1a06; background: linear-gradient(135deg, #ffe9c2, #e6bb78);
-  box-shadow: 0 6px 16px -10px rgba(255, 206, 140, .95); }
-.shop-thumb { grid-row: 2 / span 2; align-self: center; width: 46px; height: 46px; display: grid; place-items: center; font-size: 23px;
+.shop-item:active { background: linear-gradient(152deg, rgba(222, 194, 150, .17), rgba(255, 255, 255, .032) 68%);
+  border-color: rgba(240, 214, 170, .6); }
+.shop-el { display: inline-flex; align-items: center; gap: 5px; margin: 0 0 9px; padding: 4px 10px 5px;
+  border-radius: 999px; font-size: 14px; font-weight: 800; letter-spacing: -.01em;
+  color: #efd9b0; background: rgba(222, 194, 150, .1); border: 1px solid rgba(222, 194, 150, .34); }
+.shop-el b { font-weight: 800; color: #ffe4b8; }
+.shop-thumb { width: 46px; height: 46px; display: grid; place-items: center; font-size: 23px;
   border-radius: 12px; background: rgba(222, 194, 150, .13); border: 1px solid rgba(222, 194, 150, .28); }
-.shop-info { grid-column: 2; min-width: 0; }
+.shop-info { min-width: 0; }
 .shop-info b { display: block; font-size: 17.5px; font-weight: 800; letter-spacing: -.02em; color: #fff5e6; }
-.shop-info span { display: block; margin-top: 3px; font-size: 16.5px; line-height: 1.6; color: #d9cfe8; }
-.shop-cta { grid-column: 1 / -1; margin-top: 11px; padding: 11px 12px; border-radius: 12px; text-align: center;
-  font-size: 17px; font-weight: 800; letter-spacing: -.01em; color: #2a1a06;
-  background: linear-gradient(135deg, #f7e5c2, #dcb06a); box-shadow: 0 10px 22px -14px rgba(240, 200, 130, .95); }
-.shop-item:active .shop-cta { transform: translateY(1px); filter: brightness(1.05); }
+.shop-info span { display: block; margin-top: 3px; font-size: 15.5px; line-height: 1.55; color: #d9cfe8; }
+.shop-cta { align-self: center; white-space: nowrap; padding: 6px 10px; border-radius: 999px;
+  font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; color: #f3ddb4;
+  background: rgba(222, 194, 150, .1); border: 1px solid rgba(222, 194, 150, .44); }
+.shop-item:active .shop-cta { background: rgba(222, 194, 150, .2); border-color: rgba(240, 214, 170, .7); }
 
 /* --- 선물 --- */
 .gift-hero { margin-bottom: 16px; }
@@ -1981,12 +1994,12 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 13.5px; font-family: ui-
           <div class="read-block">
             <p class="rh"><span class="dot"></span>들어오는 운</p>
             <p id="moneyIn"></p>
-            <span class="when" id="moneyTime"></span>
+            <div class="when-box" id="moneyTime"></div>
           </div>
           <div class="read-block">
             <p class="rh"><span class="dot"></span>조심할 지출</p>
             <p id="moneyOut"></p>
-            <span class="when warn" id="careTime"></span>
+            <div class="when-box warn" id="careTime"></div>
           </div>
           <div class="read-block">
             <p class="rh"><span class="dot"></span>오늘의 한마디</p>
@@ -2024,7 +2037,7 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 13.5px; font-family: ui-
           </div>
           <p class="guard-name" id="guardName"></p>
           <p class="guard-sub" id="guardSub"></p>
-          <button class="btn primary" id="saveGuardian" type="button"><span aria-hidden="true">&#128241;</span> 수호 캐릭터 배경화면 저장하기 (PNG)</button>
+          <button class="btn primary" id="saveGuardian" type="button"><span aria-hidden="true">&#128241;</span> 수호 캐릭터 배경화면 저장하기</button>
           <p class="guard-note">운을 끌어올려 주는 수호 이미지 — 휴대폰 배경화면이나 프사로 쓰면 기운이 붙어요.</p>
         </div>
       </div>
@@ -2044,12 +2057,12 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 13.5px; font-family: ui-
       <div class="duo">
         <div class="card mini-card">
           <p class="mini-label">행운 컬러</p>
-          <div class="swatch" id="colorDot"></div>
+          <div class="mini-chip"><div class="swatch" id="colorDot"></div></div>
           <p class="mini-main" id="colorName"></p>
         </div>
         <div class="card mini-card">
           <p class="mini-label">행운 아이템</p>
-          <div class="itemIcon" id="itemIcon"></div>
+          <div class="mini-chip"><div class="itemIcon" id="itemIcon"></div></div>
           <p class="mini-main" id="itemName"></p>
         </div>
       </div>
@@ -2279,6 +2292,7 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 13.5px; font-family: ui-
 
       <div class="shop" id="shop">
         <div class="shop-head">오늘의 기운을 채우는 아이템</div>
+        <p class="shop-el"><span aria-hidden="true">&#10024;</span> 오늘 부족한 <b id="shopEl"></b> 기운 채우기</p>
         <p class="shop-sub" id="shopSub"></p>
         <div id="shopList"></div>
       </div>
@@ -2646,6 +2660,23 @@ var HOUR_RANGE = ['23~01시', '01~03시', '03~05시', '05~07시', '07~09시', '0
                   '11~13시', '13~15시', '15~17시', '17~19시', '19~21시', '21~23시'];
 function hourLabel(b) {
   return (b === 0 || b === 11 ? '밤 ' : (b <= 4 ? '새벽·아침 ' : (b <= 6 ? '낮 ' : '저녁 '))) + HOUR_RANGE[b] + '(' + HOUR_NAME[b] + ')';
+}
+function hourPeriod(b) {
+  if (b === 0 || b === 11) return '밤';
+  if (b <= 3) return '새벽';
+  if (b === 4) return '아침';
+  if (b === 5) return '오전';
+  if (b === 6) return '점심';
+  if (b <= 8) return '오후';
+  return '저녁';
+}
+function timeChipHTML(b) {
+  return '<span class="time-chip">' + HOUR_RANGE[b] + '<em>(' + hourPeriod(b) + ')</em></span>';
+}
+function whenBoxHTML(label, branches, note) {
+  return '<span class="when-label">' + label + '</span>' +
+    '<span class="when-chips">' + branches.map(timeChipHTML).join('') + '</span>' +
+    (note ? '<span class="when-note">' + note + '</span>' : '');
 }
 
 /* =========================================================
@@ -3523,10 +3554,9 @@ function buildReading(sj, today, seed, noBirth) {
   var mTimes = branchesOf(moneyEl);
   var t1 = mTimes[Math.floor(R() * mTimes.length)];
   var t2 = mTimes[(mTimes.indexOf(t1) + 1) % mTimes.length];
-  var moneyTime = '돈이 들어오는 시간 · ' + hourLabel(t1) + (t2 !== t1 ? ' · ' + hourLabel(t2) : '');
-
-  var care = hourLabel(JI.indexOf(today.branch));
-  var careTime = '조심할 시간 · ' + care + ' — 오늘 일진의 기운이 그대로 겹치는 때라 즉흥 결제가 나오기 쉬워요.';
+  var moneyTimes = (t2 !== t1) ? [t1, t2] : [t1];
+  var careBranch = JI.indexOf(today.branch);
+  var careNote = '오늘 일진의 기운이 그대로 겹치는 때라 즉흥 결제가 나오기 쉬워요.';
 
   var moneyTip = god.tip + ' 부족한 ' + lack + '(' + EL_H[lack] + ') 기운을 오늘 한 번만 채워도 흐름이 달라져요.';
 
@@ -3551,8 +3581,9 @@ function buildReading(sj, today, seed, noBirth) {
     lack: lack, over: over,
     moneyIn: moneyIn,
     moneyOut: moneyOut,
-    moneyTime: moneyTime,
-    careTime: careTime,
+    moneyTimes: moneyTimes,
+    careBranch: careBranch,
+    careNote: careNote,
     moneyTip: moneyTip,
     food: { el: lack, foods: ed.foods, teas: teaPick, why: ed.foodWhy, when: ed.foodWhen },
     stone: { el: lack, name: ed.stone, sub: ed.stones, gem: ed.gemColor, wallet: ed.wallet, why: ed.stoneWhy, orb: ed.orb },
@@ -3738,9 +3769,9 @@ function paintResult() {
   $('#relBody').innerHTML = R.god.body + ' ' + (REL_SENTENCE[R.rel.key] || '');
 
   $('#moneyIn').textContent = R.moneyIn;
-  $('#moneyTime').textContent = R.moneyTime;
+  $('#moneyTime').innerHTML = whenBoxHTML('돈이 들어오는 시간', R.moneyTimes);
   $('#moneyOut').textContent = R.moneyOut;
-  $('#careTime').textContent = R.careTime;
+  $('#careTime').innerHTML = whenBoxHTML('조심할 시간', [R.careBranch], R.careNote);
   $('#moneyTip').textContent = R.moneyTip;
 
   $('#foodWhy').textContent = R.food.why;
@@ -6420,12 +6451,13 @@ function paintShop(sj, mode) {
   host.setAttribute('data-key', key);
   var sub = $('#shopSub');
   if (sub) sub.textContent = '오늘 날짜와 지금 보는 모드에 맞춰 골랐어요 — 내일 보면 다른 아이템이 나옵니다.';
+  var elTag = $('#shopEl');
+  if (elTag) elTag.textContent = '[' + el + ']';
   host.innerHTML = pickShopItems(el, mode || state.mode, 3).map(function (it) {
     return '<a class="shop-item" href="' + it.u + '" target="_blank" rel="noopener noreferrer sponsored">' +
-      '<span class="shop-badge">✨ 오늘 부족한 [' + el + '] 기운 채우기</span>' +
       '<span class="shop-thumb" aria-hidden="true">' + it.e + '</span>' +
       '<span class="shop-info"><b>' + it.t + '</b><span>' + it.s + '</span></span>' +
-      '<span class="shop-cta">내 기운 아이템 보기 &rarr;</span></a>';
+      '<span class="shop-cta">보기 <span aria-hidden="true">&rarr;</span></span></a>';
   }).join('');
 }
 
@@ -9769,6 +9801,17 @@ function gFont(size, weight, serif) {
     : '"NanumSquare", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif');
 }
 
+/* 기기·글꼴에 따라 글자가 캔버스 밖으로 넘치지 않도록 폭에 맞춰 크기를 줄인다 */
+function gSetFit(ctx, text, size, weight, serif, maxW) {
+  var sz = size;
+  ctx.font = gFont(sz, weight, serif);
+  while (sz > 9 && ctx.measureText(text).width > maxW) {
+    sz -= 0.5;
+    ctx.font = gFont(sz, weight, serif);
+  }
+  return sz;
+}
+
 function gAura(ctx, x, y, rad, G, a) {
   var g = ctx.createRadialGradient(x, y, 0, x, y, rad);
   g.addColorStop(0, 'rgba(' + G.rgb + ',' + a + ')');
@@ -10367,36 +10410,42 @@ function renderGuardian(R) {
   ctx.fillText(G.blessing[0], W / 2, 966);
   ctx.fillText(G.blessing[1], W / 2, 1004);
 
-  ctx.fillStyle = 'rgba(214,199,235,0.78)';
-  ctx.font = gFont(16, 400, false);
-  ctx.fillText('부족한 ' + el + ' ' + EL_H[el] + ' 기운을 채우는 수호 · ' + G.word, W / 2, 1062);
+  var TX = W / 2, TMAX = W - 104;
 
-  ctx.fillStyle = 'rgba(232,196,122,0.9)';
+  var subTxt = '부족한 ' + el + ' ' + EL_H[el] + ' 기운을 채우는 수호 · ' + G.word;
+  gSetFit(ctx, subTxt, 26, 400, false, TMAX);
+  ctx.fillStyle = 'rgba(236,228,249,0.97)';
+  ctx.fillText(subTxt, TX, 1058);
+
+  var colTxt = '행운 컬러 · ' + R.color.name;
+  gSetFit(ctx, colTxt, 26, 700, false, TMAX - 40);
+  var colW = ctx.measureText(colTxt).width;
+  var groupX = TX - (22 + 12 + colW) / 2;
   ctx.beginPath();
-  ctx.arc(W / 2 - 132, 1100, 9, 0, TAU);
+  ctx.arc(groupX + 11, 1094, 11, 0, TAU);
   ctx.fillStyle = R.color.hex;
   ctx.fill();
-  ctx.strokeStyle = 'rgba(255,255,255,0.35)';
-  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+  ctx.lineWidth = 1.8;
   ctx.stroke();
-
-  ctx.fillStyle = 'rgba(232,196,122,0.92)';
-  ctx.font = gFont(16, 700, false);
+  ctx.fillStyle = '#f7e7c6';
   ctx.textAlign = 'left';
-  ctx.fillText('행운 컬러 · ' + R.color.name, W / 2 - 116, 1106);
+  ctx.fillText(colTxt, groupX + 34, 1103);
   ctx.textAlign = 'center';
 
-  ctx.fillStyle = 'rgba(214,199,235,0.7)';
-  ctx.font = gFont(15, 400, false);
-  ctx.fillText('행운 아이템 · ' + R.item.name, W / 2, 1140);
+  var itmTxt = '행운 아이템 · ' + R.item.name;
+  gSetFit(ctx, itmTxt, 25, 400, false, TMAX);
+  ctx.fillStyle = 'rgba(236,228,249,0.93)';
+  ctx.fillText(itmTxt, TX, 1152);
 
-  ctx.fillStyle = 'rgba(150,138,176,0.8)';
-  ctx.font = gFont(13, 400, false);
-  ctx.fillText(dateKo(new Date()) + ' · ' + R.today.stem + R.today.branch + '일', W / 2, 1196);
+  var dateTxt = dateKo(new Date()) + ' · ' + R.today.stem + R.today.branch + '일';
+  gSetFit(ctx, dateTxt, 21, 400, false, TMAX);
+  ctx.fillStyle = 'rgba(206,197,228,0.95)';
+  ctx.fillText(dateTxt, TX, 1202);
 
-  ctx.fillStyle = 'rgba(232,196,122,0.55)';
-  ctx.font = gFont(11, 700, false);
-  drawSpaced(ctx, '명리 · 오늘의 기운', W / 2, 1230, 4);
+  ctx.fillStyle = 'rgba(240,208,148,0.9)';
+  ctx.font = gFont(15, 700, false);
+  drawSpaced(ctx, '명리 · 오늘의 기운', TX, 1236, 3);
 
   var nameEl = $('#guardName');
   if (nameEl) nameEl.textContent = G.name + ' · ' + G.hanja + ' ' + el + ' 기운';

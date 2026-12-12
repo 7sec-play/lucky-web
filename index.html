@@ -5368,16 +5368,16 @@ function ezMonthRange(m) {
 function ezOpenHtml(ny, sj) {
   var g1 = ny.group, g2 = GOD_GROUP[ny.branchGod] || '비겁';
   var best = ny.best, lack = ny.lack, over = ny.over;
-  var p1 = '2027년, 당신의 삶에서 가장 크게 움직이는 축은 <b>' + EZ_AXIS[g1] + '</b>입니다. ' +
+  var p1 = NY_YEAR + '년, 당신의 삶에서 가장 크게 움직이는 축은 <b>' + EZ_AXIS[g1] + '</b>입니다. ' +
     EZ_SURFACE[g1] + ' ' + EZ_GROUND[g2];
   var p2 = EZ_TEMPO[ny.rel] + ' 여기에 하나만 더 얹으면, 당신은 원래 ' + EL_WORD[over] + ' 쪽이 넘치는 사람입니다. ' + EZ_OVER_NOTE[over];
   var p3 = '그래서 올해의 화두는 속도가 아니라 <b>순서</b>입니다. ' +
     '힘을 실을 곳은 세 군데입니다. 첫째, <b>' + ezMonthRange(best[0]) + '</b>과 <b>' + ezMonthRange(best[1]) + '</b>입니다. 이 두 달은 같은 일을 해도 결과가 남는 때라, 미뤄 둔 승부를 여기에 걸어 두세요. ' +
     '둘째, ' + EZ_LACK_DO[lack] + ' ' +
     '셋째, ' + EZ_LACK_LET[lack] + josaOf(EZ_LACK_LET[lack], '을', '를') + ' 하나만 버리는 것입니다. ' +
-    '이 셋만 지켜도 2027년은 지난해와 다른 해가 됩니다.';
+    '이 셋만 지켜도 ' + NY_YEAR + '년은 지난해와 다른 해가 됩니다.';
 
-  return '<div class="ez-lead"><span class="ez-k">2027 신년 상담</span>' +
+  return '<div class="ez-lead"><span class="ez-k">' + NY_YEAR + ' 신년 상담</span>' +
     '<h3>한 해를 통째로 걸지 말고,<br>세 군데에만 힘을 실으세요</h3>' +
     '<p>' + EZ_ONE_LINE[g1] + ' — 이 한 줄이 올해의 뼈대입니다. 아래에 그 뼈대를 당신의 생활에 맞춰 풀어 두었습니다.</p></div>' +
     '<div class="card ez-card"><p class="ez-p">' + p1 + '</p><p class="ez-p">' + p2 + '</p><p class="ez-p">' + p3 + '</p></div>';
@@ -5514,7 +5514,7 @@ function ezNotesHtml(ny) {
 /* ⑤ 마지막 당부 */
 function ezClosingHtml(ny, sj) {
   var g1 = ny.group, lack = ny.lack;
-  var p1 = '2027년이 끝날 때, 당신 손에 남아 있어야 할 것은 성과 목록이 아니라 <b>무엇을 끝냈는가</b>입니다. ' +
+  var p1 = NY_YEAR + '년이 끝날 때, 당신 손에 남아 있어야 할 것은 성과 목록이 아니라 <b>무엇을 끝냈는가</b>입니다. ' +
     '이 해의 결은 한 줄로 정리됩니다 — <b>' + EZ_ONE_LINE[g1] + '</b>. ' +
     '그래서 시작을 하나 더 늘리는 대신, 붙들고 있던 것을 마무리하는 편이 훨씬 크게 남습니다.';
   var p2 = '한 가지만 부탁드리고 싶습니다. 앞에서 말씀드린 그 한 가지 — <b>' + EZ_LACK_SHORT[lack] + '</b>입니다. ' +
@@ -5522,7 +5522,7 @@ function ezClosingHtml(ny, sj) {
     '사주는 정해진 답이 아니라 타고난 결이고, 그 결은 매일의 작은 선택으로 조금씩 틀어집니다. ' +
     '제가 이 해를 이렇게 길게 풀어 드린 이유도, 결국 그 한 가지를 스스로 지키시길 바라서입니다.';
   var p3 = '마지막으로, ' + ny.worst[0].month + '월과 ' + ny.worst[1].month + '월에 마음이 무거워지면 이 글을 다시 펴 보세요. ' +
-    '나쁜 달은 나쁜 해가 아닙니다. 그 두 달을 <b>아무것도 시작하지 않고 지나가는 것</b>만으로 2027년은 당신 편이 됩니다.';
+    '나쁜 달은 나쁜 해가 아닙니다. 그 두 달을 <b>아무것도 시작하지 않고 지나가는 것</b>만으로 ' + NY_YEAR + '년은 당신 편이 됩니다.';
   return '<div class="ez-close"><span class="ez-k">마지막 당부</span>' +
     '<p>' + p1 + '</p><p>' + p2 + '</p><p>' + p3 + '</p></div>';
 }

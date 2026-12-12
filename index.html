@@ -884,7 +884,7 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 13.5px; font-family: ui-
 /* 오행 도넛 + 핵심 한 줄 */
 .aura-card {
   position: relative; overflow: hidden;
-  display: grid; grid-template-columns: 112px 1fr; gap: 12px 12px; align-items: center;
+  display: grid; grid-template-columns: 112px 1fr; gap: 10px 12px; align-items: center;
   margin: 0 0 14px; padding: 14px; border-radius: 20px;
   border: 1px solid rgba(222, 194, 150, .26);
   background:
@@ -897,14 +897,15 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 13.5px; font-family: ui-
 }
 .donut { position: relative; width: 92px; height: 92px; }
 .donut svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-.donut .dn-track { fill: none; stroke: rgba(255, 255, 255, .07); stroke-width: 9; }
-.donut .dn-seg { fill: none; stroke-width: 9; stroke-linecap: round; opacity: .92; }
+.donut .dn-track { fill: none; stroke: rgba(255, 255, 255, .07); stroke-width: 8; }
+.donut .dn-seg { fill: none; stroke-width: 8; stroke-linecap: round; opacity: .92; }
+.donut-col { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; }
+.dn-who { font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; color: #ffdcae; }
 .donut { position: relative; width: 112px; height: 112px; }
 .donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
-.donut-center .dn-who { font-size: 13.5px; font-weight: 700; letter-spacing: .02em; color: #cfc0e0; }
-.donut-center b { font-family: var(--serif); font-size: 21px; font-weight: 700; color: var(--gold-hi); line-height: 1.06; }
-.donut-center b em { font-family: var(--font); font-style: normal; font-size: 15px; font-weight: 700; color: #e6d6b8; margin-left: 1px; }
-.donut-center .dn-nat { font-size: 15px; font-weight: 700; letter-spacing: -.01em; color: #e3d7c6; }
+.donut-center b { font-family: var(--serif); font-size: 21px; font-weight: 700; color: var(--gold-hi); line-height: 1.05; }
+.donut-center b em { font-family: var(--font); font-style: normal; font-size: 12.5px; font-weight: 700; color: #e6d6b8; margin-left: 1px; }
+.donut-center .dn-nat { font-size: 12.5px; font-weight: 700; letter-spacing: -.01em; color: #e3d7c6; }
 .aura-right { min-width: 0; }
 .aura-el { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 7px; margin: 0 0 7px; font-size: 13.5px; color: #a99ec2; }
 .aura-el i { font-style: normal; display: inline-flex; align-items: center; gap: 3px; }
@@ -1906,12 +1907,15 @@ code { padding: 1px 5px; border-radius: 4px; font-size: 13.5px; font-family: ui-
 
       <!-- 오행 도넛 + 핵심 한 줄 (모든 모드 공통) -->
       <div class="aura-card">
-        <div class="donut">
-          <svg viewBox="0 0 100 100" aria-label="오행 비율" role="img">
-            <circle class="dn-track" cx="50" cy="50" r="40"></circle>
-            <g id="donutSegs"></g>
-          </svg>
-          <div class="donut-center"><span class="dn-who">타고난 나</span><b id="donutDM">병<em>(丙)</em></b><span class="dn-nat" id="donutEl">태양 · 화</span></div>
+        <div class="donut-col">
+          <span class="dn-who">타고난 나</span>
+          <div class="donut">
+            <svg viewBox="0 0 100 100" aria-label="오행 비율" role="img">
+              <circle class="dn-track" cx="50" cy="50" r="40"></circle>
+              <g id="donutSegs"></g>
+            </svg>
+            <div class="donut-center"><b id="donutDM">병<em>(丙)</em></b><span class="dn-nat" id="donutEl">태양 · 화</span></div>
+          </div>
         </div>
         <div class="aura-right">
           <div class="aura-el" id="auraEls"></div>
